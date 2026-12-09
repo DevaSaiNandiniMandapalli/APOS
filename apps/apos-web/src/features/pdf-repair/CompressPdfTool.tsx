@@ -253,12 +253,11 @@ export function CompressPdfTool() {
               className={buttonClasses(
                 "primary",
                 "lg",
-                "mt-auto flex h-14 w-full justify-center rounded-[10px] text-[17px] font-semibold",
+                "mt-auto flex h-14 w-full items-center justify-between rounded-[10px] px-6 text-[17px] font-semibold",
               )}
             >
-              <Icon name="Minimize2" className="size-5" />
               Compress PDF
-              <Icon name="ArrowRight" className="size-4 opacity-90" />
+              <Icon name="ArrowRight" className="size-5" />
             </button>
             <p className="mt-2 text-center text-[11.5px] text-faint">
               Runs in this browser tab; the source file is never uploaded or changed.
