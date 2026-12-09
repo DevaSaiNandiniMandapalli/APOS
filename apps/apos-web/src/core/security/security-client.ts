@@ -4,6 +4,7 @@ import {
 } from "@/core/conversion/conversion-errors";
 import { CONVERSION_LIMITS } from "@/core/conversion/conversion-limits";
 import { safeDownloadName } from "@/core/conversion/download";
+import { localApiUrl } from "@/lib/service-base";
 import type {
   CertificateInspection,
   SecurityOperation,
@@ -143,7 +144,7 @@ export async function performSecurityOperation(
       resolve(result);
     };
 
-    xhr.open("POST", ENDPOINTS[operation], true);
+    xhr.open("POST", localApiUrl(ENDPOINTS[operation]), true);
     xhr.timeout = (CONVERSION_LIMITS.localServiceTimeoutSeconds + 60) * 1000;
     xhr.setRequestHeader("Accept", "application/json");
 
@@ -220,7 +221,7 @@ export async function performSecurityOperation(
         message: "Downloading the processed file from the local service.",
       });
 
-      fetch(payload.downloadUrl, { signal, cache: "no-store" })
+      fetch(localApiUrl(payload.downloadUrl), { signal, cache: "no-store" })
         .then(async (response) => {
           if (!response.ok) throw await readError(response);
           const blob = await response.blob();
@@ -283,7 +284,7 @@ export async function inspectCertificate(
   );
   let response: Response;
   try {
-    response = await fetch("/api/security/certificate-info", {
+    response = await fetch(localApiUrl("/api/security/certificate-info"), {
       method: "POST",
       body: form,
       signal,
@@ -312,7 +313,7 @@ export async function verifyPdfSignatures(
   form.append("file", file, file.name);
   let response: Response;
   try {
-    response = await fetch("/api/security/verify-signature", {
+    response = await fetch(localApiUrl("/api/security/verify-signature"), {
       method: "POST",
       body: form,
       signal,

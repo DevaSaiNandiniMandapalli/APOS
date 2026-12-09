@@ -57,12 +57,16 @@ ALLOWED_HOSTS = [
 
 # Development defaults. Production supplies the exact public origin through
 # APOS_ALLOWED_ORIGINS; wildcard origins are rejected by configuration review.
+# The deployed apos.nxtgensec.org workspace is allowed by default because the
+# documented APOS design is: the public site drives the local processing
+# service running on the visitor's own machine (loopback only).
 ALLOWED_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
         "APOS_ALLOWED_ORIGINS",
         "http://127.0.0.1:5173,http://localhost:5173,"
-        "http://127.0.0.1:4173,http://localhost:4173",
+        "http://127.0.0.1:4173,http://localhost:4173,"
+        "https://apos.nxtgensec.org",
     ).split(",")
     if origin.strip()
 ]
@@ -110,6 +114,26 @@ app.add_middleware(
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def private_network_preflight(request: Request, call_next):
+    """Answer Chrome's Private Network Access preflight.
+
+    A public page (apos.nxtgensec.org) calling this loopback service sends an
+    OPTIONS preflight with Access-Control-Request-Private-Network. The browser
+    blocks the request unless the response echoes Allow-Private-Network: true.
+    Only preflight requests are answered here; ordinary requests pass through
+    and CORS still restricts who may call.
+    """
+    if (
+        request.method == "OPTIONS"
+        and request.headers.get("access-control-request-private-network") == "true"
+    ):
+        response = await call_next(request)
+        response.headers["Access-Control-Allow-Private-Network"] = "true"
+        return response
+    return await call_next(request)
 @app.middleware("http")
 async def guard_development_endpoints(request: Request, call_next):
     """Return 404 for development-only routes in production."""

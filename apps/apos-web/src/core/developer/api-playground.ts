@@ -5,6 +5,8 @@ export interface ApiEndpoint {
   description: string;
 }
 
+import { localApiUrl } from "@/lib/service-base";
+
 const ALL_API_ENDPOINTS: ApiEndpoint[] = [
   { method: "GET", path: "/api/health", label: "Health", description: "Local API health and version." },
   { method: "GET", path: "/api/dev/status", label: "Development status", description: "Launcher process registry." },
@@ -51,7 +53,7 @@ export async function sendPlaygroundRequest(
       payload = body;
     }
   }
-  const response = await fetch(endpoint.path, {
+  const response = await fetch(localApiUrl(endpoint.path), {
     method: endpoint.method,
     headers,
     body: payload,

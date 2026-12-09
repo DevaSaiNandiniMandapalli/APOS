@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T11:26:54.833Z",
+  "generatedAt": "2026-12-09T11:43:39.016Z",
   "environment": {
     "node": "v24.21.0",
     "pdfLib": "1.17.1",
@@ -13,32 +13,32 @@
   "results": [
     {
       "operation": "20 text overlays on 100-page PDF",
-      "ms": 239.15,
+      "ms": 128.03,
       "pages": 100
     },
     {
       "operation": "text watermark on 100 pages",
-      "ms": 288.02,
+      "ms": 132.64,
       "pages": 100
     },
     {
       "operation": "page numbers on 100 pages",
-      "ms": 208.98,
+      "ms": 185.48,
       "pages": 100
     },
     {
       "operation": "reverse 100 pages",
-      "ms": 199.79,
+      "ms": 175.62,
       "pages": 100
     },
     {
       "operation": "4-up 100 pages",
-      "ms": 236.96,
+      "ms": 234.2,
       "pages": 25
     },
     {
       "operation": "crop 100 pages",
-      "ms": 130.33,
+      "ms": 108.34,
       "pages": 100
     }
   ]

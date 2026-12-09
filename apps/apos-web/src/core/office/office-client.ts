@@ -4,6 +4,7 @@ import {
 } from "@/core/conversion/conversion-errors";
 import { CONVERSION_LIMITS } from "@/core/conversion/conversion-limits";
 import { safeDownloadName } from "@/core/conversion/download";
+import { localApiUrl } from "@/lib/service-base";
 import type {
   OfficeProgress,
   OfficeResult,
@@ -102,7 +103,7 @@ export async function renderOfficeOnLocalService(
       resolve(result);
     };
 
-    xhr.open("POST", ENDPOINTS[target], true);
+    xhr.open("POST", localApiUrl(ENDPOINTS[target]), true);
     xhr.timeout = (CONVERSION_LIMITS.localServiceTimeoutSeconds + 60) * 1000;
     xhr.setRequestHeader("Accept", "application/json");
 
@@ -175,7 +176,7 @@ export async function renderOfficeOnLocalService(
         percent: 88,
         message: "Downloading the rendered PDF from the local service.",
       });
-      fetch(payload.downloadUrl, { signal, cache: "no-store" })
+      fetch(localApiUrl(payload.downloadUrl), { signal, cache: "no-store" })
         .then(async (response) => {
           if (!response.ok) throw apiError(await response.json().catch(() => null));
           const blob = await response.blob();

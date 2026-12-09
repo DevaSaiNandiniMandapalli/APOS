@@ -5,6 +5,8 @@
  * reachable we surface that explicitly instead of showing a green badge.
  */
 
+import { localApiUrl } from "@/lib/service-base";
+
 export type ProcessState =
   | "running"
   | "starting"
@@ -60,7 +62,7 @@ export class ApiUnavailableError extends Error {
 async function request<T>(path: string, signal?: AbortSignal): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(path, {
+    response = await fetch(localApiUrl(path), {
       signal,
       headers: { Accept: "application/json" },
     });

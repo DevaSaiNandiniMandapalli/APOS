@@ -12,6 +12,7 @@ import {
   CONVERSION_LIMITS,
 } from "./conversion-limits";
 import { safeDownloadName } from "./download";
+import { localApiUrl } from "@/lib/service-base";
 
 const ENDPOINTS: Record<
   "pdf-to-word" | "pdf-to-excel" | "pdf-to-powerpoint" | "office-to-pdf",
@@ -74,7 +75,7 @@ export async function fetchConversionCapabilities(
 ): Promise<ConversionCapabilities> {
   let response: Response;
   try {
-    response = await fetch("/api/convert/capabilities", {
+    response = await fetch(localApiUrl("/api/convert/capabilities"), {
       signal,
       cache: "no-store",
     });
@@ -155,7 +156,7 @@ export async function convertOnLocalService(
       resolve(result);
     };
 
-    xhr.open("POST", ENDPOINTS[target], true);
+    xhr.open("POST", localApiUrl(ENDPOINTS[target]), true);
     xhr.timeout = (CONVERSION_LIMITS.localServiceTimeoutSeconds + 60) * 1000;
     xhr.setRequestHeader("Accept", "application/json");
 
@@ -232,7 +233,7 @@ export async function convertOnLocalService(
         message: "Downloading the converted file from the local service…",
       });
 
-      fetch(payload.downloadUrl, { signal, cache: "no-store" })
+      fetch(localApiUrl(payload.downloadUrl), { signal, cache: "no-store" })
         .then(async (response) => {
           if (!response.ok) {
             let body: unknown = null;

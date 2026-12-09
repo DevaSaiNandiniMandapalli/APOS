@@ -3,6 +3,7 @@ import {
   toConversionError,
 } from "@/core/conversion/conversion-errors";
 import type { ConversionWarning } from "@/core/conversion/conversion-types";
+import { localApiUrl } from "@/lib/service-base";
 
 export interface PdfInspectionResult {
   mode: "local-service";
@@ -19,7 +20,7 @@ export async function inspectPdfOnLocalService(
   form.append("file", file, file.name);
   let response: Response;
   try {
-    response = await fetch("/api/inspect/pdf", {
+    response = await fetch(localApiUrl("/api/inspect/pdf"), {
       method: "POST",
       body: form,
       signal,
