@@ -703,10 +703,13 @@ async function runCompressionPass(
 }
 
 /**
- * Compress with a reduction guarantee: when the requested pass cannot reach
- * the promised floor, the engine escalates to stronger passes and keeps the
- * smallest verified output. PDFs without optimizable images may still fall
- * short of the floor; the honest numbers are always reported.
+ * Compress with mode-respecting behavior:
+ * - "Less compression" never escalates: structural cleanup and duplicate
+ *   removal only, image quality untouched.
+ * - "Recommended" and "Extreme" target at least a 10% reduction: when a
+ *   pass falls short, stronger passes run automatically and the smallest
+ *   verified output wins. PDFs whose images are already tightly compressed
+ *   may still fall short; the honest numbers are always reported.
  */
 export async function compressPdf(
   input: PdfBytesInput,
@@ -720,8 +723,11 @@ export async function compressPdf(
 
   let best = await runCompressionPass(input, options.mode, onProgress);
 
+  // "Less compression" is a promise, not a starting point: never escalate.
+  if (options.mode === "low") return best;
+
   const ladder: InternalMode[] = [];
-  if (options.mode !== "high") ladder.push("high");
+  if (options.mode === "balanced") ladder.push("high");
   ladder.push("ultra");
 
   for (const mode of ladder) {

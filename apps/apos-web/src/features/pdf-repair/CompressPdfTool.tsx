@@ -90,9 +90,9 @@ export function CompressPdfTool() {
       limits={
         <>
           Up to {formatBytes(PROCESSING_LIMITS.maxFileBytes)} and{" "}
-          {PROCESSING_LIMITS.maxPagesPerFile} pages. The engine targets at
-          least 10% reduction and automatically runs stronger passes when the
-          first one falls short.
+          {PROCESSING_LIMITS.maxPagesPerFile} pages. Recommended and Extreme
+          target at least 10% reduction with automatic stronger passes; Less
+          compression keeps every image pixel untouched.
         </>
       }
     >
