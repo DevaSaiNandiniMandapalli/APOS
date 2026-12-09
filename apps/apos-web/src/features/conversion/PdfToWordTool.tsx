@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
-import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
 import { ToolShell } from "@/components/processing/ToolShell";
 import { ConversionDownload } from "@/components/conversion/ConversionDownload";
@@ -11,26 +10,22 @@ import {
   OptionField,
   SegmentedOptions,
 } from "@/components/conversion/ConversionOptions";
-import { ConversionPrivacyDisclosure } from "@/components/conversion/ConversionPrivacyDisclosure";
 import { ConversionProgressPanel } from "@/components/conversion/ConversionProgress";
 import { ConversionSummary } from "@/components/conversion/ConversionSummary";
 import { ConversionWarnings } from "@/components/conversion/ConversionWarnings";
-import { CONVERSION_ENGINES } from "@/core/conversion/conversion-registry";
 import { CONVERSION_LIMITS } from "@/core/conversion/conversion-limits";
 import { useConversionCapabilities, useServerConversion } from "@/core/conversion/useConversion";
 import { formatBytes } from "@/core/engine/processing-limits";
-import { ServerEngineCard, ServerPdfFileStep } from "./ServerPdfFileStep";
+import { ServerPdfFileStep } from "./ServerPdfFileStep";
 import { localResultToOutput } from "./server-output";
 import { useServerPdfFile } from "./useServerPdfFile";
 
 type WordMode = "flow" | "pages";
 
 export function PdfToWordTool() {
-  const engine = CONVERSION_ENGINES["pdf-to-word"];
   const { selected, addFiles, clear, loading, error: fileError } =
     useServerPdfFile();
   const [mode, setMode] = useState<WordMode>("flow");
-  const [acknowledged, setAcknowledged] = useState(false);
   const {
     capabilities,
     loading: capabilityLoading,
@@ -44,17 +39,15 @@ export function PdfToWordTool() {
   );
   const serviceReady = Boolean(capability?.available);
   const canRun =
-    Boolean(selected) && acknowledged && !running && serviceReady && !loading;
+    Boolean(selected) && !running && serviceReady && !loading;
 
   const handleFiles = (files: File[]) => {
     reset();
-    setAcknowledged(false);
     void addFiles(files);
   };
   const handleReset = () => {
     clear();
     reset();
-    setAcknowledged(false);
   };
   const handleConvert = async () => {
     if (!selected || !canRun) return;
@@ -72,51 +65,6 @@ export function PdfToWordTool() {
           Up to {formatBytes(CONVERSION_LIMITS.localServiceMaxBytes)} and{" "}
           {CONVERSION_LIMITS.localServiceMaxPages} pages. The output is editable
           DOCX; it is not a page screenshot.
-        </>
-      }
-      aside={
-        <>
-          <ServerEngineCard
-            title="Conversion engine"
-            lines={[
-              engine.engine,
-              "Editable text and Word tables",
-              "Embedded images are extracted where possible",
-              "Scanned pages require OCR",
-            ]}
-          />
-          <Card>
-            <h2 className="text-[14px] font-semibold text-text">
-              Conversion service status
-            </h2>
-            {capabilityLoading ? (
-              <p className="mt-1.5 text-[12.5px] text-muted">
-                Checking the conversion service…
-              </p>
-            ) : serviceReady ? (
-              <div className="mt-1.5 flex items-center gap-1.5">
-                <Badge tone="success">Online</Badge>
-              </div>
-            ) : (
-              <>
-                <div className="mt-1.5">
-                  <Badge tone="warning">Temporarily unavailable</Badge>
-                </div>
-                <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
-                  The conversion service is not responding right now. Please try
-                  again in a few minutes.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => void refresh()}
-                  className={buttonClasses("secondary", "sm", "mt-2")}
-                >
-                  <Icon name="RefreshCw" className="size-3.5" />
-                  Check again
-                </button>
-              </>
-            )}
-          </Card>
         </>
       }
     >
@@ -180,11 +128,24 @@ export function PdfToWordTool() {
                 </div>
               </Card>
 
-              <ConversionPrivacyDisclosure
-                mode="local-service"
-                acknowledged={acknowledged}
-                onAcknowledgedChange={setAcknowledged}
-              />
+              {capabilityLoading ? null : serviceReady ? null : (
+                <Card>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-[13px] text-muted">
+                      The conversion service is temporarily unavailable. Please
+                      try again in a few minutes.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => void refresh()}
+                      className={buttonClasses("secondary", "sm")}
+                    >
+                      <Icon name="RefreshCw" className="size-3.5" />
+                      Check again
+                    </button>
+                  </div>
+                </Card>
+              )}
 
               <Card>
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -193,8 +154,8 @@ export function PdfToWordTool() {
                       Convert this PDF to editable Word
                     </p>
                     <p className="mt-0.5 text-[12.5px] text-muted">
-                      The upload starts only after you confirm the local-service
-                      disclosure.
+                      Uploaded over an encrypted connection, then deleted after
+                      processing.
                     </p>
                   </div>
                   <button
