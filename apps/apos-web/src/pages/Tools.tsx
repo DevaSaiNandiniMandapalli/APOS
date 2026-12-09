@@ -38,7 +38,7 @@ export function ToolsPage() {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search by name, format or tag..."
               aria-label="Search tools"
-              className="h-10 w-full rounded-[9px] border border-border bg-surface pl-9 pr-3 text-[13.5px] text-text outline-none transition-colors placeholder:text-faint focus:border-accent/50"
+              className="h-10 w-full rounded-[9px] border border-border bg-surface pl-9 pr-3 text-[14.5px] text-text outline-none transition-colors placeholder:text-faint focus:border-accent/50"
             />
           </div>
 
@@ -47,7 +47,7 @@ export function ToolsPage() {
               type="button"
               onClick={() => setStudioFilter("all")}
               className={cn(
-                "shrink-0 rounded-full border px-3 py-1.5 text-[12px] font-medium transition-colors",
+                "shrink-0 rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors",
                 studioFilter === "all"
                   ? "border-accent/30 bg-accent-soft text-accent"
                   : "border-border bg-surface text-muted hover:text-text",
@@ -61,7 +61,7 @@ export function ToolsPage() {
                 type="button"
                 onClick={() => setStudioFilter(studio.id)}
                 className={cn(
-                  "shrink-0 rounded-full border px-3 py-1.5 text-[12px] font-medium transition-colors",
+                  "shrink-0 rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors",
                   studioFilter === studio.id
                     ? "border-accent/30 bg-accent-soft text-accent"
                     : "border-border bg-surface text-muted hover:text-text",
@@ -75,7 +75,7 @@ export function ToolsPage() {
       </div>
 
       <div className="mb-3 flex items-center justify-between">
-        <p className="text-[12.5px] text-muted">
+        <p className="text-[13.5px] text-muted">
           {results.length} {results.length === 1 ? "tool" : "tools"}
           {query ? ` matching “${query}”` : ""}
         </p>
@@ -86,7 +86,7 @@ export function ToolsPage() {
               setQuery("");
               setStudioFilter("all");
             }}
-            className="text-[12px] font-medium text-accent hover:underline"
+            className="text-[13px] font-medium text-accent hover:underline"
           >
             Clear filters
           </button>

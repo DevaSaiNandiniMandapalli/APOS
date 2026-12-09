@@ -24,10 +24,10 @@ function Step({ step }: { step: { label: string; status: StepStatus; detail: str
   return (
     <div className="rounded-[8px] border border-border bg-surface-2 px-2.5 py-2">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11.5px] font-medium text-text">{step.label}</span>
+        <span className="text-[12.5px] font-medium text-text">{step.label}</span>
         <Badge tone={tone[step.status]}>{label[step.status]}</Badge>
       </div>
-      <p className="mt-1 text-[11.5px] leading-relaxed text-muted">{step.detail}</p>
+      <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{step.detail}</p>
     </div>
   );
 }
@@ -53,10 +53,10 @@ export function BuildStatusPage() {
             key={item.label}
             className="rounded-[10px] border border-border bg-surface px-3.5 py-3"
           >
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-faint">
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-faint">
               {item.label}
             </p>
-            <p className="mt-1 text-[22px] font-semibold tabular-nums text-text">
+            <p className="mt-1 text-[23px] font-semibold tabular-nums text-text">
               {item.value}
             </p>
           </div>
@@ -67,7 +67,7 @@ export function BuildStatusPage() {
         {projectBuilds.map((project) => (
           <Card key={project.projectId}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-[15px] font-semibold text-text">
+              <h2 className="text-[16px] font-semibold text-text">
                 {project.projectName}
               </h2>
               <div className="flex flex-wrap gap-1">
@@ -98,7 +98,7 @@ export function BuildStatusPage() {
                 {project.notes.map((note) => (
                   <li
                     key={note}
-                    className="flex items-start gap-1.5 text-[11.5px] leading-relaxed text-muted"
+                    className="flex items-start gap-1.5 text-[12.5px] leading-relaxed text-muted"
                   >
                     <Icon name="Info" className="mt-0.5 size-3.5 shrink-0 text-faint" />
                     {note}

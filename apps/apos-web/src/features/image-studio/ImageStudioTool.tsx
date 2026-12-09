@@ -388,20 +388,20 @@ export function ImageStudioTool({ operation }: { operation: ImageOperation }) {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Supported formats
             </h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               Input: PNG, JPEG, WebP, GIF (first frame), BMP. Output: PNG, JPEG,
               WebP. TIFF, HEIC and SVG are rejected because no audited browser
               decoder is bundled.
             </p>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Transparency and orientation
             </h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               PNG and WebP can preserve alpha. JPEG has no alpha channel, so
               transparent pixels are flattened onto white. EXIF orientation is
               applied before resizing and encoding.
@@ -486,7 +486,7 @@ export function ImageStudioTool({ operation }: { operation: ImageOperation }) {
             inputLabel="Choose images"
           />
           {adding ? (
-            <p className="mt-2 text-[11.5px] text-muted">Reading image metadata…</p>
+            <p className="mt-2 text-[12.5px] text-muted">Reading image metadata…</p>
           ) : null}
         </ToolStep>
       ) : (
@@ -494,10 +494,10 @@ export function ImageStudioTool({ operation }: { operation: ImageOperation }) {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-[13px] font-semibold text-text">
+                <h2 className="text-[14px] font-semibold text-text">
                   {entries.length} image{entries.length === 1 ? "" : "s"} selected
                 </h2>
-                <p className="mt-0.5 text-[11px] text-muted">
+                <p className="mt-0.5 text-[12px] text-muted">
                   {formatBytes(entries.reduce((sum, entry) => sum + entry.size, 0))}{" "}
                   total · {IMAGE_LIMITS.maxBatchFiles - entries.length} slots left
                 </p>
@@ -523,10 +523,10 @@ export function ImageStudioTool({ operation }: { operation: ImageOperation }) {
                       className="size-14 shrink-0 rounded-[5px] border border-border bg-white object-contain"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[11.5px] font-medium text-text">
+                      <p className="truncate text-[12.5px] font-medium text-text">
                         {entry.name}
                       </p>
-                      <p className="mt-0.5 text-[10.5px] text-faint">
+                      <p className="mt-0.5 text-[11.5px] text-faint">
                         {entry.info.width}×{entry.info.height} ·{" "}
                         {IMAGE_FORMAT_LABELS[entry.info.format]} ·{" "}
                         {formatBytes(entry.size)}
@@ -535,7 +535,7 @@ export function ImageStudioTool({ operation }: { operation: ImageOperation }) {
                         type="button"
                         onClick={() => removeEntry(entry.id)}
                         disabled={running}
-                        className="mt-1 text-[10.5px] font-medium text-danger hover:underline disabled:opacity-50"
+                        className="mt-1 text-[11.5px] font-medium text-danger hover:underline disabled:opacity-50"
                       >
                         Remove
                       </button>
@@ -581,7 +581,7 @@ export function ImageStudioTool({ operation }: { operation: ImageOperation }) {
                       className="min-w-0 flex-1 accent-[var(--color-accent)]"
                       aria-label="Image quality"
                     />
-                    <span className="w-10 text-right text-[11px] tabular-nums text-muted">
+                    <span className="w-10 text-right text-[12px] tabular-nums text-muted">
                       {outputFormat === "png" ? "—" : `${quality}%`}
                     </span>
                   </div>
@@ -631,7 +631,7 @@ export function ImageStudioTool({ operation }: { operation: ImageOperation }) {
                           onChange={(event) => setWidth(Number(event.target.value))}
                           disabled={running}
                           aria-label="Resize width"
-                          className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                          className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                         />
                       </OptionField>
                       <OptionField label="Height (px)">
@@ -643,10 +643,10 @@ export function ImageStudioTool({ operation }: { operation: ImageOperation }) {
                           onChange={(event) => setHeight(Number(event.target.value))}
                           disabled={running}
                           aria-label="Resize height"
-                          className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                          className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                         />
                       </OptionField>
-                      <label className="flex items-center gap-2 pt-6 text-[11.5px] text-text">
+                      <label className="flex items-center gap-2 pt-6 text-[12.5px] text-text">
                         <input
                           type="checkbox"
                           checked={maintainAspect}
@@ -667,7 +667,7 @@ export function ImageStudioTool({ operation }: { operation: ImageOperation }) {
                         onChange={(event) => setPercentage(Number(event.target.value))}
                         disabled={running}
                         aria-label="Scale percentage"
-                        className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                        className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                       />
                     </OptionField>
                   )}
@@ -684,7 +684,7 @@ export function ImageStudioTool({ operation }: { operation: ImageOperation }) {
           </ToolStep>
 
           <ConversionPrivacyDisclosure mode="browser">
-            <p className="mt-1.5 text-[10.5px] text-faint">
+            <p className="mt-1.5 text-[11.5px] text-faint">
               Images are decoded and re-encoded by your browser. No image bytes
               are sent to APOS or any external service.
             </p>
@@ -693,8 +693,8 @@ export function ImageStudioTool({ operation }: { operation: ImageOperation }) {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">{meta.action}</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="text-[14px] font-medium text-text">{meta.action}</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {entries.length} image(s) · {outputFormat.toUpperCase()} output
                   {entries.length > 1 ? " · ZIP included" : ""}
                 </p>

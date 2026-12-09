@@ -259,7 +259,7 @@ export function RedactPageView({
   return (
     <div className="min-w-0">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-[11.5px] text-muted">
+        <div className="flex items-center gap-2 text-[12.5px] text-muted">
           <Icon
             name={mode === "area" ? "SquareDashed" : "ScanText"}
             className="size-3.5"
@@ -269,7 +269,7 @@ export function RedactPageView({
             : "Select text on the page to mark it. Selection is converted to blackout regions."}
         </div>
         {status === "loading" ? (
-          <span className="inline-flex items-center gap-1.5 text-[11px] text-faint">
+          <span className="inline-flex items-center gap-1.5 text-[12px] text-faint">
             <Icon name="LoaderCircle" className="size-3.5 animate-spin" />
             Rendering page.
           </span>
@@ -347,12 +347,12 @@ export function RedactPageView({
           ) : null}
           {status === "error" ? (
             <div className="absolute inset-0 flex items-center justify-center bg-surface/90 p-4 text-center">
-              <p className="text-[12px] text-danger">{error}</p>
+              <p className="text-[13px] text-danger">{error}</p>
             </div>
           ) : null}
           {status === "loading" ? (
             <div className="absolute inset-0 flex items-center justify-center bg-white/55">
-              <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-[11.5px] text-muted">
+              <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-[12.5px] text-muted">
                 <Icon name="LoaderCircle" className="size-3.5 animate-spin" />
                 Rendering page {pageNumber}.
               </span>
@@ -361,7 +361,7 @@ export function RedactPageView({
         </div>
       </div>
       {truncated ? (
-        <p className="mt-2 text-[10.5px] text-warning">
+        <p className="mt-2 text-[11.5px] text-warning">
           This page has more than 5,000 text items. Text selection is limited;
           rectangular marking still covers the full page.
         </p>

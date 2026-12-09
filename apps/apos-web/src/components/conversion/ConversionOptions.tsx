@@ -32,8 +32,8 @@ export function OptionField({
   const grouped = childArray.length > 1;
   return (
     <div {...(grouped ? { role: "group", "aria-label": label } : {})}>
-      <p className="text-[11.5px] font-medium text-text">{label}</p>
-      {hint ? <p className="mt-0.5 text-[10.5px] text-faint">{hint}</p> : null}
+      <p className="text-[12.5px] font-medium text-text">{label}</p>
+      {hint ? <p className="mt-0.5 text-[11.5px] text-faint">{hint}</p> : null}
       <div className="mt-1.5">{labelledChildren}</div>
     </div>
   );
@@ -70,9 +70,9 @@ export function SegmentedOptions<T extends string>({
               : "border-border bg-surface text-muted hover:border-border-strong hover:text-text",
           )}
         >
-          <span className="block text-[11.5px] font-medium">{option.label}</span>
+          <span className="block text-[12.5px] font-medium">{option.label}</span>
           {option.hint ? (
-            <span className="mt-0.5 block text-[10px] opacity-80">
+            <span className="mt-0.5 block text-[11px] opacity-80">
               {option.hint}
             </span>
           ) : null}
@@ -102,9 +102,9 @@ export function ToggleOption({
         className="mt-0.5 size-4 accent-[var(--color-accent)]"
       />
       <span>
-        <span className="block text-[11.5px] font-medium text-text">{label}</span>
+        <span className="block text-[12.5px] font-medium text-text">{label}</span>
         {hint ? (
-          <span className="mt-0.5 block text-[10.5px] leading-relaxed text-faint">
+          <span className="mt-0.5 block text-[11.5px] leading-relaxed text-faint">
             {hint}
           </span>
         ) : null}
@@ -115,7 +115,7 @@ export function ToggleOption({
 
 export function ConversionNote({ children }: { children: ReactNode }) {
   return (
-    <p className="rounded-[7px] border border-border bg-surface-2 px-2.5 py-2 text-[10.5px] leading-relaxed text-muted">
+    <p className="rounded-[7px] border border-border bg-surface-2 px-2.5 py-2 text-[11.5px] leading-relaxed text-muted">
       {children}
     </p>
   );

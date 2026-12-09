@@ -220,8 +220,8 @@ export function PdfToHtmlTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">What is preserved</h2>
-            <ul className="mt-1.5 space-y-1 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">What is preserved</h2>
+            <ul className="mt-1.5 space-y-1 text-[12.5px] leading-relaxed text-muted">
               <li>Semantic headings, paragraphs and page sections.</li>
               <li>Ordered, unordered and nested lists.</li>
               <li>Simple tables with header/body markup.</li>
@@ -231,24 +231,24 @@ export function PdfToHtmlTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">What is approximate</h2>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">What is approximate</h2>
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               HTML is a semantic reconstruction, not a visual PDF replica.
               Reading order, headings, columns, lists and tables are heuristic.
               Scanned pages require OCR.
             </p>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">Safe output</h2>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Safe output</h2>
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               Document text is HTML-escaped. Unsafe link schemes are dropped.
               The preview is sandboxed and generated scripts, iframes and
               objects are rejected. No external CSS, scripts or images are used.
             </p>
           </Card>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Privacy</h2>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Privacy</h2>
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               PDF.js parses the file in this tab. No PDF bytes, extracted text
               or HTML are uploaded to APOS, an external service or an AI provider.
             </p>
@@ -276,7 +276,7 @@ export function PdfToHtmlTool() {
             inputLabel="Choose a PDF to convert to HTML"
           />
           {reading ? (
-            <p className="mt-2 text-[11.5px] text-muted">Checking the PDF.</p>
+            <p className="mt-2 text-[12.5px] text-muted">Checking the PDF.</p>
           ) : null}
         </ToolStep>
       ) : (
@@ -287,10 +287,10 @@ export function PdfToHtmlTool() {
                 <Icon name="FileText" className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-medium text-text">
+                <p className="truncate text-[14px] font-medium text-text">
                   {selected.name}
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {formatBytes(selected.size)} · {selected.pageCount} page
                   {selected.pageCount === 1 ? "" : "s"} · PDF {selected.pdfVersion}
                 </p>
@@ -299,7 +299,7 @@ export function PdfToHtmlTool() {
                 type="button"
                 onClick={resetAll}
                 disabled={running}
-                className="text-[11.5px] font-medium text-accent hover:underline disabled:opacity-50"
+                className="text-[12.5px] font-medium text-accent hover:underline disabled:opacity-50"
               >
                 Replace / reset
               </button>
@@ -324,10 +324,10 @@ export function PdfToHtmlTool() {
               <Card>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h2 className="text-[13px] font-semibold text-text">
+                    <h2 className="text-[14px] font-semibold text-text">
                       HTML preview
                     </h2>
-                    <p className="mt-0.5 text-[11px] text-muted">
+                    <p className="mt-0.5 text-[12px] text-muted">
                       Sandboxed preview. Generated scripts and external resources
                       are blocked.
                     </p>
@@ -343,10 +343,10 @@ export function PdfToHtmlTool() {
               </Card>
 
               <Card>
-                <h2 className="text-[13px] font-semibold text-text">Source page map</h2>
+                <h2 className="text-[14px] font-semibold text-text">Source page map</h2>
                 <div className="mt-2 overflow-x-auto">
-                  <table className="w-full min-w-[32rem] border-collapse text-[11.5px]">
-                    <thead className="bg-surface-2 text-left text-[10.5px] uppercase tracking-wide text-faint">
+                  <table className="w-full min-w-[32rem] border-collapse text-[12.5px]">
+                    <thead className="bg-surface-2 text-left text-[11.5px] uppercase tracking-wide text-faint">
                       <tr>
                         <th className="border border-border px-2 py-1.5">Page</th>
                         <th className="border border-border px-2 py-1.5">Blocks</th>
@@ -405,7 +405,7 @@ export function PdfToHtmlTool() {
                       onChange={(event) => setPageRange(event.target.value)}
                       placeholder="1-5, 8"
                       disabled={running}
-                      className="mt-1 h-9 w-full rounded-[7px] border border-border bg-surface px-2.5 font-mono text-[12px] text-text outline-none focus:border-accent/50"
+                      className="mt-1 h-9 w-full rounded-[7px] border border-border bg-surface px-2.5 font-mono text-[13px] text-text outline-none focus:border-accent/50"
                     />
                   </OptionField>
                   <OptionField label="Page markers">
@@ -481,7 +481,7 @@ export function PdfToHtmlTool() {
               </ToolStep>
 
               <ConversionPrivacyDisclosure mode="browser">
-                <p className="mt-1.5 text-[10.5px] text-faint">
+                <p className="mt-1.5 text-[11.5px] text-faint">
                   PDF.js runs in this tab with the bundled worker. No PDF bytes,
                   text or HTML are sent to APOS or an external service.
                 </p>
@@ -490,10 +490,10 @@ export function PdfToHtmlTool() {
               <Card>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-[13px] font-medium text-text">
+                    <p className="text-[14px] font-medium text-text">
                       Convert this PDF to HTML
                     </p>
-                    <p className="mt-0.5 text-[11.5px] text-muted">
+                    <p className="mt-0.5 text-[12.5px] text-muted">
                       {pageRange.trim()
                         ? `Pages: ${pageRange}`
                         : `All ${selected.pageCount} pages`}{" "}

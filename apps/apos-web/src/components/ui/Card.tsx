@@ -49,9 +49,9 @@ export function CardHeader({
       )}
     >
       <div className="min-w-0">
-        <h3 className="text-[15px] font-semibold text-text">{title}</h3>
+        <h3 className="text-[16px] font-semibold text-text">{title}</h3>
         {description ? (
-          <p className="mt-1 text-[13px] leading-relaxed text-muted">
+          <p className="mt-1 text-[14px] leading-relaxed text-muted">
             {description}
           </p>
         ) : null}

@@ -239,8 +239,8 @@ export function PdfToImagesTool() {
       }
       aside={
         <Card>
-          <h2 className="text-[13px] font-semibold text-text">Render rules</h2>
-          <ul className="mt-2 space-y-1.5 text-[11.5px] leading-relaxed text-muted">
+          <h2 className="text-[14px] font-semibold text-text">Render rules</h2>
+          <ul className="mt-2 space-y-1.5 text-[12.5px] leading-relaxed text-muted">
             <li>PDF.js renders in a Web Worker; the file never uploads.</li>
             <li>PNG is lossless; JPEG uses the quality slider.</li>
             <li>Resolution is 96, 150 or 300 DPI.</li>
@@ -297,10 +297,10 @@ export function PdfToImagesTool() {
               <div className="flex flex-wrap items-center gap-3 rounded-[9px] border border-border bg-surface-2 px-3 py-2.5">
                 <Icon name="FileText" className="size-4 text-muted" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[12.5px] font-medium text-text">
+                  <p className="truncate text-[13.5px] font-medium text-text">
                     {selected.name}
                   </p>
-                  <p className="text-[11px] text-faint">
+                  <p className="text-[12px] text-faint">
                     {selected.pageCount} pages · {formatBytes(selected.size)} ·{" "}
                     {selected.dimensions.join(", ")}
                   </p>
@@ -316,7 +316,7 @@ export function PdfToImagesTool() {
               </div>
             )}
             {loadingFile ? (
-              <p className="mt-2 text-[11.5px] text-muted">Reading PDF…</p>
+              <p className="mt-2 text-[12.5px] text-muted">Reading PDF…</p>
             ) : null}
           </ToolStep>
 
@@ -329,14 +329,14 @@ export function PdfToImagesTool() {
               >
                 <div className="flex flex-wrap items-end gap-2">
                   <label className="min-w-0 flex-1">
-                    <span className="text-[11.5px] font-medium text-text">
+                    <span className="text-[12.5px] font-medium text-text">
                       Page range
                     </span>
                     <input
                       value={range}
                       onChange={(event) => setRange(event.target.value)}
                       placeholder="1-5, 8"
-                      className="mt-1 h-9 w-full rounded-[7px] border border-border bg-surface px-2.5 font-mono text-[12px] text-text outline-none focus:border-accent/50"
+                      className="mt-1 h-9 w-full rounded-[7px] border border-border bg-surface px-2.5 font-mono text-[13px] text-text outline-none focus:border-accent/50"
                     />
                   </label>
                   <button
@@ -384,7 +384,7 @@ export function PdfToImagesTool() {
                     Deselect all
                   </button>
                 </div>
-                <p className="mt-2 text-[11.5px] text-muted">
+                <p className="mt-2 text-[12.5px] text-muted">
                   {pages.size} of {selected.pageCount} pages selected.
                 </p>
 
@@ -464,10 +464,10 @@ export function PdfToImagesTool() {
               <Card>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-[13px] font-medium text-text">
+                    <p className="text-[14px] font-medium text-text">
                       Render selected pages
                     </p>
-                    <p className="mt-0.5 text-[11.5px] text-muted">
+                    <p className="mt-0.5 text-[12.5px] text-muted">
                       Individual image downloads and a ZIP are produced.
                     </p>
                   </div>

@@ -147,14 +147,14 @@ export function AppShell() {
             </button>
 
             <div className="flex min-w-0 items-center gap-2">
-              <span className="hidden text-[12px] font-medium text-faint sm:inline">
+              <span className="hidden text-[13px] font-medium text-faint sm:inline">
                 APOS
               </span>
               <Icon
                 name="ChevronRight"
                 className="hidden size-3.5 text-faint sm:inline"
               />
-              <span className="truncate text-[13px] font-medium text-text">
+              <span className="truncate text-[14px] font-medium text-text">
                 {sectionTitle}
               </span>
             </div>
@@ -163,12 +163,12 @@ export function AppShell() {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="inline-flex h-9 items-center gap-2 rounded-[8px] border border-border bg-surface px-2.5 text-[12.5px] text-faint transition-colors hover:border-border-strong hover:text-text"
+                className="inline-flex h-9 items-center gap-2 rounded-[8px] border border-border bg-surface px-2.5 text-[13.5px] text-faint transition-colors hover:border-border-strong hover:text-text"
                 aria-label="Search tools"
               >
                 <Icon name="Search" className="size-4" />
                 <span className="hidden md:inline">Search tools</span>
-                <kbd className="hidden rounded border border-border bg-surface-2 px-1 py-0.5 text-[10px] md:inline">
+                <kbd className="hidden rounded border border-border bg-surface-2 px-1 py-0.5 text-[11px] md:inline">
                   ⌘K
                 </kbd>
               </button>
@@ -251,7 +251,7 @@ export function AppShell() {
                   end={item.end}
                   className={({ isActive }) =>
                     cn(
-                      "flex h-14 flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium transition-colors",
+                      "flex h-14 flex-col items-center justify-center gap-0.5 text-[11.5px] font-medium transition-colors",
                       isActive ? "text-accent" : "text-faint",
                     )
                   }

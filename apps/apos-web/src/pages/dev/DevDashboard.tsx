@@ -92,10 +92,10 @@ export function DevDashboardPage() {
             key={item.label}
             className="rounded-[10px] border border-border bg-surface px-3.5 py-3"
           >
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-faint">
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-faint">
               {item.label}
             </p>
-            <p className={cn("mt-1 text-[22px] font-semibold tabular-nums", item.tone)}>
+            <p className={cn("mt-1 text-[23px] font-semibold tabular-nums", item.tone)}>
               {item.value}
             </p>
           </div>
@@ -106,8 +106,8 @@ export function DevDashboardPage() {
         <div className="mb-4 flex items-start gap-2.5 rounded-[10px] border border-warning/30 bg-warning-soft px-3.5 py-3">
           <Icon name="AlertTriangle" className="mt-0.5 size-4 shrink-0 text-warning" />
           <div>
-            <p className="text-[13px] font-medium text-text">APOS API offline</p>
-            <p className="mt-0.5 text-[12.5px] text-muted">{error}</p>
+            <p className="text-[14px] font-medium text-text">APOS API offline</p>
+            <p className="mt-0.5 text-[13.5px] text-muted">{error}</p>
           </div>
         </div>
       ) : null}
@@ -116,14 +116,14 @@ export function DevDashboardPage() {
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
           <div className="flex items-center gap-2">
             <Icon name="Activity" className="size-4 text-muted" />
-            <h2 className="text-[13.5px] font-semibold text-text">Processes</h2>
+            <h2 className="text-[14.5px] font-semibold text-text">Processes</h2>
             {status?.launcherRunning ? (
               <Badge tone="success">Launcher active</Badge>
             ) : (
               <Badge tone="neutral">No launcher registry</Badge>
             )}
           </div>
-          <span className="text-[11.5px] text-faint">
+          <span className="text-[12.5px] text-faint">
             {loading
               ? "Loading…"
               : lastUpdated
@@ -134,10 +134,10 @@ export function DevDashboardPage() {
 
         {processes.length === 0 ? (
           <div className="px-4 py-10 text-center">
-            <p className="text-[13px] font-medium text-text">
+            <p className="text-[14px] font-medium text-text">
               No processes registered
             </p>
-            <p className="mt-1 text-[12px] text-muted">
+            <p className="mt-1 text-[13px] text-muted">
               Start the environment with{" "}
               <code className="font-mono">npm run dev:all</code>.
             </p>
@@ -146,7 +146,7 @@ export function DevDashboardPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-border text-[10.5px] uppercase tracking-[0.08em] text-faint">
+                <tr className="border-b border-border text-[11.5px] uppercase tracking-[0.08em] text-faint">
                   <th className="px-4 py-2 font-semibold">Project</th>
                   <th className="px-4 py-2 font-semibold">Process</th>
                   <th className="px-4 py-2 font-semibold">State</th>
@@ -158,7 +158,7 @@ export function DevDashboardPage() {
               </thead>
               <tbody className="divide-y divide-border">
                 {processes.map((process) => (
-                  <tr key={process.id} className="text-[12.5px]">
+                  <tr key={process.id} className="text-[13.5px]">
                     <td className="px-4 py-2.5 font-medium text-text">
                       {process.projectId}
                     </td>
@@ -179,17 +179,17 @@ export function DevDashboardPage() {
                         {process.health}
                       </Badge>
                     </td>
-                    <td className="px-4 py-2.5 font-mono text-[11.5px] text-muted">
+                    <td className="px-4 py-2.5 font-mono text-[12.5px] text-muted">
                       {process.port ?? "—"}
                     </td>
-                    <td className="px-4 py-2.5 font-mono text-[11.5px] text-muted">
+                    <td className="px-4 py-2.5 font-mono text-[12.5px] text-muted">
                       {process.pid ?? "—"}
                     </td>
                     <td className="px-4 py-2.5 text-right">
                       <button
                         type="button"
                         onClick={() => setSelected(process.id)}
-                        className="inline-flex items-center gap-1 text-[11.5px] font-medium text-accent hover:underline"
+                        className="inline-flex items-center gap-1 text-[12.5px] font-medium text-accent hover:underline"
                       >
                         <Icon name="Terminal" className="size-3.5" />
                         View
@@ -208,16 +208,16 @@ export function DevDashboardPage() {
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-2.5">
             <div className="flex items-center gap-2">
               <Icon name="Terminal" className="size-4 text-muted" />
-              <span className="font-mono text-[12px] text-text">{selected}</span>
+              <span className="font-mono text-[13px] text-text">{selected}</span>
               {logLoading ? (
-                <span className="text-[11px] text-faint">loading…</span>
+                <span className="text-[12px] text-faint">loading…</span>
               ) : null}
             </div>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => void loadLog(selected)}
-                className="text-[11.5px] font-medium text-accent hover:underline"
+                className="text-[12.5px] font-medium text-accent hover:underline"
               >
                 Reload
               </button>
@@ -227,13 +227,13 @@ export function DevDashboardPage() {
                   setSelected(null);
                   setLog(null);
                 }}
-                className="text-[11.5px] font-medium text-muted hover:text-text"
+                className="text-[12.5px] font-medium text-muted hover:text-text"
               >
                 Close
               </button>
             </div>
           </div>
-          <pre className="max-h-80 overflow-auto bg-bg-subtle px-4 py-3 font-mono text-[11.5px] leading-relaxed text-muted">
+          <pre className="max-h-80 overflow-auto bg-bg-subtle px-4 py-3 font-mono text-[12.5px] leading-relaxed text-muted">
             {logError
               ? logError
               : log && log.lines.length > 0
@@ -244,15 +244,15 @@ export function DevDashboardPage() {
       ) : null}
 
       <Card className="mt-3">
-        <h2 className="text-[13.5px] font-semibold text-text">Commands</h2>
+        <h2 className="text-[14.5px] font-semibold text-text">Commands</h2>
         <div className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
           {commands.map((item) => (
             <div
               key={item.cmd}
               className="flex items-center justify-between gap-2 rounded-[7px] border border-border bg-surface-2 px-2.5 py-1.5"
             >
-              <code className="font-mono text-[11.5px] text-text">{item.cmd}</code>
-              <span className="text-[10.5px] text-faint">{item.note}</span>
+              <code className="font-mono text-[12.5px] text-text">{item.cmd}</code>
+              <span className="text-[11.5px] text-faint">{item.note}</span>
             </div>
           ))}
         </div>

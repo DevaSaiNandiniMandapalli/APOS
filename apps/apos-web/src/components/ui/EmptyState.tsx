@@ -27,9 +27,9 @@ export function EmptyState({
           {icon}
         </div>
       ) : null}
-      <p className="text-[15px] font-semibold text-text">{title}</p>
+      <p className="text-[16px] font-semibold text-text">{title}</p>
       {description ? (
-        <p className="mt-1.5 max-w-md text-[13px] leading-relaxed text-muted">
+        <p className="mt-1.5 max-w-md text-[14px] leading-relaxed text-muted">
           {description}
         </p>
       ) : null}

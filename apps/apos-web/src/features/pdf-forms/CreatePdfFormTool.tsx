@@ -231,18 +231,18 @@ function PlacementPreview({
     <div>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-[13px] font-semibold text-text">Placement preview</h2>
-          <p className="mt-0.5 text-[11px] text-muted">
+          <h2 className="text-[14px] font-semibold text-text">Placement preview</h2>
+          <p className="mt-0.5 text-[12px] text-muted">
             Schematic only. Coordinates are in PDF points from the bottom-left of the page.
           </p>
         </div>
         {pageCount > 1 ? (
-          <label className="flex items-center gap-1.5 text-[11px] text-muted">
+          <label className="flex items-center gap-1.5 text-[12px] text-muted">
             Page
             <select
               value={pageNumber}
               onChange={(event) => onPageChange(Number(event.target.value))}
-              className="h-8 rounded-[6px] border border-border bg-surface px-2 text-[11.5px] text-text outline-none focus:border-accent/50"
+              className="h-8 rounded-[6px] border border-border bg-surface px-2 text-[12.5px] text-text outline-none focus:border-accent/50"
               aria-label="Preview page"
             >
               {Array.from({ length: pageCount }, (_, index) => index + 1).map((page) => (
@@ -260,7 +260,7 @@ function PlacementPreview({
           style={{ aspectRatio: `${pageWidth} / ${pageHeight}` }}
         >
           {visible.length === 0 ? (
-            <p className="absolute inset-0 flex items-center justify-center px-3 text-center text-[10.5px] text-neutral-500">
+            <p className="absolute inset-0 flex items-center justify-center px-3 text-center text-[11.5px] text-neutral-500">
               No fields on this page
             </p>
           ) : (
@@ -301,7 +301,7 @@ function PlacementPreview({
                       ))
                     : null}
                   <span
-                    className="absolute max-w-[45%] truncate text-[7px] font-medium text-neutral-700"
+                    className="absolute max-w-[45%] truncate text-[8px] font-medium text-neutral-700"
                     style={{ left: `${Math.min(left + width + 0.8, 55)}%`, top: `${top}%` }}
                   >
                     {draft.name}
@@ -445,8 +445,8 @@ export function CreatePdfFormTool() {
         <>
           <ConversionPrivacyDisclosure mode="browser" />
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Real PDF fields</h2>
-            <ul className="mt-1.5 space-y-1 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Real PDF fields</h2>
+            <ul className="mt-1.5 space-y-1 text-[12.5px] leading-relaxed text-muted">
               <li>Fields are written into the AcroForm dictionary.</li>
               <li>Text, checkbox, radio and dropdown types are supported.</li>
               <li>Required flags and default values are written.</li>
@@ -456,8 +456,8 @@ export function CreatePdfFormTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">Limitations</h2>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Limitations</h2>
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               No XFA, JavaScript actions, signature fields, list boxes or push
               buttons are created. Nested/dotted field names are rejected. Existing
               unsupported fields in an uploaded PDF are preserved, not edited.
@@ -472,8 +472,8 @@ export function CreatePdfFormTool() {
             <div className="flex items-start gap-2.5">
               <Icon name="Check" className="mt-0.5 size-4 text-success" />
               <div>
-                <p className="text-[13px] font-medium text-text">Interactive form is ready</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="text-[14px] font-medium text-text">Interactive form is ready</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {String(result.summary?.createdCount ?? 0)} field
                   {Number(result.summary?.createdCount ?? 0) === 1 ? "" : "s"} created on{" "}
                   {String(result.summary?.pageCount ?? pageCount)} page
@@ -504,8 +504,8 @@ export function CreatePdfFormTool() {
         >
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             <div className="rounded-[9px] border border-border bg-surface-2 p-3">
-              <p className="text-[13px] font-medium text-text">Blank A4 document</p>
-              <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
+              <p className="text-[14px] font-medium text-text">Blank A4 document</p>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
                 One empty 595 × 842 pt page. No template or decorative fields are
                 added.
               </p>
@@ -520,8 +520,8 @@ export function CreatePdfFormTool() {
               </button>
             </div>
             <div className="rounded-[9px] border border-border bg-surface-2 p-3">
-              <p className="text-[13px] font-medium text-text">Existing PDF</p>
-              <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
+              <p className="text-[14px] font-medium text-text">Existing PDF</p>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
                 Keep the existing pages and content, then add new fields. Existing
                 supported fields are detected; unsupported fields are preserved.
               </p>
@@ -535,7 +535,7 @@ export function CreatePdfFormTool() {
               </div>
             </div>
           </div>
-          {loadingFile ? <p className="mt-2 text-[11.5px] text-muted">Reading PDF.</p> : null}
+          {loadingFile ? <p className="mt-2 text-[12.5px] text-muted">Reading PDF.</p> : null}
         </ToolStep>
       ) : (
         <>
@@ -545,10 +545,10 @@ export function CreatePdfFormTool() {
                 <Icon name={selected ? "FileText" : "Plus"} className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-medium text-text">
+                <p className="truncate text-[14px] font-medium text-text">
                   {selected?.name ?? "Blank A4 document"}
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {selected
                     ? `${formatBytes(selected.size)} · ${selected.pageCount} page${selected.pageCount === 1 ? "" : "s"} · PDF ${selected.pdfVersion}`
                     : `595 × 842 pt · 1 page`}
@@ -565,7 +565,7 @@ export function CreatePdfFormTool() {
                 type="button"
                 onClick={clearAll}
                 disabled={running}
-                className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11.5px]")}
+                className={buttonClasses("ghost", "sm", "h-8 px-2 text-[12.5px]")}
               >
                 Change source
               </button>
@@ -575,8 +575,8 @@ export function CreatePdfFormTool() {
 
           {selected ? (
             <Card>
-              <h2 className="text-[13px] font-semibold text-text">Source pages</h2>
-              <p className="mt-0.5 text-[11.5px] text-muted">
+              <h2 className="text-[14px] font-semibold text-text">Source pages</h2>
+              <p className="mt-0.5 text-[12.5px] text-muted">
                 Page content is preserved. New widgets are added on top.
               </p>
               <div className="mt-2 max-w-xl">
@@ -588,8 +588,8 @@ export function CreatePdfFormTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-[13px] font-semibold text-text">New fields</h2>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <h2 className="text-[14px] font-semibold text-text">New fields</h2>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   Each draft becomes a real AcroForm field when you create the PDF.
                 </p>
               </div>
@@ -614,7 +614,7 @@ export function CreatePdfFormTool() {
               ))}
             </div>
             {drafts.length === 0 ? (
-              <p className="mt-3 rounded-[7px] border border-dashed border-border bg-surface-2 px-3 py-4 text-center text-[11.5px] text-muted">
+              <p className="mt-3 rounded-[7px] border border-dashed border-border bg-surface-2 px-3 py-4 text-center text-[12.5px] text-muted">
                 No new fields yet. Use the buttons above to add one.
               </p>
             ) : null}
@@ -628,7 +628,7 @@ export function CreatePdfFormTool() {
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2">
                     <Badge tone="accent">{TYPE_META[draft.type].label}</Badge>
-                    <span className="truncate text-[12px] font-medium text-text">
+                    <span className="truncate text-[13px] font-medium text-text">
                       {draft.name || `Field ${index + 1}`}
                     </span>
                   </div>
@@ -636,7 +636,7 @@ export function CreatePdfFormTool() {
                     type="button"
                     onClick={() => removeField(draft.id)}
                     disabled={running}
-                    className={buttonClasses("ghost", "sm", "h-7 px-2 text-[11px]")}
+                    className={buttonClasses("ghost", "sm", "h-7 px-2 text-[12px]")}
                     aria-label={`Remove field ${index + 1}`}
                   >
                     Remove
@@ -645,19 +645,19 @@ export function CreatePdfFormTool() {
 
                 <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
                   <label className="col-span-2 block sm:col-span-3 lg:col-span-2">
-                    <span className="text-[10.5px] font-medium text-faint">Field name</span>
+                    <span className="text-[11.5px] font-medium text-faint">Field name</span>
                     <input
                       type="text"
                       value={draft.name}
                       maxLength={PDF_FORM_LIMITS.nameLength}
                       disabled={running}
                       onChange={(event) => updateDraft(draft.id, { name: event.target.value })}
-                      className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                       aria-label={`Field name ${index + 1}`}
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Page</span>
+                    <span className="text-[11.5px] font-medium text-faint">Page</span>
                     <input
                       type="number"
                       min={1}
@@ -666,12 +666,12 @@ export function CreatePdfFormTool() {
                       value={draft.pageNumber}
                       disabled={running}
                       onChange={(event) => updateDraft(draft.id, { pageNumber: Number(event.target.value) })}
-                      className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                       aria-label={`Field page ${index + 1}`}
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">X (left)</span>
+                    <span className="text-[11.5px] font-medium text-faint">X (left)</span>
                     <input
                       type="number"
                       min={0}
@@ -679,12 +679,12 @@ export function CreatePdfFormTool() {
                       value={draft.x}
                       disabled={running}
                       onChange={(event) => updateDraft(draft.id, { x: Number(event.target.value) })}
-                      className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                       aria-label={`Field X ${index + 1}`}
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Y (bottom)</span>
+                    <span className="text-[11.5px] font-medium text-faint">Y (bottom)</span>
                     <input
                       type="number"
                       min={0}
@@ -692,12 +692,12 @@ export function CreatePdfFormTool() {
                       value={draft.y}
                       disabled={running}
                       onChange={(event) => updateDraft(draft.id, { y: Number(event.target.value) })}
-                      className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                       aria-label={`Field Y ${index + 1}`}
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Width</span>
+                    <span className="text-[11.5px] font-medium text-faint">Width</span>
                     <input
                       type="number"
                       min={1}
@@ -705,12 +705,12 @@ export function CreatePdfFormTool() {
                       value={draft.width}
                       disabled={running}
                       onChange={(event) => updateDraft(draft.id, { width: Number(event.target.value) })}
-                      className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                       aria-label={`Field width ${index + 1}`}
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Height</span>
+                    <span className="text-[11.5px] font-medium text-faint">Height</span>
                     <input
                       type="number"
                       min={1}
@@ -718,7 +718,7 @@ export function CreatePdfFormTool() {
                       value={draft.height}
                       disabled={running}
                       onChange={(event) => updateDraft(draft.id, { height: Number(event.target.value) })}
-                      className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                       aria-label={`Field height ${index + 1}`}
                     />
                   </label>
@@ -728,18 +728,18 @@ export function CreatePdfFormTool() {
                   {draft.type === "text" ? (
                     <>
                       <label className="block">
-                        <span className="text-[10.5px] font-medium text-faint">Default value</span>
+                        <span className="text-[11.5px] font-medium text-faint">Default value</span>
                         <input
                           type="text"
                           value={typeof draft.defaultValue === "string" ? draft.defaultValue : ""}
                           disabled={running}
                           onChange={(event) => updateDraft(draft.id, { defaultValue: event.target.value })}
-                          className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                          className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                           aria-label={`Field default ${index + 1}`}
                         />
                       </label>
                       <label className="block">
-                        <span className="text-[10.5px] font-medium text-faint">Maximum length (optional)</span>
+                        <span className="text-[11.5px] font-medium text-faint">Maximum length (optional)</span>
                         <input
                           type="number"
                           min={1}
@@ -752,7 +752,7 @@ export function CreatePdfFormTool() {
                               maxLength: event.target.value === "" ? undefined : Number(event.target.value),
                             })
                           }
-                          className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                          className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                           aria-label={`Field max length ${index + 1}`}
                         />
                       </label>
@@ -760,7 +760,7 @@ export function CreatePdfFormTool() {
                   ) : null}
 
                   {draft.type === "checkbox" ? (
-                    <label className="flex items-center gap-2 text-[12px] text-muted">
+                    <label className="flex items-center gap-2 text-[13px] text-muted">
                       <input
                         type="checkbox"
                         checked={draft.defaultValue === true}
@@ -776,24 +776,24 @@ export function CreatePdfFormTool() {
                   {draft.type === "radio" || draft.type === "dropdown" ? (
                     <>
                       <label className="block">
-                        <span className="text-[10.5px] font-medium text-faint">Options (one per line)</span>
+                        <span className="text-[11.5px] font-medium text-faint">Options (one per line)</span>
                         <textarea
                           value={draft.optionsText}
                           rows={4}
                           disabled={running}
                           onChange={(event) => updateDraft(draft.id, { optionsText: event.target.value })}
-                          className="mt-0.5 w-full rounded-[6px] border border-border bg-surface px-2 py-1.5 text-[12px] text-text outline-none focus:border-accent/50"
+                          className="mt-0.5 w-full rounded-[6px] border border-border bg-surface px-2 py-1.5 text-[13px] text-text outline-none focus:border-accent/50"
                           aria-label={`Field options ${index + 1}`}
                         />
                       </label>
                       <label className="block" htmlFor={defaultId}>
-                        <span className="text-[10.5px] font-medium text-faint">Default option</span>
+                        <span className="text-[11.5px] font-medium text-faint">Default option</span>
                         <select
                           id={defaultId}
                           value={typeof draft.defaultValue === "string" ? draft.defaultValue : ""}
                           disabled={running}
                           onChange={(event) => updateDraft(draft.id, { defaultValue: event.target.value })}
-                          className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                          className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                           aria-label={`Field default ${index + 1}`}
                         >
                           <option value="">— No default —</option>
@@ -809,7 +809,7 @@ export function CreatePdfFormTool() {
                 </div>
 
                 <div className="mt-3 flex flex-wrap items-center gap-4">
-                  <label className="flex items-center gap-2 text-[12px] text-muted">
+                  <label className="flex items-center gap-2 text-[13px] text-muted">
                     <input
                       type="checkbox"
                       checked={draft.required}
@@ -820,7 +820,7 @@ export function CreatePdfFormTool() {
                     />
                     Required
                   </label>
-                  <span className="text-[10.5px] text-faint">
+                  <span className="text-[11.5px] text-faint">
                     {draft.type === "radio"
                       ? "Options stack vertically below Y."
                       : "Placement is in PDF points from the bottom-left."}
@@ -841,7 +841,7 @@ export function CreatePdfFormTool() {
                 onPageChange={setPreviewPage}
               />
               {previewDrafts.length !== drafts.length ? (
-                <p className="mt-2 text-[10.5px] text-faint">
+                <p className="mt-2 text-[11.5px] text-faint">
                   Showing {previewDrafts.length} of {drafts.length} fields on page {previewPage}.
                 </p>
               ) : null}
@@ -850,8 +850,8 @@ export function CreatePdfFormTool() {
 
           {validationErrors.length > 0 ? (
             <Card className="border-warning/30 bg-warning-soft/40">
-              <p className="text-[12px] font-medium text-text">Validation</p>
-              <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[11.5px] text-muted">
+              <p className="text-[13px] font-medium text-text">Validation</p>
+              <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[12.5px] text-muted">
                 {validationErrors.map((message) => (
                   <li key={message}>{message}</li>
                 ))}
@@ -874,7 +874,7 @@ export function CreatePdfFormTool() {
               <Icon name="FilePlus2" className="size-4" />
               Create interactive PDF
             </button>
-            <span className="text-[11px] text-faint">
+            <span className="text-[12px] text-faint">
               Writes real AcroForm fields, not flattened page graphics.
             </span>
           </div>

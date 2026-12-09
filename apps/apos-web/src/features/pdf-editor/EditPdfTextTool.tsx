@@ -260,8 +260,8 @@ export function EditPdfTextTool() {
             content that must remain unchanged underneath.
           </EditorStatusCard>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Shortcuts</h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Shortcuts</h2>
+            <ul className="mt-1.5 space-y-1 text-[12px] text-muted">
               <li>Ctrl/Cmd + Z — undo</li>
               <li>Ctrl/Cmd + Y — redo</li>
               <li>Drag a text box to move it</li>
@@ -297,7 +297,7 @@ export function EditPdfTextTool() {
             hint="Choose a PDF from your device"
           />
           {loadingFile ? (
-            <p className="mt-2 text-[11.5px] text-muted">Reading PDF…</p>
+            <p className="mt-2 text-[12.5px] text-muted">Reading PDF…</p>
           ) : null}
         </ToolStep>
       ) : (
@@ -339,7 +339,7 @@ export function EditPdfTextTool() {
               type="button"
               onClick={clearAll}
               disabled={running}
-              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11px]")}
+              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[12px]")}
             >
               Replace file
             </button>
@@ -350,8 +350,8 @@ export function EditPdfTextTool() {
 
           <div className="grid grid-cols-1 gap-3 xl:grid-cols-[230px_minmax(0,1fr)_290px]">
             <Card className="order-2 xl:order-1">
-              <h2 className="text-[13px] font-semibold text-text">Pages</h2>
-              <p className="mt-0.5 text-[10.5px] text-faint">
+              <h2 className="text-[14px] font-semibold text-text">Pages</h2>
+              <p className="mt-0.5 text-[11.5px] text-faint">
                 Click a page to edit it.
               </p>
               <div className="mt-2">
@@ -436,7 +436,7 @@ export function EditPdfTextTool() {
                   </>
                 )}
               />
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[12px] text-muted">
                 <span>
                   Page {pageNumber} of {pageCount || selected.pageCount} ·{" "}
                   {overlays.length} overlay{overlays.length === 1 ? "" : "s"} on this
@@ -448,14 +448,14 @@ export function EditPdfTextTool() {
 
             <Card className="order-3">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-[13px] font-semibold text-text">
+                <h2 className="text-[14px] font-semibold text-text">
                   Text properties
                 </h2>
                 {selectedOverlay ? (
                   <button
                     type="button"
                     onClick={() => deleteOverlay(selectedOverlay.id)}
-                    className={buttonClasses("ghost", "sm", "h-7 px-2 text-[10.5px] text-danger")}
+                    className={buttonClasses("ghost", "sm", "h-7 px-2 text-[11.5px] text-danger")}
                   >
                     Delete
                   </button>
@@ -464,7 +464,7 @@ export function EditPdfTextTool() {
               {selectedOverlay ? (
                 <div className="mt-2 space-y-2.5">
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Text</span>
+                    <span className="text-[11.5px] font-medium text-faint">Text</span>
                     <textarea
                       value={selectedOverlay.text}
                       onChange={(event) =>
@@ -472,12 +472,12 @@ export function EditPdfTextTool() {
                       }
                       rows={3}
                       aria-label="Overlay text"
-                      className="mt-0.5 w-full resize-y rounded-[6px] border border-border bg-surface px-2 py-1.5 text-[11.5px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 w-full resize-y rounded-[6px] border border-border bg-surface px-2 py-1.5 text-[12.5px] text-text outline-none focus:border-accent/50"
                     />
                   </label>
                   <div className="grid grid-cols-2 gap-2">
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">Font</span>
+                      <span className="text-[11.5px] font-medium text-faint">Font</span>
                       <select
                         value={selectedOverlay.font}
                         onChange={(event) =>
@@ -485,7 +485,7 @@ export function EditPdfTextTool() {
                             font: event.target.value as EditorFontId,
                           })
                         }
-                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                       >
                         <option value="helvetica">Helvetica</option>
                         <option value="times">Times</option>
@@ -493,7 +493,7 @@ export function EditPdfTextTool() {
                       </select>
                     </label>
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">
+                      <span className="text-[11.5px] font-medium text-faint">
                         Size ({selectedOverlay.fontSize}pt)
                       </span>
                       <input
@@ -506,13 +506,13 @@ export function EditPdfTextTool() {
                             fontSize: Math.max(6, Number(event.target.value) || 6),
                           })
                         }
-                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                       />
                     </label>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">Color</span>
+                      <span className="text-[11.5px] font-medium text-faint">Color</span>
                       <input
                         type="color"
                         value={selectedOverlay.color}
@@ -524,7 +524,7 @@ export function EditPdfTextTool() {
                       />
                     </label>
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">
+                      <span className="text-[11.5px] font-medium text-faint">
                         Opacity {Math.round(selectedOverlay.opacity * 100)}%
                       </span>
                       <input
@@ -554,7 +554,7 @@ export function EditPdfTextTool() {
                       className={buttonClasses(
                         selectedOverlay.bold ? "secondary" : "ghost",
                         "sm",
-                        "h-7 px-2 text-[11px] font-bold",
+                        "h-7 px-2 text-[12px] font-bold",
                       )}
                     >
                       B
@@ -570,7 +570,7 @@ export function EditPdfTextTool() {
                       className={buttonClasses(
                         selectedOverlay.italic ? "secondary" : "ghost",
                         "sm",
-                        "h-7 px-2 text-[11px] italic",
+                        "h-7 px-2 text-[12px] italic",
                       )}
                     >
                       I
@@ -584,7 +584,7 @@ export function EditPdfTextTool() {
                         className={buttonClasses(
                           selectedOverlay.align === align ? "secondary" : "ghost",
                           "sm",
-                          "h-7 px-2 text-[10.5px] capitalize",
+                          "h-7 px-2 text-[11.5px] capitalize",
                         )}
                       >
                         {align}
@@ -593,7 +593,7 @@ export function EditPdfTextTool() {
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">Rotation</span>
+                      <span className="text-[11.5px] font-medium text-faint">Rotation</span>
                       <select
                         value={selectedOverlay.rotation}
                         onChange={(event) =>
@@ -601,7 +601,7 @@ export function EditPdfTextTool() {
                             rotation: Number(event.target.value),
                           })
                         }
-                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                       >
                         <option value={0}>0°</option>
                         <option value={90}>90°</option>
@@ -610,7 +610,7 @@ export function EditPdfTextTool() {
                       </select>
                     </label>
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">
+                      <span className="text-[11.5px] font-medium text-faint">
                         Line spacing
                       </span>
                       <input
@@ -624,13 +624,13 @@ export function EditPdfTextTool() {
                             lineHeight: Math.max(0.8, Number(event.target.value) || 1.2),
                           })
                         }
-                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                       />
                     </label>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">Width (pt)</span>
+                      <span className="text-[11.5px] font-medium text-faint">Width (pt)</span>
                       <input
                         type="number"
                         min={20}
@@ -640,11 +640,11 @@ export function EditPdfTextTool() {
                             width: Math.max(20, Number(event.target.value) || 20),
                           })
                         }
-                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                       />
                     </label>
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">Height (pt)</span>
+                      <span className="text-[11.5px] font-medium text-faint">Height (pt)</span>
                       <input
                         type="number"
                         min={16}
@@ -654,13 +654,13 @@ export function EditPdfTextTool() {
                             height: Math.max(16, Number(event.target.value) || 16),
                           })
                         }
-                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                       />
                     </label>
                   </div>
                 </div>
               ) : (
-                <p className="mt-2 rounded-[7px] border border-dashed border-border px-2.5 py-4 text-center text-[11px] text-faint">
+                <p className="mt-2 rounded-[7px] border border-dashed border-border px-2.5 py-4 text-center text-[12px] text-faint">
                   Add text or select an overlay to edit its properties.
                 </p>
               )}
@@ -668,7 +668,7 @@ export function EditPdfTextTool() {
           </div>
 
           <ConversionPrivacyDisclosure mode="browser">
-            <p className="mt-1.5 text-[10.5px] text-faint">
+            <p className="mt-1.5 text-[11.5px] text-faint">
               Standard PDF fonts support Latin/WinAnsi text. Unsupported characters
               produce a clear export error rather than silent corruption.
             </p>
@@ -677,10 +677,10 @@ export function EditPdfTextTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">
+                <p className="text-[14px] font-medium text-text">
                   Export the edited PDF
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   The original file is never overwritten. Export writes a new PDF.
                 </p>
               </div>

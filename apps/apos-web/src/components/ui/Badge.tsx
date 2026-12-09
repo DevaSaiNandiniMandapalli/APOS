@@ -34,7 +34,7 @@ export function Badge({
       title={title}
       className={cn(
         "inline-flex items-center gap-1 rounded-full border px-2 py-0.5",
-        "text-[11px] font-medium leading-5 tracking-[0.01em]",
+        "text-[12px] font-medium leading-5 tracking-[0.01em]",
         tones[tone],
         className,
       )}

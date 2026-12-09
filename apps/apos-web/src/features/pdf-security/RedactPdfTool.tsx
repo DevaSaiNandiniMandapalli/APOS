@@ -307,8 +307,8 @@ export function RedactPdfTool() {
         <>
           <ConversionPrivacyDisclosure mode="browser" />
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">What is removed</h2>
-            <ul className="mt-1.5 space-y-1 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">What is removed</h2>
+            <ul className="mt-1.5 space-y-1 text-[12.5px] leading-relaxed text-muted">
               <li>Original text operators, fonts and hidden/OCR text.</li>
               <li>Original raster images and vector paths.</li>
               <li>AcroForm fields, widget appearances and JavaScript.</li>
@@ -319,16 +319,16 @@ export function RedactPdfTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">Important trade-off</h2>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Important trade-off</h2>
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               The output is image-only. Text is not selectable or searchable.
               Forms, links, comments and accessibility text are not preserved.
               Unrelated visible content remains, but becomes raster.
             </p>
           </Card>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Secure by design</h2>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Secure by design</h2>
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               Black boxes are painted into the rendered page before encoding.
               No original PDF objects are copied into the output. The source PDF
               is never overwritten.
@@ -343,8 +343,8 @@ export function RedactPdfTool() {
             <div className="flex items-start gap-2.5">
               <Icon name="ShieldCheck" className="mt-0.5 size-4 shrink-0 text-success" />
               <div>
-                <p className="text-[13px] font-medium text-text">Redacted PDF is ready</p>
-                <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted">
+                <p className="text-[14px] font-medium text-text">Redacted PDF is ready</p>
+                <p className="mt-0.5 text-[12.5px] leading-relaxed text-muted">
                   {result.summary.regionCount} region
                   {result.summary.regionCount === 1 ? "" : "s"} on{" "}
                   {redactionPagesLabel(regions)}. {result.summary.pageCount} page
@@ -358,22 +358,22 @@ export function RedactPdfTool() {
             </div>
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
               <div className="rounded-[7px] bg-surface/70 px-2.5 py-2">
-                <p className="text-[10.5px] text-faint">Pages</p>
-                <p className="text-[12.5px] font-semibold text-text">{result.summary.pageCount}</p>
+                <p className="text-[11.5px] text-faint">Pages</p>
+                <p className="text-[13.5px] font-semibold text-text">{result.summary.pageCount}</p>
               </div>
               <div className="rounded-[7px] bg-surface/70 px-2.5 py-2">
-                <p className="text-[10.5px] text-faint">Regions</p>
-                <p className="text-[12.5px] font-semibold text-text">{result.summary.regionCount}</p>
+                <p className="text-[11.5px] text-faint">Regions</p>
+                <p className="text-[13.5px] font-semibold text-text">{result.summary.regionCount}</p>
               </div>
               <div className="rounded-[7px] bg-surface/70 px-2.5 py-2">
-                <p className="text-[10.5px] text-faint">Output</p>
-                <p className="text-[12.5px] font-semibold text-text">
+                <p className="text-[11.5px] text-faint">Output</p>
+                <p className="text-[13.5px] font-semibold text-text">
                   {formatBytes(result.summary.outputBytes)}
                 </p>
               </div>
               <div className="rounded-[7px] bg-surface/70 px-2.5 py-2">
-                <p className="text-[10.5px] text-faint">Duration</p>
-                <p className="text-[12.5px] font-semibold text-text">{result.summary.durationMs} ms</p>
+                <p className="text-[11.5px] text-faint">Duration</p>
+                <p className="text-[13.5px] font-semibold text-text">{result.summary.durationMs} ms</p>
               </div>
             </div>
           </Card>
@@ -388,8 +388,8 @@ export function RedactPdfTool() {
       {fileError ? <ConversionErrorPanel error={fileError} /> : null}
       {previewError ? (
         <Card className="border-warning/30 bg-warning-soft/40">
-          <p className="text-[12px] font-medium text-text">Preview unavailable</p>
-          <p className="mt-1 text-[11.5px] text-muted">{previewError}</p>
+          <p className="text-[13px] font-medium text-text">Preview unavailable</p>
+          <p className="mt-1 text-[12.5px] text-muted">{previewError}</p>
         </Card>
       ) : null}
       {processError ? <ToolErrorPanel error={processError} /> : null}
@@ -409,8 +409,8 @@ export function RedactPdfTool() {
             title="Drop a PDF to redact securely"
             hint="Choose a PDF from your device"
           />
-          {loadingFile ? <p className="mt-2 text-[11.5px] text-muted">Reading PDF and checking for XFA.</p> : null}
-          <p className="mt-2 text-[11px] leading-relaxed text-faint">
+          {loadingFile ? <p className="mt-2 text-[12.5px] text-muted">Reading PDF and checking for XFA.</p> : null}
+          <p className="mt-2 text-[12px] leading-relaxed text-faint">
             Secure redaction rebuilds every page as an image. Text, forms, annotations,
             attachments and hidden content are not carried into the output.
           </p>
@@ -423,8 +423,8 @@ export function RedactPdfTool() {
                 <Icon name="FileText" className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-medium text-text">{selected.name}</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="truncate text-[14px] font-medium text-text">{selected.name}</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {formatBytes(selected.size)} · {selected.pageCount} page
                   {selected.pageCount === 1 ? "" : "s"} · PDF {selected.pdfVersion}
                 </p>
@@ -437,7 +437,7 @@ export function RedactPdfTool() {
                 type="button"
                 onClick={clearAll}
                 disabled={processing}
-                className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11.5px]")}
+                className={buttonClasses("ghost", "sm", "h-8 px-2 text-[12.5px]")}
               >
                 Replace file
               </button>
@@ -446,8 +446,8 @@ export function RedactPdfTool() {
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
             <Card className="min-w-0">
-              <h2 className="text-[13px] font-semibold text-text">Pages</h2>
-              <p className="mt-0.5 text-[11px] text-muted">
+              <h2 className="text-[14px] font-semibold text-text">Pages</h2>
+              <p className="mt-0.5 text-[12px] text-muted">
                 Thumbnails navigate pages. Redaction applies to every page.
               </p>
               <div className="mt-3 max-h-[560px] overflow-y-auto pr-1">
@@ -494,7 +494,7 @@ export function RedactPdfTool() {
                     >
                       −
                     </button>
-                    <span className="min-w-12 text-center text-[11.5px] tabular-nums text-muted">
+                    <span className="min-w-12 text-center text-[12.5px] tabular-nums text-muted">
                       {Math.round(zoom * 100)}%
                     </span>
                     <button
@@ -508,7 +508,7 @@ export function RedactPdfTool() {
                     <button
                       type="button"
                       onClick={() => void fitWidth()}
-                      className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11px]")}
+                      className={buttonClasses("ghost", "sm", "h-8 px-2 text-[12px]")}
                     >
                       Fit
                     </button>
@@ -525,7 +525,7 @@ export function RedactPdfTool() {
                     >
                       <Icon name="ChevronLeft" className="size-3.5" />
                     </button>
-                    <label className="flex items-center gap-1.5 text-[11.5px] text-muted">
+                    <label className="flex items-center gap-1.5 text-[12.5px] text-muted">
                       Page
                       <input
                         type="number"
@@ -538,7 +538,7 @@ export function RedactPdfTool() {
                             setPageNumber(next);
                           }
                         }}
-                        className="h-8 w-16 rounded-[6px] border border-border bg-surface px-2 text-center text-[11.5px] text-text outline-none focus:border-accent/50"
+                        className="h-8 w-16 rounded-[6px] border border-border bg-surface px-2 text-center text-[12.5px] text-text outline-none focus:border-accent/50"
                         aria-label="Current page"
                       />
                       of {selected.pageCount}
@@ -553,7 +553,7 @@ export function RedactPdfTool() {
                       <Icon name="ChevronRight" className="size-3.5" />
                     </button>
                   </div>
-                  <label className="flex items-center gap-2 text-[11.5px] text-muted">
+                  <label className="flex items-center gap-2 text-[12.5px] text-muted">
                     <input
                       type="checkbox"
                       checked={previewBlackout}
@@ -567,7 +567,7 @@ export function RedactPdfTool() {
 
               {loadingPdf ? (
                 <Card>
-                  <p className="flex items-center gap-2 text-[12px] text-muted">
+                  <p className="flex items-center gap-2 text-[13px] text-muted">
                     <Icon name="LoaderCircle" className="size-4 animate-spin" />
                     Loading the page renderer.
                   </p>
@@ -591,8 +591,8 @@ export function RedactPdfTool() {
               <Card>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h2 className="text-[13px] font-semibold text-text">Pending redactions</h2>
-                    <p className="mt-0.5 text-[11.5px] text-muted">
+                    <h2 className="text-[14px] font-semibold text-text">Pending redactions</h2>
+                    <p className="mt-0.5 text-[12.5px] text-muted">
                       {regions.length === 0
                         ? "No regions marked yet."
                         : `${regions.length} region${regions.length === 1 ? "" : "s"} on ${redactionPagesLabel(regions)}.`}
@@ -603,7 +603,7 @@ export function RedactPdfTool() {
                       type="button"
                       onClick={clearPage}
                       disabled={pageRegions.length === 0 || processing || Boolean(result)}
-                      className={buttonClasses("ghost", "sm", "h-7 px-2 text-[11px]")}
+                      className={buttonClasses("ghost", "sm", "h-7 px-2 text-[12px]")}
                     >
                       Clear page
                     </button>
@@ -611,7 +611,7 @@ export function RedactPdfTool() {
                       type="button"
                       onClick={() => setRegions([])}
                       disabled={regions.length === 0 || processing || Boolean(result)}
-                      className={buttonClasses("ghost", "sm", "h-7 px-2 text-[11px]")}
+                      className={buttonClasses("ghost", "sm", "h-7 px-2 text-[12px]")}
                     >
                       Clear all
                     </button>
@@ -621,8 +621,8 @@ export function RedactPdfTool() {
                   <ul className="mt-3 divide-y divide-border rounded-[8px] border border-border">
                     {regions.map((region, index) => (
                       <li key={region.id} className="flex flex-wrap items-center gap-2 px-3 py-2">
-                        <span className="text-[11px] tabular-nums text-faint">#{index + 1}</span>
-                        <span className="min-w-0 flex-1 text-[11.5px] text-text">
+                        <span className="text-[12px] tabular-nums text-faint">#{index + 1}</span>
+                        <span className="min-w-0 flex-1 text-[12.5px] text-text">
                           Page {region.pageNumber} · {Math.round(region.x * 100)}% /{" "}
                           {Math.round(region.y * 100)}% ·{" "}
                           {Math.round(region.width * 100)}% × {Math.round(region.height * 100)}%
@@ -631,7 +631,7 @@ export function RedactPdfTool() {
                           type="button"
                           onClick={() => removeRegion(region.id)}
                           disabled={processing || Boolean(result)}
-                          className={buttonClasses("ghost", "sm", "h-7 px-2 text-[11px]")}
+                          className={buttonClasses("ghost", "sm", "h-7 px-2 text-[12px]")}
                           aria-label={`Remove redaction region ${index + 1}`}
                         >
                           Remove
@@ -641,12 +641,12 @@ export function RedactPdfTool() {
                   </ul>
                 ) : null}
                 {regionErrors.length > 0 && regions.length > 0 ? (
-                  <p className="mt-2 text-[11px] text-warning">{regionErrors[0]}</p>
+                  <p className="mt-2 text-[12px] text-warning">{regionErrors[0]}</p>
                 ) : null}
               </Card>
 
               <Card>
-                <label className="flex items-start gap-2.5 text-[11.5px] leading-relaxed text-muted">
+                <label className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-muted">
                   <input
                     type="checkbox"
                     checked={sanitizeMetadata}
@@ -677,7 +677,7 @@ export function RedactPdfTool() {
                   <Icon name="Eraser" className="size-4" />
                   Apply permanent redaction
                 </button>
-                <span className="text-[11px] text-faint">
+                <span className="text-[12px] text-faint">
                   {regions.length === 0
                     ? "Mark at least one region first."
                     : "A confirmation is required before permanent removal."}
@@ -708,10 +708,10 @@ export function RedactPdfTool() {
                 <Icon name="AlertTriangle" className="size-4" />
               </span>
               <div>
-                <h2 id="redact-confirm-title" className="text-[16px] font-semibold text-text">
+                <h2 id="redact-confirm-title" className="text-[17px] font-semibold text-text">
                   Permanently redact this PDF?
                 </h2>
-                <p className="mt-1 text-[12px] leading-relaxed text-muted">
+                <p className="mt-1 text-[13px] leading-relaxed text-muted">
                   This cannot be undone. {regions.length} marked region
                   {regions.length === 1 ? "" : "s"} on {redactionPagesLabel(regions)} will
                   be blacked out. All {pageCount} page{pageCount === 1 ? "" : "s"} will be
@@ -720,7 +720,7 @@ export function RedactPdfTool() {
                 </p>
               </div>
             </div>
-            <label className="mt-4 flex cursor-pointer items-start gap-2 rounded-[8px] border border-danger/25 bg-danger-soft/30 px-3 py-2.5 text-[11.5px] leading-relaxed text-muted">
+            <label className="mt-4 flex cursor-pointer items-start gap-2 rounded-[8px] border border-danger/25 bg-danger-soft/30 px-3 py-2.5 text-[12.5px] leading-relaxed text-muted">
               <input
                 ref={confirmRef}
                 type="checkbox"

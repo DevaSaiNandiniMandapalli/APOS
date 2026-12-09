@@ -142,8 +142,8 @@ export function PdfToJsonTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">What the JSON contains</h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">What the JSON contains</h2>
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>Schema version and source name.</li>
               <li>PDF.js metadata object.</li>
               <li>Page width, height and rotation.</li>
@@ -152,8 +152,8 @@ export function PdfToJsonTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">Coordinate caveat</h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Coordinate caveat</h2>
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               Positions are PDF.js text-item coordinates, not a semantic reading
               order or a reconstructed layout tree. Encrypted PDFs must be
               unlocked first.
@@ -184,7 +184,7 @@ export function PdfToJsonTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <h2 className="text-[13px] font-semibold text-text">JSON preview</h2>
+                <h2 className="text-[14px] font-semibold text-text">JSON preview</h2>
                 <Badge tone="neutral">schema v1</Badge>
               </div>
               <button
@@ -196,7 +196,7 @@ export function PdfToJsonTool() {
                 {copied ? "Copied" : "Copy JSON"}
               </button>
             </div>
-            <pre className="mt-2 max-h-80 overflow-auto rounded-[7px] bg-surface-2 p-3 text-[10.5px] leading-relaxed text-text">
+            <pre className="mt-2 max-h-80 overflow-auto rounded-[7px] bg-surface-2 p-3 text-[11.5px] leading-relaxed text-text">
               {result.json.slice(0, 20_000)}
             </pre>
           </Card>
@@ -232,22 +232,22 @@ export function PdfToJsonTool() {
                 <Icon name="FileText" className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-medium text-text">{file.name}</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="truncate text-[14px] font-medium text-text">{file.name}</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {formatBytes(file.size)} · PDF · JSON export
                 </p>
               </div>
               <button
                 type="button"
                 onClick={reset}
-                className="text-[11.5px] font-medium text-accent hover:underline"
+                className="text-[12.5px] font-medium text-accent hover:underline"
               >
                 Replace
               </button>
             </div>
           </Card>
           <ConversionPrivacyDisclosure mode="browser">
-            <p className="mt-1.5 text-[10.5px] text-faint">
+            <p className="mt-1.5 text-[11.5px] text-faint">
               PDF metadata and text items are serialized in this tab. No PDF
               bytes or JSON leave the browser.
             </p>
@@ -255,8 +255,8 @@ export function PdfToJsonTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">Export structured JSON</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="text-[14px] font-medium text-text">Export structured JSON</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   source unchanged · browser-local · schema v1
                 </p>
               </div>

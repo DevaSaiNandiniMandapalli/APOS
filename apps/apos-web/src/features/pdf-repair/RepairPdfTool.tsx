@@ -99,10 +99,10 @@ export function RepairPdfTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               What repair can do
             </h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>Rebuild a damaged or missing cross-reference table.</li>
               <li>Rewrite recoverable object references.</li>
               <li>Recover a readable page tree when objects still exist.</li>
@@ -110,10 +110,10 @@ export function RepairPdfTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               What repair cannot do
             </h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               It cannot reconstruct deleted page content or corrupted embedded
               images. An unrecoverable file returns a clear error instead of a
               PDF containing empty pages.
@@ -129,14 +129,14 @@ export function RepairPdfTool() {
           onReset={reset}
         >
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Page recovery</h2>
-            <p className="mt-1 text-[12px] text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Page recovery</h2>
+            <p className="mt-1 text-[13px] text-muted">
               Source pages:{" "}
               <span className="font-semibold text-text">{String(pagesBefore ?? "-")}</span>{" "}
               · Repaired pages:{" "}
               <span className="font-semibold text-text">{String(pagesAfter ?? "-")}</span>
             </p>
-            <p className="mt-1 text-[11px] leading-relaxed text-faint">
+            <p className="mt-1 text-[12px] leading-relaxed text-faint">
               The repaired file was reopened by the engine. Page equality is
               required before the output is returned.
             </p>
@@ -189,10 +189,10 @@ export function RepairPdfTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">
+                <p className="text-[14px] font-medium text-text">
                   Inspect and rebuild
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   Source unchanged · validated new PDF · detailed warnings
                 </p>
               </div>

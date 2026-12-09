@@ -76,10 +76,10 @@ export function DocumentTimelineTool() {
       mode="browser"
       aside={
         <Card>
-          <h2 className="text-[13px] font-semibold text-text">
+          <h2 className="text-[14px] font-semibold text-text">
             Revisions can hide content
           </h2>
-          <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+          <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
             Incrementally updated PDFs keep earlier layers. Text that was
             "deleted" in the latest revision may still live in a previous
             one and remain extractable. A full resave or flatten drops old
@@ -117,8 +117,8 @@ export function DocumentTimelineTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="truncate text-[13px] font-medium text-text">{file.name}</p>
-                <p className="mt-0.5 text-[11px] text-muted">
+                <p className="truncate text-[14px] font-medium text-text">{file.name}</p>
+                <p className="mt-0.5 text-[12px] text-muted">
                   {report
                     ? `${report.revisions} revision marker(s) · ${report.incrementalUpdates} incremental update(s) · PDF ${report.pdfVersion ?? "?"}`
                     : "analyzing..."}
@@ -140,7 +140,7 @@ export function DocumentTimelineTool() {
 
           {running ? (
             <Card>
-              <p className="flex items-center gap-2 text-[12.5px] text-muted">
+              <p className="flex items-center gap-2 text-[13.5px] text-muted">
                 <Icon name="LoaderCircle" className="size-4 animate-spin" />
                 Reading the file's history...
               </p>
@@ -150,7 +150,7 @@ export function DocumentTimelineTool() {
           {report && !running ? (
             <>
               <Card>
-                <h2 className="text-[13px] font-semibold text-text">History</h2>
+                <h2 className="text-[14px] font-semibold text-text">History</h2>
                 <ol className="mt-2 space-y-0">
                   {report.events.map((event, index) => (
                     <li key={`${event.label}-${index}`} className="relative flex gap-3 pb-4 last:pb-0">
@@ -161,12 +161,12 @@ export function DocumentTimelineTool() {
                         ) : null}
                       </div>
                       <div className="min-w-0 pb-1">
-                        <p className="text-[12.5px] font-medium text-text">
+                        <p className="text-[13.5px] font-medium text-text">
                           {event.when ? `${event.when} - ` : ""}
                           {event.label}
                         </p>
-                        <p className="mt-0.5 text-[11px] leading-relaxed text-muted">{event.detail}</p>
-                        <p className="mt-0.5 text-[10px] text-faint">{_SOURCE_LABEL[event.source]}</p>
+                        <p className="mt-0.5 text-[12px] leading-relaxed text-muted">{event.detail}</p>
+                        <p className="mt-0.5 text-[11px] text-faint">{_SOURCE_LABEL[event.source]}</p>
                       </div>
                     </li>
                   ))}
@@ -175,10 +175,10 @@ export function DocumentTimelineTool() {
 
               {report.anomalies.length > 0 ? (
                 <Card className="border-warning/30 bg-warning-soft/40">
-                  <h2 className="text-[13px] font-semibold text-text">Anomalies</h2>
+                  <h2 className="text-[14px] font-semibold text-text">Anomalies</h2>
                   <ul className="mt-1.5 space-y-1">
                     {report.anomalies.map((anomaly) => (
-                      <li key={anomaly.id} className="flex gap-1.5 text-[11.5px] leading-relaxed text-muted">
+                      <li key={anomaly.id} className="flex gap-1.5 text-[12.5px] leading-relaxed text-muted">
                         <Icon name="TriangleAlert" className="mt-0.5 size-3.5 shrink-0 text-warning" />
                         {anomaly.detail}
                       </li>
@@ -188,8 +188,8 @@ export function DocumentTimelineTool() {
               ) : null}
 
               <Card>
-                <h2 className="text-[13px] font-semibold text-text">Recorded facts</h2>
-                <div className="mt-1 grid grid-cols-2 gap-x-6 gap-y-1 text-[11.5px] text-muted">
+                <h2 className="text-[14px] font-semibold text-text">Recorded facts</h2>
+                <div className="mt-1 grid grid-cols-2 gap-x-6 gap-y-1 text-[12.5px] text-muted">
                   <p><span className="font-medium text-text">Created:</span> {report.created ?? "not recorded"}</p>
                   <p><span className="font-medium text-text">Modified:</span> {report.modified ?? "not recorded"}</p>
                   <p><span className="font-medium text-text">Producer:</span> {report.producer ?? "not recorded"}</p>

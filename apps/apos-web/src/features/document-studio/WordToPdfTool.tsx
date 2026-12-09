@@ -137,10 +137,10 @@ export function WordToPdfTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Preserved in the PDF
             </h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>Headings and paragraph text.</li>
               <li>Basic bold, italic and underline runs.</li>
               <li>Simple bullet/numbered lists.</li>
@@ -149,10 +149,10 @@ export function WordToPdfTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Not layout-identical
             </h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               Exact Word pagination, columns, headers/footers, text boxes,
               footnotes, fields, tracked changes and advanced numbering are not
               preserved. LibreOffice is not installed; Office to PDF remains
@@ -209,8 +209,8 @@ export function WordToPdfTool() {
                 <Icon name="FileType2" className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-medium text-text">{file.name}</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="truncate text-[14px] font-medium text-text">{file.name}</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {formatBytes(file.size)} · DOCX · local content render
                 </p>
                 <Badge tone="warning" className="mt-1.5">
@@ -220,7 +220,7 @@ export function WordToPdfTool() {
               <button
                 type="button"
                 onClick={reset}
-                className="text-[11.5px] font-medium text-accent hover:underline"
+                className="text-[12.5px] font-medium text-accent hover:underline"
               >
                 Replace
               </button>
@@ -232,7 +232,7 @@ export function WordToPdfTool() {
             description="Choose whether embedded images and tables are included. Text is always rendered."
           >
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <label className="flex items-center gap-2 rounded-[7px] border border-border bg-surface-2 px-2.5 py-2 text-[11.5px] text-text">
+              <label className="flex items-center gap-2 rounded-[7px] border border-border bg-surface-2 px-2.5 py-2 text-[12.5px] text-text">
                 <input
                   type="checkbox"
                   checked={includeTables}
@@ -242,7 +242,7 @@ export function WordToPdfTool() {
                 />
                 Include tables
               </label>
-              <label className="flex items-center gap-2 rounded-[7px] border border-border bg-surface-2 px-2.5 py-2 text-[11.5px] text-text">
+              <label className="flex items-center gap-2 rounded-[7px] border border-border bg-surface-2 px-2.5 py-2 text-[12.5px] text-text">
                 <input
                   type="checkbox"
                   checked={includeImages}
@@ -262,8 +262,8 @@ export function WordToPdfTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">Render DOCX to PDF</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="text-[14px] font-medium text-text">Render DOCX to PDF</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   Source unchanged · validated PDF · local service
                 </p>
               </div>

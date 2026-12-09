@@ -7,7 +7,7 @@ import remarkGfm from "remark-gfm";
  */
 export function MarkdownPreview({ markdown }: { markdown: string }) {
   return (
-    <div className="apos-markdown text-[13px] leading-relaxed text-text">
+    <div className="apos-markdown text-[14px] leading-relaxed text-text">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         skipHtml
@@ -16,17 +16,17 @@ export function MarkdownPreview({ markdown }: { markdown: string }) {
         }
         components={{
           h1: ({ children }) => (
-            <h1 className="mb-3 mt-5 border-b border-border pb-1.5 text-[22px] font-semibold leading-tight text-accent first:mt-0">
+            <h1 className="mb-3 mt-5 border-b border-border pb-1.5 text-[23px] font-semibold leading-tight text-accent first:mt-0">
               {children}
             </h1>
           ),
           h2: ({ children }) => (
-            <h2 className="mb-2 mt-5 text-[18px] font-semibold leading-tight text-text">
+            <h2 className="mb-2 mt-5 text-[19px] font-semibold leading-tight text-text">
               {children}
             </h2>
           ),
           h3: ({ children }) => (
-            <h3 className="mb-1.5 mt-4 text-[15px] font-semibold text-text">
+            <h3 className="mb-1.5 mt-4 text-[16px] font-semibold text-text">
               {children}
             </h3>
           ),
@@ -46,11 +46,11 @@ export function MarkdownPreview({ markdown }: { markdown: string }) {
           code: ({ className, children }) => {
             const block = Boolean(className);
             return block ? (
-              <code className="block overflow-x-auto whitespace-pre rounded-[6px] bg-surface-3 p-3 font-mono text-[11.5px] leading-relaxed text-text">
+              <code className="block overflow-x-auto whitespace-pre rounded-[6px] bg-surface-3 p-3 font-mono text-[12.5px] leading-relaxed text-text">
                 {children}
               </code>
             ) : (
-              <code className="rounded-[3px] bg-surface-3 px-1 py-0.5 font-mono text-[11.5px] text-text">
+              <code className="rounded-[3px] bg-surface-3 px-1 py-0.5 font-mono text-[12.5px] text-text">
                 {children}
               </code>
             );
@@ -58,7 +58,7 @@ export function MarkdownPreview({ markdown }: { markdown: string }) {
           pre: ({ children }) => <pre className="my-3">{children}</pre>,
           table: ({ children }) => (
             <div className="my-3 overflow-x-auto rounded-[7px] border border-border">
-              <table className="w-full border-collapse text-[11.5px]">
+              <table className="w-full border-collapse text-[12.5px]">
                 {children}
               </table>
             </div>
@@ -87,7 +87,7 @@ export function MarkdownPreview({ markdown }: { markdown: string }) {
             </a>
           ),
           img: ({ alt }) => (
-            <span className="my-1 inline-block rounded-[5px] border border-dashed border-border-strong bg-surface-2 px-2 py-1 text-[11px] text-faint">
+            <span className="my-1 inline-block rounded-[5px] border border-dashed border-border-strong bg-surface-2 px-2 py-1 text-[12px] text-faint">
               [Image not loaded: {alt || "no alt text"}]
             </span>
           ),

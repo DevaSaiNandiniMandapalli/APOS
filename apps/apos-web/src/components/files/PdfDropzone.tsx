@@ -70,9 +70,9 @@ export function PdfDropzone({
       <span className="mx-auto flex size-11 items-center justify-center rounded-[10px] border border-border bg-surface text-muted">
         <Icon name="Upload" className="size-5" />
       </span>
-      <p className="mt-3 text-[14px] font-semibold text-text">{title}</p>
-      <p className="mt-1 text-[12.5px] text-muted">{hint}</p>
-      <p className="mt-3 text-[11px] text-faint">
+      <p className="mt-3 text-[15px] font-semibold text-text">{title}</p>
+      <p className="mt-1 text-[13.5px] text-muted">{hint}</p>
+      <p className="mt-3 text-[12px] text-faint">
         PDF only · processed locally · no upload
       </p>
     </div>

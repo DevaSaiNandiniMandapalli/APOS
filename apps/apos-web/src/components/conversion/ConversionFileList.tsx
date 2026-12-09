@@ -25,7 +25,7 @@ export function ConversionFileList({
 }) {
   if (items.length === 0) {
     return empty ? (
-      <p className="text-[11.5px] text-faint">{empty}</p>
+      <p className="text-[12.5px] text-faint">{empty}</p>
     ) : null;
   }
   return (
@@ -37,18 +37,18 @@ export function ConversionFileList({
         >
           <Icon name="FileText" className="size-4 shrink-0 text-muted" />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[12px] font-medium text-text">
+            <p className="truncate text-[13px] font-medium text-text">
               {item.name}
             </p>
-            <p className="text-[10.5px] text-faint">
+            <p className="text-[11.5px] text-faint">
               {formatBytes(item.size)}
               {item.meta ? ` · ${item.meta}` : ""}
             </p>
             {item.detail ? (
-              <p className="mt-0.5 text-[10.5px] text-muted">{item.detail}</p>
+              <p className="mt-0.5 text-[11.5px] text-muted">{item.detail}</p>
             ) : null}
             {item.error ? (
-              <p className="mt-0.5 text-[10.5px] text-danger">{item.error}</p>
+              <p className="mt-0.5 text-[11.5px] text-danger">{item.error}</p>
             ) : null}
           </div>
           {onRemove ? (

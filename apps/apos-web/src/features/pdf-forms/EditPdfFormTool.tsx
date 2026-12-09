@@ -285,8 +285,8 @@ export function EditPdfFormTool() {
         <>
           <ConversionPrivacyDisclosure mode="browser" />
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Safe editing</h2>
-            <ul className="mt-1.5 space-y-1 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Safe editing</h2>
+            <ul className="mt-1.5 space-y-1 text-[12.5px] leading-relaxed text-muted">
               <li>Flat, top-level field renaming only.</li>
               <li>Nested/dotted names cannot be renamed.</li>
               <li>Unsupported fields are preserved and listed.</li>
@@ -296,8 +296,8 @@ export function EditPdfFormTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">Not supported</h2>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Not supported</h2>
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               XFA forms, signature fields, push buttons and list boxes are not
               edited. Existing digital signatures can be invalidated by changing
               any form bytes.
@@ -312,8 +312,8 @@ export function EditPdfFormTool() {
             <div className="flex items-start gap-2.5">
               <Icon name="Check" className="mt-0.5 size-4 text-success" />
               <div>
-                <p className="text-[13px] font-medium text-text">Edited form is ready</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="text-[14px] font-medium text-text">Edited form is ready</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {String(result.summary?.updatedCount ?? 0)} field
                   {Number(result.summary?.updatedCount ?? 0) === 1 ? "" : "s"} updated
                   {Number(result.summary?.removedCount ?? 0) > 0
@@ -352,7 +352,7 @@ export function EditPdfFormTool() {
             title="Drop a PDF form to edit"
             hint="Choose a PDF with AcroForm fields"
           />
-          {loadingFile ? <p className="mt-2 text-[11.5px] text-muted">Reading form fields.</p> : null}
+          {loadingFile ? <p className="mt-2 text-[12.5px] text-muted">Reading form fields.</p> : null}
         </ToolStep>
       ) : (
         <>
@@ -362,8 +362,8 @@ export function EditPdfFormTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-[13px] font-semibold text-text">Form fields</h2>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <h2 className="text-[14px] font-semibold text-text">Form fields</h2>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {inspection.supportedCount} supported
                   {inspection.unsupportedCount > 0
                     ? ` · ${inspection.unsupportedCount} unsupported/preserved`
@@ -380,13 +380,13 @@ export function EditPdfFormTool() {
             </div>
             {inspection.pageCount > 1 ? (
               <label className="mt-2 block max-w-xs">
-                <span className="text-[10.5px] font-medium text-faint">Show fields for page</span>
+                <span className="text-[11.5px] font-medium text-faint">Show fields for page</span>
                 <select
                   value={pageFilter}
                   onChange={(event) =>
                     setPageFilter(event.target.value === "all" ? "all" : Number(event.target.value))
                   }
-                  className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[11.5px] text-text outline-none focus:border-accent/50"
+                  className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[12.5px] text-text outline-none focus:border-accent/50"
                   aria-label="Show fields for page"
                 >
                   <option value="all">All pages</option>
@@ -405,8 +405,8 @@ export function EditPdfFormTool() {
 
           {inspection.fields.length === 0 ? (
             <Card className="border-warning/30 bg-warning-soft/40">
-              <p className="text-[12.5px] font-medium text-text">No AcroForm fields detected</p>
-              <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
+              <p className="text-[13.5px] font-medium text-text">No AcroForm fields detected</p>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
                 This PDF has no editable AcroForm fields. It may be a flat scan or
                 an unsupported XFA form. Nothing is invented or shown as editable.
               </p>
@@ -422,7 +422,7 @@ export function EditPdfFormTool() {
                         <FormFieldSummary field={field} />
                         <FormFieldBadge field={field} />
                       </div>
-                      <p className="mt-2 rounded-[6px] border border-warning/25 bg-warning-soft/40 px-2 py-1.5 text-[11px] leading-relaxed text-muted">
+                      <p className="mt-2 rounded-[6px] border border-warning/25 bg-warning-soft/40 px-2 py-1.5 text-[12px] leading-relaxed text-muted">
                         Preserved without changes. {field.unsupportedReason ?? "This field type is not editable in this phase."}
                       </p>
                     </Card>
@@ -445,7 +445,7 @@ export function EditPdfFormTool() {
                           className={buttonClasses(
                             draft.remove ? "secondary" : "ghost",
                             "sm",
-                            "h-7 px-2 text-[11px]",
+                            "h-7 px-2 text-[12px]",
                           )}
                         >
                           {draft.remove ? "Undo removal" : "Remove field"}
@@ -454,29 +454,29 @@ export function EditPdfFormTool() {
                     </div>
 
                     {draft.remove ? (
-                      <p className="mt-2 rounded-[6px] border border-danger/25 bg-danger-soft/40 px-2 py-1.5 text-[11px] text-danger">
+                      <p className="mt-2 rounded-[6px] border border-danger/25 bg-danger-soft/40 px-2 py-1.5 text-[12px] text-danger">
                         This field will be removed from the saved PDF. The source
                         file is not changed.
                       </p>
                     ) : (
                       <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
                         <label className="block">
-                          <span className="text-[10.5px] font-medium text-faint">Field name</span>
+                          <span className="text-[11.5px] font-medium text-faint">Field name</span>
                           <input
                             type="text"
                             value={draft.newName}
                             maxLength={PDF_FORM_LIMITS.nameLength}
                             disabled={running}
                             onChange={(event) => updateDraft(field.name, { newName: event.target.value })}
-                            className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                            className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                             aria-label={`Rename ${field.name}`}
                           />
-                          <span className="mt-1 block text-[10px] leading-relaxed text-faint">
+                          <span className="mt-1 block text-[11px] leading-relaxed text-faint">
                             Flat names only. Nested/dotted renames are rejected.
                           </span>
                         </label>
                         <div className="block">
-                          <span className="text-[10.5px] font-medium text-faint">Current value</span>
+                          <span className="text-[11.5px] font-medium text-faint">Current value</span>
                           <div className="mt-0.5">
                             <FormValueControl
                               field={field}
@@ -487,7 +487,7 @@ export function EditPdfFormTool() {
                           </div>
                         </div>
                         <div className="flex flex-wrap items-center gap-4 md:col-span-2">
-                          <label className="flex items-center gap-2 text-[12px] text-muted">
+                          <label className="flex items-center gap-2 text-[13px] text-muted">
                             <input
                               type="checkbox"
                               checked={draft.required}
@@ -498,7 +498,7 @@ export function EditPdfFormTool() {
                             />
                             Required
                           </label>
-                          <label className="flex items-center gap-2 text-[12px] text-muted">
+                          <label className="flex items-center gap-2 text-[13px] text-muted">
                             <input
                               type="checkbox"
                               checked={draft.readOnly}
@@ -510,7 +510,7 @@ export function EditPdfFormTool() {
                             Read-only
                           </label>
                           {field.maxLength !== undefined ? (
-                            <span className="text-[11px] text-faint">Max {field.maxLength} characters</span>
+                            <span className="text-[12px] text-faint">Max {field.maxLength} characters</span>
                           ) : null}
                         </div>
                       </div>
@@ -523,8 +523,8 @@ export function EditPdfFormTool() {
 
           {validationErrors.length > 0 ? (
             <Card className="border-warning/30 bg-warning-soft/40">
-              <p className="text-[12px] font-medium text-text">Validation</p>
-              <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[11.5px] text-muted">
+              <p className="text-[13px] font-medium text-text">Validation</p>
+              <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[12.5px] text-muted">
                 {validationErrors.map((message) => (
                   <li key={message}>{message}</li>
                 ))}
@@ -534,8 +534,8 @@ export function EditPdfFormTool() {
 
           {unsupportedFields.length > 0 ? (
             <Card>
-              <p className="text-[12px] font-medium text-text">Preserved but unsupported</p>
-              <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
+              <p className="text-[13px] font-medium text-text">Preserved but unsupported</p>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
                 {unsupportedFields.map((field) => `${field.name} (${field.kind})`).join(", ")}.
                 These fields are carried through without modification and are
                 not included in the rename, remove or property controls.
@@ -559,7 +559,7 @@ export function EditPdfFormTool() {
               <Icon name="PenLine" className="size-4" />
               Save edited form
             </button>
-            <span className="text-[11px] text-faint">
+            <span className="text-[12px] text-faint">
               The output is reopened and checked before download.
             </span>
           </div>

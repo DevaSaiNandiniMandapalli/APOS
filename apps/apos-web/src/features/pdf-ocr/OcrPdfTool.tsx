@@ -233,8 +233,8 @@ export function OcrPdfTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">What the output contains</h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">What the output contains</h2>
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>A rendered page image for visual fidelity.</li>
               <li>An invisible, selectable OCR text layer.</li>
               <li>A separate UTF-8 text export.</li>
@@ -242,8 +242,8 @@ export function OcrPdfTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">Rasterized output</h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Rasterized output</h2>
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               OCR output is rasterized. It does not preserve original vector
               graphics or a prior selectable text layer; the invisible OCR text
               layer makes the result searchable. This is separate from the
@@ -288,12 +288,12 @@ export function OcrPdfTool() {
           />
           <Card>
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-[13px] font-semibold text-text">
+              <h2 className="text-[14px] font-semibold text-text">
                 Recognized text preview
               </h2>
               <Badge tone="neutral">{result.pageResults.length} pages</Badge>
             </div>
-            <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap rounded-[7px] bg-surface-2 p-3 text-[11px] leading-relaxed text-text">
+            <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap rounded-[7px] bg-surface-2 p-3 text-[12px] leading-relaxed text-text">
               {result.text.slice(0, 12000) || "No text was recognized."}
             </pre>
           </Card>
@@ -322,7 +322,7 @@ export function OcrPdfTool() {
             inputLabel="Choose a PDF or image for OCR"
           />
           {loadingFile ? (
-            <p className="mt-2 text-[11.5px] text-muted">Reading input…</p>
+            <p className="mt-2 text-[12.5px] text-muted">Reading input…</p>
           ) : null}
         </ToolStep>
       ) : (
@@ -335,7 +335,7 @@ export function OcrPdfTool() {
                 onChange={setPageNumber}
               />
             ) : (
-              <span className="text-[11px] text-muted">Image input · one page</span>
+              <span className="text-[12px] text-muted">Image input · one page</span>
             )}
             {input.kind === "pdf" ? (
               <>
@@ -355,7 +355,7 @@ export function OcrPdfTool() {
             <button
               type="button"
               onClick={clearAll}
-              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11px]")}
+              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[12px]")}
             >
               Replace file
             </button>
@@ -378,20 +378,20 @@ export function OcrPdfTool() {
                     alt={`OCR input ${input.file.name}`}
                     className="mx-auto max-h-[560px] w-auto max-w-full rounded-[6px] object-contain"
                   />
-                  <p className="mt-2 text-[11px] text-faint">
+                  <p className="mt-2 text-[12px] text-faint">
                     {input.width} × {input.height} px · {formatBytes(input.file.size)}
                   </p>
                 </Card>
               )}
             </div>
             <Card>
-              <h2 className="text-[13px] font-semibold text-text">OCR settings</h2>
+              <h2 className="text-[14px] font-semibold text-text">OCR settings</h2>
               <div className="mt-2 space-y-2.5">
                 <OptionField label="Language">
                   <select
                     value={language}
                     onChange={(event) => setLanguage(event.target.value)}
-                    className="h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                    className="h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                   >
                     {OCR_LANGUAGES.map((item) => (
                       <option key={item.code} value={item.code}>
@@ -435,7 +435,7 @@ export function OcrPdfTool() {
           </div>
 
           <ConversionPrivacyDisclosure mode="browser">
-            <p className="mt-1.5 text-[10.5px] text-faint">
+            <p className="mt-1.5 text-[11.5px] text-faint">
               Tesseract.js and its WASM core/language data are bundled as local
               application assets. No CDN or OCR endpoint is contacted.
             </p>
@@ -444,10 +444,10 @@ export function OcrPdfTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">
+                <p className="text-[14px] font-medium text-text">
                   Run local OCR
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {pages.size} page(s) selected · searchable PDF + TXT output
                 </p>
               </div>

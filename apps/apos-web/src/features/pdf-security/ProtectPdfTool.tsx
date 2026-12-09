@@ -186,10 +186,10 @@ export function ProtectPdfTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Encryption details
             </h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>Standard security handler, AES-256 (AESV3, revision 6).</li>
               <li>Opening the output requires the user password.</li>
               <li>Permissions are advisory flags, not tamper-proof DRM.</li>
@@ -198,10 +198,10 @@ export function ProtectPdfTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Permission limits
             </h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               Some viewers ignore PDF permission flags. Use a strong password
               and share the output only with intended recipients.
             </p>
@@ -239,7 +239,7 @@ export function ProtectPdfTool() {
             inputLabel="Choose a PDF to protect"
           />
           {reading ? (
-            <p className="mt-2 text-[11.5px] text-muted">Reading the PDF structure…</p>
+            <p className="mt-2 text-[12.5px] text-muted">Reading the PDF structure…</p>
           ) : null}
         </ToolStep>
       ) : (
@@ -337,10 +337,10 @@ export function ProtectPdfTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">
+                <p className="text-[14px] font-medium text-text">
                   Encrypt with AES-256
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {selected?.pageCount ?? 0} page(s) · output is a new file ·
                   passwords clear after processing
                 </p>

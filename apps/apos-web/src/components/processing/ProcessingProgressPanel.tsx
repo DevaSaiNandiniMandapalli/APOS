@@ -16,8 +16,8 @@ export function ProcessingProgressPanel({
         <Icon name="LoaderCircle" className="mt-0.5 size-4 shrink-0 animate-spin text-accent" />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[13px] font-medium text-text">{progress.message}</p>
-            <span className="text-[12px] tabular-nums text-muted">
+            <p className="text-[14px] font-medium text-text">{progress.message}</p>
+            <span className="text-[13px] tabular-nums text-muted">
               {progress.percent}%
             </span>
           </div>
@@ -28,14 +28,14 @@ export function ProcessingProgressPanel({
             />
           </div>
           <div className="mt-2 flex items-center justify-between gap-2">
-            <span className="text-[11px] text-faint">
+            <span className="text-[12px] text-faint">
               {progress.current} of {progress.total || "—"}
             </span>
             {onCancel ? (
               <button
                 type="button"
                 onClick={onCancel}
-                className={buttonClasses("ghost", "sm", "h-7 px-2 text-[11.5px]")}
+                className={buttonClasses("ghost", "sm", "h-7 px-2 text-[12.5px]")}
               >
                 Cancel
               </button>

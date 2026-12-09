@@ -128,10 +128,10 @@ export function UnlockPdfTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Authorization required
             </h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>No guessing, brute force or dictionary attacks.</li>
               <li>No external unlock website.</li>
               <li>A wrong password returns a clear error.</li>
@@ -140,10 +140,10 @@ export function UnlockPdfTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Only unlock your own files
             </h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               Removing protection may conflict with the document owner&apos;s
               terms. Confirm you are authorized before exporting.
             </p>
@@ -206,10 +206,10 @@ export function UnlockPdfTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">
+                <p className="text-[14px] font-medium text-text">
                   Decrypt with the known password
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   Source unchanged · new decrypted PDF
                 </p>
               </div>

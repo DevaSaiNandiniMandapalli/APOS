@@ -125,8 +125,8 @@ export function SplitPdfTool() {
       icon="Scissors"
       aside={
         <Card>
-          <h2 className="text-[13px] font-semibold text-text">Split rules</h2>
-          <ul className="mt-2 space-y-1.5 text-[11.5px] leading-relaxed text-muted">
+          <h2 className="text-[14px] font-semibold text-text">Split rules</h2>
+          <ul className="mt-2 space-y-1.5 text-[12.5px] leading-relaxed text-muted">
             <li>Input is one PDF, unchanged.</li>
             <li>Every output contains at least one page.</li>
             <li>Ranges are 1-based and validated against the real page count.</li>
@@ -165,10 +165,10 @@ export function SplitPdfTool() {
           <div className="flex flex-wrap items-center gap-3 rounded-[9px] border border-border bg-surface-2 px-3 py-2.5">
             <Icon name="FileText" className="size-4 text-muted" />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[12.5px] font-medium text-text">
+              <p className="truncate text-[13.5px] font-medium text-text">
                 {selected.name}
               </p>
-              <p className="text-[11px] text-faint">
+              <p className="text-[12px] text-faint">
                 {selected.pageCount} pages · {formatBytes(selected.size)} ·{" "}
                 {selected.dimensions.join(", ")}
               </p>
@@ -184,7 +184,7 @@ export function SplitPdfTool() {
           </div>
         )}
         {loadingFile ? (
-          <p className="mt-2 text-[11.5px] text-muted">Reading PDF…</p>
+          <p className="mt-2 text-[12.5px] text-muted">Reading PDF…</p>
         ) : null}
       </ToolStep>
 
@@ -209,10 +209,10 @@ export function SplitPdfTool() {
                   )}
                   aria-pressed={mode === item.id}
                 >
-                  <span className="block text-[12px] font-semibold">
+                  <span className="block text-[13px] font-semibold">
                     {item.label}
                   </span>
-                  <span className="mt-0.5 block text-[10.5px] opacity-80">
+                  <span className="mt-0.5 block text-[11.5px] opacity-80">
                     {item.hint}
                   </span>
                 </button>
@@ -222,23 +222,23 @@ export function SplitPdfTool() {
             <div className="mt-3">
               {mode === "ranges" ? (
                 <label className="block">
-                  <span className="text-[11.5px] font-medium text-text">
+                  <span className="text-[12.5px] font-medium text-text">
                     Output ranges
                   </span>
                   <input
                     value={ranges}
                     onChange={(event) => setRanges(event.target.value)}
                     placeholder="1-3, 4-6, 7"
-                    className="mt-1 h-9 w-full rounded-[7px] border border-border bg-surface px-2.5 font-mono text-[12px] text-text outline-none focus:border-accent/50"
+                    className="mt-1 h-9 w-full rounded-[7px] border border-border bg-surface px-2.5 font-mono text-[13px] text-text outline-none focus:border-accent/50"
                   />
-                  <span className="mt-1 block text-[10.5px] text-faint">
+                  <span className="mt-1 block text-[11.5px] text-faint">
                     Each comma-separated segment becomes one PDF.
                   </span>
                 </label>
               ) : null}
               {mode === "every-n" ? (
                 <label className="block max-w-[220px]">
-                  <span className="text-[11.5px] font-medium text-text">
+                  <span className="text-[12.5px] font-medium text-text">
                     Pages per file
                   </span>
                   <input
@@ -247,22 +247,22 @@ export function SplitPdfTool() {
                     max={selected.pageCount}
                     value={pagesPerFile}
                     onChange={(event) => setPagesPerFile(Number(event.target.value))}
-                    className="mt-1 h-9 w-full rounded-[7px] border border-border bg-surface px-2.5 text-[12px] text-text outline-none focus:border-accent/50"
+                    className="mt-1 h-9 w-full rounded-[7px] border border-border bg-surface px-2.5 text-[13px] text-text outline-none focus:border-accent/50"
                   />
                 </label>
               ) : null}
               {mode === "boundaries" ? (
                 <label className="block">
-                  <span className="text-[11.5px] font-medium text-text">
+                  <span className="text-[12.5px] font-medium text-text">
                     Page boundaries
                   </span>
                   <input
                     value={boundaries}
                     onChange={(event) => setBoundaries(event.target.value)}
                     placeholder="2, 5"
-                    className="mt-1 h-9 w-full rounded-[7px] border border-border bg-surface px-2.5 font-mono text-[12px] text-text outline-none focus:border-accent/50"
+                    className="mt-1 h-9 w-full rounded-[7px] border border-border bg-surface px-2.5 font-mono text-[13px] text-text outline-none focus:border-accent/50"
                   />
-                  <span className="mt-1 block text-[10.5px] text-faint">
+                  <span className="mt-1 block text-[11.5px] text-faint">
                     “2, 5” creates pages 1–2, 3–5, and 6–end.
                   </span>
                 </label>
@@ -270,12 +270,12 @@ export function SplitPdfTool() {
             </div>
 
             {preview.error ? (
-              <p className="mt-3 rounded-[7px] border border-warning/30 bg-warning-soft px-2.5 py-2 text-[11.5px] text-muted">
+              <p className="mt-3 rounded-[7px] border border-warning/30 bg-warning-soft px-2.5 py-2 text-[12.5px] text-muted">
                 {preview.error}
               </p>
             ) : (
               <div className="mt-3 rounded-[8px] border border-border bg-surface-2 px-3 py-2">
-                <p className="text-[11.5px] text-muted">
+                <p className="text-[12.5px] text-muted">
                   <span className="font-medium text-text">
                     {preview.ranges.length} output
                     {preview.ranges.length === 1 ? "" : "s"}
@@ -297,7 +297,7 @@ export function SplitPdfTool() {
                 />
               </div>
             ) : (
-              <p className="mt-3 text-[11.5px] text-faint">
+              <p className="mt-3 text-[12.5px] text-faint">
                 Preview is hidden for PDFs over {PROCESSING_LIMITS.maxThumbnails} pages.
                 The rule still uses all {selected.pageCount} pages.
               </p>
@@ -307,10 +307,10 @@ export function SplitPdfTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">
+                <p className="text-[14px] font-medium text-text">
                   Generate split PDFs
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   A ZIP is always provided; individual files are also listed.
                 </p>
               </div>

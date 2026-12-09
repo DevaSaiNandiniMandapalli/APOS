@@ -66,18 +66,18 @@ export function ApiPlaygroundTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Allowed endpoints</h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Allowed endpoints</h2>
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               {API_ENDPOINTS.map((item) => (
-                <li key={`${item.method}-${item.path}`} className="font-mono text-[10.5px]">
+                <li key={`${item.method}-${item.path}`} className="font-mono text-[11.5px]">
                   {item.method} {item.path}
                 </li>
               ))}
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">Controlled local API</h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Controlled local API</h2>
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               This tool cannot send requests to external hosts, attach files,
               set arbitrary headers or execute code. It is an API explorer, not
               a proxy. Development-only endpoints are hidden in production
@@ -93,7 +93,7 @@ export function ApiPlaygroundTool() {
         description="Only APOS-owned local endpoints are available. The URL is never user-supplied."
       >
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
-          <label className="text-[11.5px] font-medium text-text">
+          <label className="text-[12.5px] font-medium text-text">
             Endpoint
             <select
               value={endpointIndex}
@@ -103,7 +103,7 @@ export function ApiPlaygroundTool() {
                 setError(null);
               }}
               disabled={running}
-              className="mt-1 h-9 w-full rounded-[7px] border border-border bg-surface px-2 text-[12.5px] text-text outline-none focus:border-accent/60"
+              className="mt-1 h-9 w-full rounded-[7px] border border-border bg-surface px-2 text-[13.5px] text-text outline-none focus:border-accent/60"
             >
               {API_ENDPOINTS.map((item, index) => (
                 <option key={`${item.method}-${item.path}`} value={index}>
@@ -124,9 +124,9 @@ export function ApiPlaygroundTool() {
             </button>
           </div>
         </div>
-        <p className="mt-2 text-[11px] text-muted">{endpoint.description}</p>
+        <p className="mt-2 text-[12px] text-muted">{endpoint.description}</p>
         {endpoint.method === "POST" ? (
-          <label className="mt-3 block text-[11.5px] font-medium text-text">
+          <label className="mt-3 block text-[12.5px] font-medium text-text">
             JSON body
             <textarea
               value={body}
@@ -134,7 +134,7 @@ export function ApiPlaygroundTool() {
               rows={8}
               spellCheck={false}
               disabled={running}
-              className="mt-1 w-full rounded-[7px] border border-border bg-surface-2 p-2.5 font-mono text-[11px] leading-relaxed text-text outline-none focus:border-accent/60"
+              className="mt-1 w-full rounded-[7px] border border-border bg-surface-2 p-2.5 font-mono text-[12px] leading-relaxed text-text outline-none focus:border-accent/60"
             />
           </label>
         ) : (
@@ -149,7 +149,7 @@ export function ApiPlaygroundTool() {
         <Card>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-[13px] font-semibold text-text">Response</h2>
+              <h2 className="text-[14px] font-semibold text-text">Response</h2>
               <Badge tone={result.status >= 200 && result.status < 300 ? "success" : "danger"}>
                 HTTP {result.status} {result.statusText}
               </Badge>
@@ -165,10 +165,10 @@ export function ApiPlaygroundTool() {
               {copied ? "Copied" : "Copy body"}
             </button>
           </div>
-          <p className="mt-1 text-[10.5px] text-faint">
+          <p className="mt-1 text-[11.5px] text-faint">
             Content-Type: {result.contentType ?? "unknown"}
           </p>
-          <pre className="mt-2 max-h-96 overflow-auto rounded-[7px] bg-surface-2 p-3 text-[10.5px] leading-relaxed text-text">
+          <pre className="mt-2 max-h-96 overflow-auto rounded-[7px] bg-surface-2 p-3 text-[11.5px] leading-relaxed text-text">
             {result.body}
           </pre>
         </Card>

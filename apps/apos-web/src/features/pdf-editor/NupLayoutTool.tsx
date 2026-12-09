@@ -213,7 +213,7 @@ export function NupLayoutTool() {
             hint="Choose a PDF from your device"
           />
           {loadingFile ? (
-            <p className="mt-2 text-[11.5px] text-muted">Reading PDF…</p>
+            <p className="mt-2 text-[12.5px] text-muted">Reading PDF…</p>
           ) : null}
         </ToolStep>
       ) : (
@@ -222,10 +222,10 @@ export function NupLayoutTool() {
             <Card>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-[13px] font-semibold text-text">
+                  <h2 className="text-[14px] font-semibold text-text">
                     Sheet preview
                   </h2>
-                  <p className="mt-0.5 text-[11px] text-muted">
+                  <p className="mt-0.5 text-[12px] text-muted">
                     {sheetCount} output sheet{sheetCount === 1 ? "" : "s"} ·{" "}
                     {pagesPerSheet} pages per sheet
                   </p>
@@ -267,23 +267,23 @@ export function NupLayoutTool() {
                           loading="lazy"
                         />
                       ) : (
-                        <span className="text-[10px] text-faint">Page {pageIndex + 1}</span>
+                        <span className="text-[11px] text-faint">Page {pageIndex + 1}</span>
                       )}
-                      <span className="absolute bottom-0.5 right-1 rounded bg-black/65 px-1 text-[8px] text-white">
+                      <span className="absolute bottom-0.5 right-1 rounded bg-black/65 px-1 text-[9px] text-white">
                         {pageIndex + 1}
                       </span>
                     </div>
                   );
                 })}
               </div>
-              <p className="mt-2 text-[10.5px] text-faint">
+              <p className="mt-2 text-[11.5px] text-faint">
                 Preview shows the first 80 thumbnails. All pages are processed in
                 source order; pages without a thumbnail use a placeholder.
               </p>
             </Card>
 
             <Card>
-              <h2 className="text-[13px] font-semibold text-text">Layout</h2>
+              <h2 className="text-[14px] font-semibold text-text">Layout</h2>
               <div className="mt-2 space-y-2.5">
                 <OptionField label="Pages per sheet">
                   <SegmentedOptions
@@ -298,30 +298,30 @@ export function NupLayoutTool() {
                 </OptionField>
                 <div className="grid grid-cols-2 gap-2">
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Columns</span>
+                    <span className="text-[11.5px] font-medium text-faint">Columns</span>
                     <input
                       type="number"
                       min={1}
                       max={8}
                       value={columns}
                       onChange={(event) => setColumns(Math.max(1, Number(event.target.value) || 1))}
-                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Rows</span>
+                    <span className="text-[11.5px] font-medium text-faint">Rows</span>
                     <input
                       type="number"
                       min={1}
                       max={8}
                       value={rows}
                       onChange={(event) => setRows(Math.max(1, Number(event.target.value) || 1))}
-                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                     />
                   </label>
                 </div>
                 {columns * rows !== pagesPerSheet ? (
-                  <p className="text-[10.5px] text-danger">
+                  <p className="text-[11.5px] text-danger">
                     Grid must contain exactly {pagesPerSheet} cells.
                   </p>
                 ) : null}
@@ -342,23 +342,23 @@ export function NupLayoutTool() {
                 {paper === "CUSTOM" ? (
                   <div className="grid grid-cols-2 gap-2">
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">Width (pt)</span>
+                      <span className="text-[11.5px] font-medium text-faint">Width (pt)</span>
                       <input
                         type="number"
                         min={72}
                         value={customWidth}
                         onChange={(event) => setCustomWidth(Number(event.target.value) || 72)}
-                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                       />
                     </label>
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">Height (pt)</span>
+                      <span className="text-[11.5px] font-medium text-faint">Height (pt)</span>
                       <input
                         type="number"
                         min={72}
                         value={customHeight}
                         onChange={(event) => setCustomHeight(Number(event.target.value) || 72)}
-                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                       />
                     </label>
                   </div>
@@ -398,30 +398,30 @@ export function NupLayoutTool() {
                 </OptionField>
                 <div className="grid grid-cols-2 gap-2">
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Margin (pt)</span>
+                    <span className="text-[11.5px] font-medium text-faint">Margin (pt)</span>
                     <input
                       type="number"
                       min={0}
                       max={150}
                       value={margin}
                       onChange={(event) => setMargin(Math.max(0, Number(event.target.value) || 0))}
-                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Gutter (pt)</span>
+                    <span className="text-[11.5px] font-medium text-faint">Gutter (pt)</span>
                     <input
                       type="number"
                       min={0}
                       max={100}
                       value={gutter}
                       onChange={(event) => setGutter(Math.max(0, Number(event.target.value) || 0))}
-                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                     />
                   </label>
                 </div>
                 <label className="block">
-                  <span className="text-[10.5px] font-medium text-faint">Background</span>
+                  <span className="text-[11.5px] font-medium text-faint">Background</span>
                   <input
                     type="color"
                     value={background}
@@ -444,10 +444,10 @@ export function NupLayoutTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">
+                <p className="text-[14px] font-medium text-text">
                   Generate the N-up PDF
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {totalPages} source page(s) → {sheetCount} output sheet(s)
                 </p>
               </div>

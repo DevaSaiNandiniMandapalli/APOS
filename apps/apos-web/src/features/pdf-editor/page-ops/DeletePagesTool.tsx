@@ -122,8 +122,8 @@ export function DeletePagesTool() {
         <>
           <PageOpsPrivacyNote />
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Safety rules</h2>
-            <ul className="mt-1.5 space-y-1 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Safety rules</h2>
+            <ul className="mt-1.5 space-y-1 text-[12.5px] leading-relaxed text-muted">
               <li>At least one page must remain.</li>
               <li>Page content and the order of the remaining pages are preserved.</li>
               <li>Password-protected PDFs must be unlocked first.</li>
@@ -159,7 +159,7 @@ export function DeletePagesTool() {
             hint="Choose a PDF from your device"
           />
           {loadingFile ? (
-            <p className="mt-2 text-[11.5px] text-muted">Reading PDF.</p>
+            <p className="mt-2 text-[12.5px] text-muted">Reading PDF.</p>
           ) : null}
         </ToolStep>
       ) : (
@@ -181,12 +181,12 @@ export function DeletePagesTool() {
           <Card>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-[13px] font-semibold text-text">Choose pages to delete</h2>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <h2 className="text-[14px] font-semibold text-text">Choose pages to delete</h2>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   Selected pages are highlighted. Page numbers refer to the original PDF.
                 </p>
               </div>
-              <span className="text-[11px] text-faint">
+              <span className="text-[12px] text-faint">
                 {selectedPages.size} selected · {remaining} remaining
               </span>
             </div>
@@ -215,7 +215,7 @@ export function DeletePagesTool() {
               Delete selected pages
             </button>
             {tooManyOutput ? (
-              <p className="text-[11.5px] text-danger">
+              <p className="text-[12.5px] text-danger">
                 This result would exceed the {PROCESSING_LIMITS.maxPageOpsOutput}-page output limit.
               </p>
             ) : null}

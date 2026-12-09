@@ -21,10 +21,10 @@ export function PageOpsFileCard({
           <Icon name="FileText" className="size-4" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[13px] font-medium text-text">
+          <p className="truncate text-[14px] font-medium text-text">
             {selected.name}
           </p>
-          <p className="mt-0.5 text-[11.5px] text-muted">
+          <p className="mt-0.5 text-[12.5px] text-muted">
             {formatBytes(selected.size)} · {selected.pageCount} page
             {selected.pageCount === 1 ? "" : "s"} · PDF {selected.pdfVersion}
           </p>
@@ -33,7 +33,7 @@ export function PageOpsFileCard({
           type="button"
           onClick={onReplace}
           disabled={disabled}
-          className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11.5px]")}
+          className={buttonClasses("ghost", "sm", "h-8 px-2 text-[12.5px]")}
         >
           Replace file
         </button>
@@ -65,11 +65,11 @@ export function PageSelectionToolbar({
             <Badge tone={selectedCount > 0 ? "accent" : "neutral"}>
               {selectedCount} selected
             </Badge>
-            <span className="text-[12px] text-muted">
+            <span className="text-[13px] text-muted">
               of {pageCount} page{pageCount === 1 ? "" : "s"}
             </span>
           </div>
-          <p className="mt-1 text-[11px] text-faint">
+          <p className="mt-1 text-[12px] text-faint">
             Click a thumbnail to select or deselect a page.
             {previewLimit && pageCount > previewLimit
               ? ` The preview shows the first ${previewLimit} pages; Select all still selects every page.`
@@ -104,7 +104,7 @@ export function PageOpsPrivacyNote() {
     <Card className="border-success/20 bg-success-soft/30">
       <div className="flex items-start gap-2.5">
         <Icon name="ShieldCheck" className="mt-0.5 size-4 shrink-0 text-success" />
-        <p className="text-[11.5px] leading-relaxed text-muted">
+        <p className="text-[12.5px] leading-relaxed text-muted">
           The PDF stays in this browser tab. APOS does not upload it, call an
           external service, or keep a server-side copy.
         </p>
@@ -128,8 +128,8 @@ export function PageCountPreview({
     <Card className={invalid ? "border-danger/30 bg-danger-soft/40" : "bg-surface-2"}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="text-[12px] font-medium text-text">{action}</p>
-          <p className="mt-0.5 text-[11.5px] text-muted">
+          <p className="text-[13px] font-medium text-text">{action}</p>
+          <p className="mt-0.5 text-[12.5px] text-muted">
             {before} page{before === 1 ? "" : "s"} → {after} page
             {after === 1 ? "" : "s"} ({delta >= 0 ? "+" : ""}
             {delta})

@@ -133,10 +133,10 @@ export function ExcelToPdfTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Workbook behavior
             </h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>All visible worksheets are rendered.</li>
               <li>Sheet names, values, dates and booleans are preserved.</li>
               <li>Merged ranges and basic bold headers are drawn.</li>
@@ -144,10 +144,10 @@ export function ExcelToPdfTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               No calculation engine
             </h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               openpyxl does not calculate Excel formulas. Charts, pivot visuals,
               macros, external links and full Excel print layout are not
               preserved and are reported in the render result.
@@ -202,8 +202,8 @@ export function ExcelToPdfTool() {
                 <Icon name="Table2" className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-medium text-text">{file.name}</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="truncate text-[14px] font-medium text-text">{file.name}</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {formatBytes(file.size)} · XLSX · local spreadsheet render
                 </p>
                 <Badge tone="warning" className="mt-1.5">
@@ -213,7 +213,7 @@ export function ExcelToPdfTool() {
               <button
                 type="button"
                 onClick={reset}
-                className="text-[11.5px] font-medium text-accent hover:underline"
+                className="text-[12.5px] font-medium text-accent hover:underline"
               >
                 Replace
               </button>
@@ -233,8 +233,8 @@ export function ExcelToPdfTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">Render XLSX to PDF</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="text-[14px] font-medium text-text">Render XLSX to PDF</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   Source unchanged · validated PDF · local service
                 </p>
               </div>

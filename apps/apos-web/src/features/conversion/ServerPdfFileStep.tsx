@@ -41,10 +41,10 @@ export function ServerPdfFileStep({
           <div className="flex flex-wrap items-center gap-3 rounded-[9px] border border-border bg-surface-2 px-3 py-2.5">
             <Icon name="FileText" className="size-4 text-muted" />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[12.5px] font-medium text-text">
+              <p className="truncate text-[13.5px] font-medium text-text">
                 {selected.name}
               </p>
-              <p className="text-[11px] text-faint">
+              <p className="text-[12px] text-faint">
                 {selected.pageCount} pages · {formatBytes(selected.size)} · PDF{" "}
                 {selected.pdfVersion}
               </p>
@@ -69,7 +69,7 @@ export function ServerPdfFileStep({
         </>
       )}
       {loading ? (
-        <p className="mt-2 text-[11.5px] text-muted">Inspecting the PDF…</p>
+        <p className="mt-2 text-[12.5px] text-muted">Inspecting the PDF…</p>
       ) : null}
     </ToolStep>
   );
@@ -84,8 +84,8 @@ export function ServerEngineCard({
 }) {
   return (
     <Card>
-      <h2 className="text-[13px] font-semibold text-text">{title}</h2>
-      <ul className="mt-2 space-y-1.5 text-[11.5px] leading-relaxed text-muted">
+      <h2 className="text-[14px] font-semibold text-text">{title}</h2>
+      <ul className="mt-2 space-y-1.5 text-[12.5px] leading-relaxed text-muted">
         {lines.map((line) => (
           <li key={line}>{line}</li>
         ))}

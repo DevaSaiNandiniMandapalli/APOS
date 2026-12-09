@@ -127,10 +127,10 @@ export function OptimizePdfTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Enabled profiles
             </h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>
                 <span className="font-medium text-text">Lossless</span>: content
                 stream compression and structural rewrite.
@@ -145,10 +145,10 @@ export function OptimizePdfTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Real measurement
             </h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               Small or already-compressed PDFs can grow after a structural
               rewrite. APOS reports the real bytes rather than promising
               compression.
@@ -170,36 +170,36 @@ export function OptimizePdfTool() {
                 : "border-success/30 bg-success-soft/40"
             }
           >
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Actual size result
             </h2>
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
               <div className="rounded-[7px] bg-surface/70 px-2.5 py-2">
-                <p className="text-[10.5px] text-faint">Original</p>
-                <p className="text-[12.5px] font-semibold text-text">
+                <p className="text-[11.5px] text-faint">Original</p>
+                <p className="text-[13.5px] font-semibold text-text">
                   {formatBytes(originalBytes)}
                 </p>
               </div>
               <div className="rounded-[7px] bg-surface/70 px-2.5 py-2">
-                <p className="text-[10.5px] text-faint">Output</p>
-                <p className="text-[12.5px] font-semibold text-text">
+                <p className="text-[11.5px] text-faint">Output</p>
+                <p className="text-[13.5px] font-semibold text-text">
                   {formatBytes(outputBytes)}
                 </p>
               </div>
               <div className="rounded-[7px] bg-surface/70 px-2.5 py-2">
-                <p className="text-[10.5px] text-faint">Bytes saved</p>
-                <p className="text-[12.5px] font-semibold text-text">
+                <p className="text-[11.5px] text-faint">Bytes saved</p>
+                <p className="text-[13.5px] font-semibold text-text">
                   {saved > 0 ? `-${formatBytes(saved)}` : `+${formatBytes(Math.abs(saved))}`}
                 </p>
               </div>
               <div className="rounded-[7px] bg-surface/70 px-2.5 py-2">
-                <p className="text-[10.5px] text-faint">Reduction</p>
-                <p className="text-[12.5px] font-semibold text-text">
+                <p className="text-[11.5px] text-faint">Reduction</p>
+                <p className="text-[13.5px] font-semibold text-text">
                   {percent}%
                 </p>
               </div>
             </div>
-            <p className="mt-2 text-[11.5px] leading-relaxed text-muted">
+            <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
               {outputLarger
                 ? "The output is larger than the source. APOS preserved the real result instead of claiming a reduction."
                 : "The output is smaller than the source. Page count and page dimensions were re-checked before download."}
@@ -264,11 +264,11 @@ export function OptimizePdfTool() {
                       disabled={running}
                       className="size-3.5 accent-[var(--color-accent)]"
                     />
-                    <span className="text-[12.5px] font-medium text-text">
+                    <span className="text-[13.5px] font-medium text-text">
                       {item.label}
                     </span>
                   </span>
-                  <span className="mt-1 block text-[10.5px] leading-relaxed text-muted">
+                  <span className="mt-1 block text-[11.5px] leading-relaxed text-muted">
                     {item.description}
                   </span>
                 </label>
@@ -283,10 +283,10 @@ export function OptimizePdfTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">
+                <p className="text-[14px] font-medium text-text">
                   Optimize and measure
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   Source unchanged · page count and dimensions validated
                 </p>
               </div>

@@ -25,20 +25,24 @@ function Stat({
   accent?: boolean;
 }) {
   return (
-    <div className="rounded-[var(--radius-card)] border border-border bg-surface p-4">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-faint">
+    <div className="apos-card-lift relative rounded-[var(--radius-card)] border border-border bg-surface p-4">
+      <span
+        className="absolute inset-x-4 top-0 h-[2px] rounded-full bg-gradient-to-r from-accent/60 via-accent/20 to-transparent"
+        aria-hidden="true"
+      />
+      <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-faint">
         {label}
       </p>
       <p
         className={
           accent
-            ? "mt-1.5 text-[26px] font-semibold leading-none tabular-nums text-accent"
-            : "mt-1.5 text-[26px] font-semibold leading-none tabular-nums text-text"
+            ? "mt-1.5 text-[27px] font-semibold leading-none tabular-nums text-accent"
+            : "mt-1.5 text-[27px] font-semibold leading-none tabular-nums text-text"
         }
       >
         {value}
       </p>
-      {hint ? <p className="mt-1.5 text-[11.5px] text-faint">{hint}</p> : null}
+      {hint ? <p className="mt-1.5 text-[12.5px] text-faint">{hint}</p> : null}
     </div>
   );
 }
@@ -66,29 +70,35 @@ export function OverviewPage() {
       <section className="relative overflow-hidden rounded-[16px] border border-border bg-surface">
         <div className="apos-grid-bg absolute inset-0 opacity-70" aria-hidden="true" />
         <div
-          className="absolute -right-24 -top-24 size-72 rounded-full bg-accent/10 blur-3xl"
+          className="apos-glow-drift absolute -right-24 -top-24 size-72 rounded-full bg-accent/15 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute -bottom-32 -left-20 size-64 rounded-full bg-accent/10 blur-3xl"
           aria-hidden="true"
         />
         <div className="relative px-5 py-8 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
           <div className="max-w-2xl">
-            <div className="mb-4 flex flex-wrap items-center gap-2">
+            <div className="apos-rise mb-4 flex flex-wrap items-center gap-2">
               <Badge tone="accent">{toolStats.available} tools available</Badge>
               <Badge tone="neutral">Local-first</Badge>
               <Badge tone="neutral">No account required</Badge>
             </div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
+            <p className="apos-rise apos-rise-1 text-[12px] font-semibold uppercase tracking-[0.16em] text-accent">
               Advanced Professional Office Suite
             </p>
-            <h1 className="mt-2 text-[30px] font-semibold leading-[1.1] tracking-tight text-text sm:text-[42px]">
-              Your private document workspace.
+            <h1 className="apos-rise apos-rise-1 mt-2 text-[clamp(28px,7.5vw,46px)] font-semibold leading-[1.08] tracking-tight">
+              <span className="apos-gradient-text">
+                Your private document workspace.
+              </span>
             </h1>
-            <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-muted sm:text-[15.5px]">
+            <p className="apos-rise apos-rise-2 mt-3 max-w-xl text-[15px] leading-relaxed text-muted sm:text-[16.5px]">
               Process, convert, edit and organize documents without an account
               and without uploading them to a third party. APOS is built on
               inspected open-source foundations, with browser-local processing
               wherever the operation allows it.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+            <div className="apos-rise apos-rise-3 mt-6 flex flex-wrap items-center gap-2.5">
               <Link to="/tools" className={buttonClasses("primary", "md")}>
                 <Icon name="Grid2x2" className="size-4" />
                 Browse all tools
@@ -100,7 +110,7 @@ export function OverviewPage() {
             </div>
           </div>
 
-          <dl className="relative mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-4">
+          <dl className="apos-rise apos-rise-3 relative mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-4">
             <Stat label="Studios" value={studios.length} hint="Product structure" />
             <Stat label="Tools" value={toolStats.total} hint="Directory baseline" />
             <Stat
@@ -121,7 +131,7 @@ export function OverviewPage() {
       {/* Honest status notice */}
       <div className="mt-4 flex items-start gap-2.5 rounded-[10px] border border-border bg-surface-2 px-3.5 py-3">
         <Icon name="Info" className="mt-0.5 size-4 shrink-0 text-muted" />
-        <p className="text-[12.5px] leading-relaxed text-muted">
+        <p className="text-[13.5px] leading-relaxed text-muted">
           <span className="font-medium text-text">Honest availability:</span>{" "}
           {toolStats.available} tools are Available across fifteen studios,
           including PDF essentials, conversion, editing, forms, organization,
@@ -142,7 +152,7 @@ export function OverviewPage() {
           action={
             <Link
               to="/studios"
-              className="inline-flex items-center gap-1 text-[12.5px] font-medium text-accent hover:underline"
+              className="inline-flex items-center gap-1 text-[13.5px] font-medium text-accent hover:underline"
             >
               All studios
               <Icon name="ChevronRight" className="size-3.5" />
@@ -164,7 +174,7 @@ export function OverviewPage() {
           action={
             <Link
               to="/tools"
-              className="inline-flex items-center gap-1 text-[12.5px] font-medium text-accent hover:underline"
+              className="inline-flex items-center gap-1 text-[13.5px] font-medium text-accent hover:underline"
             >
               All {toolStats.total} tools
               <Icon name="ChevronRight" className="size-3.5" />
@@ -187,7 +197,7 @@ export function OverviewPage() {
             action={
               <Link
                 to="/development/dashboard"
-                className="inline-flex items-center gap-1 text-[12.5px] font-medium text-accent hover:underline"
+                className="inline-flex items-center gap-1 text-[13.5px] font-medium text-accent hover:underline"
               >
                 Open dashboard
                 <Icon name="ChevronRight" className="size-3.5" />
@@ -198,13 +208,13 @@ export function OverviewPage() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
               <div className="flex items-center gap-2">
                 <Icon name="Activity" className="size-4 text-muted" />
-                <span className="text-[13px] font-medium text-text">
+                <span className="text-[14px] font-medium text-text">
                   {error
                     ? "Status API unavailable"
                     : `${runningProjects} of ${acquiredProjects.length} projects running`}
                 </span>
               </div>
-              <span className="text-[11.5px] text-faint">
+              <span className="text-[12.5px] text-faint">
                 {error ? error : "Source: local APOS API"}
               </span>
             </div>
@@ -216,11 +226,11 @@ export function OverviewPage() {
                     key={project.id}
                     className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5"
                   >
-                    <span className="w-28 shrink-0 text-[13px] font-medium text-text">
+                    <span className="w-28 shrink-0 text-[14px] font-medium text-text">
                       {project.name}
                     </span>
                     <StatusDot state={live?.state ?? "unknown"} />
-                    <span className="ml-auto font-mono text-[11.5px] text-faint">
+                    <span className="ml-auto font-mono text-[12.5px] text-faint">
                       {project.url ?? "not runnable here"}
                     </span>
                   </li>
@@ -254,10 +264,10 @@ export function OverviewPage() {
             <span className="flex size-9 items-center justify-center rounded-[8px] border border-border bg-surface-2 text-muted">
               <Icon name={item.icon} className="size-[18px]" />
             </span>
-            <h3 className="mt-3 text-[13.5px] font-semibold text-text">
+            <h3 className="mt-3 text-[14.5px] font-semibold text-text">
               {item.title}
             </h3>
-            <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
+            <p className="mt-1 text-[13.5px] leading-relaxed text-muted">
               {item.body}
             </p>
           </Card>

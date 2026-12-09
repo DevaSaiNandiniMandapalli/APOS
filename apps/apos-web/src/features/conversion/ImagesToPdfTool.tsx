@@ -233,8 +233,8 @@ export function ImagesToPdfTool() {
       }
       aside={
         <Card>
-          <h2 className="text-[13px] font-semibold text-text">Image rules</h2>
-          <ul className="mt-2 space-y-1.5 text-[11.5px] leading-relaxed text-muted">
+          <h2 className="text-[14px] font-semibold text-text">Image rules</h2>
+          <ul className="mt-2 space-y-1.5 text-[12.5px] leading-relaxed text-muted">
             <li>PNG, JPEG and WebP are decoded by the browser.</li>
             <li>Rotation and fit are applied before PDF embedding.</li>
             <li>Contain preserves the whole image; cover crops to fill.</li>
@@ -298,7 +298,7 @@ export function ImagesToPdfTool() {
               inputLabel="Choose image files"
             />
             {adding ? (
-              <p className="mt-2 text-[11.5px] text-muted">
+              <p className="mt-2 text-[12.5px] text-muted">
                 Validating images…
               </p>
             ) : null}
@@ -350,7 +350,7 @@ export function ImagesToPdfTool() {
                       className="rounded-[9px] border border-border bg-surface p-2.5"
                     >
                       <div className="flex items-start gap-2.5">
-                        <span className="flex size-7 shrink-0 items-center justify-center rounded-[6px] bg-surface-2 text-[11px] font-semibold text-muted">
+                        <span className="flex size-7 shrink-0 items-center justify-center rounded-[6px] bg-surface-2 text-[12px] font-semibold text-muted">
                           {index + 1}
                         </span>
                         <img
@@ -362,10 +362,10 @@ export function ImagesToPdfTool() {
                           }}
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[12px] font-medium text-text">
+                          <p className="truncate text-[13px] font-medium text-text">
                             {image.name}
                           </p>
-                          <p className="text-[10.5px] text-faint">
+                          <p className="text-[11.5px] text-faint">
                             {image.width} × {image.height} px ·{" "}
                             {formatBytes(image.size)} · {image.rotation}°
                           </p>
@@ -521,11 +521,11 @@ export function ImagesToPdfTool() {
               <Card>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-[13px] font-medium text-text">
+                    <p className="text-[14px] font-medium text-text">
                       Create one PDF from {images.length} image
                       {images.length === 1 ? "" : "s"}
                     </p>
-                    <p className="mt-0.5 text-[11.5px] text-muted">
+                    <p className="mt-0.5 text-[12.5px] text-muted">
                       The original image files are not modified.
                     </p>
                   </div>

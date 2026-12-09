@@ -197,8 +197,8 @@ export function WorkflowBuilderTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Execution model</h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Execution model</h2>
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>Steps run in the order shown.</li>
               <li>Each step is a real pdf-lib operation.</li>
               <li>A failed step stops subsequent steps.</li>
@@ -207,8 +207,8 @@ export function WorkflowBuilderTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">No arbitrary actions</h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">No arbitrary actions</h2>
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               Workflows cannot upload, merge external documents, call APIs or
               touch the filesystem. They only compose approved PDF steps.
             </p>
@@ -276,15 +276,15 @@ export function WorkflowBuilderTool() {
                 <Icon name="FileText" className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-medium text-text">{file.name}</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="truncate text-[14px] font-medium text-text">{file.name}</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {formatBytes(file.size)} · {steps.length} step(s)
                 </p>
               </div>
               <button
                 type="button"
                 onClick={reset}
-                className="text-[11.5px] font-medium text-accent hover:underline"
+                className="text-[12.5px] font-medium text-accent hover:underline"
               >
                 Replace
               </button>
@@ -315,7 +315,7 @@ export function WorkflowBuilderTool() {
               ))}
             </div>
             {steps.length === 0 ? (
-              <p className="mt-3 text-[11.5px] text-muted">
+              <p className="mt-3 text-[12.5px] text-muted">
                 No steps yet. Add at least one.
               </p>
             ) : (
@@ -327,7 +327,7 @@ export function WorkflowBuilderTool() {
                   >
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge tone="neutral">{index + 1}</Badge>
-                      <span className="text-[12px] font-medium capitalize text-text">
+                      <span className="text-[13px] font-medium capitalize text-text">
                         {step.type.replace("-", " ")}
                       </span>
                       <span className="flex-1" />
@@ -353,14 +353,14 @@ export function WorkflowBuilderTool() {
                         type="button"
                         onClick={() => removeStep(step.id)}
                         disabled={running}
-                        className={buttonClasses("ghost", "sm", "h-7 px-2 text-[11px] text-danger")}
+                        className={buttonClasses("ghost", "sm", "h-7 px-2 text-[12px] text-danger")}
                       >
                         Remove
                       </button>
                     </div>
                     <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                       {step.type === "rotate" ? (
-                        <label className="text-[11px] text-muted">
+                        <label className="text-[12px] text-muted">
                           Rotation
                           <select
                             value={step.rotation}
@@ -370,7 +370,7 @@ export function WorkflowBuilderTool() {
                               })
                             }
                             disabled={running}
-                            className="mt-1 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text"
+                            className="mt-1 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[13px] text-text"
                           >
                             <option value={90}>90° clockwise</option>
                             <option value={180}>180°</option>
@@ -380,16 +380,16 @@ export function WorkflowBuilderTool() {
                       ) : null}
                       {step.type === "watermark" ? (
                         <>
-                          <label className="text-[11px] text-muted">
+                          <label className="text-[12px] text-muted">
                             Watermark text
                             <input
                               value={step.text}
                               onChange={(event) => updateStep(step.id, { text: event.target.value })}
                               disabled={running}
-                              className="mt-1 h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text"
+                              className="mt-1 h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text"
                             />
                           </label>
-                          <label className="text-[11px] text-muted">
+                          <label className="text-[12px] text-muted">
                             Opacity
                             <input
                               type="number"
@@ -401,14 +401,14 @@ export function WorkflowBuilderTool() {
                                 updateStep(step.id, { opacity: Number(event.target.value) })
                               }
                               disabled={running}
-                              className="mt-1 h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text"
+                              className="mt-1 h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text"
                             />
                           </label>
                         </>
                       ) : null}
                       {step.type === "page-numbers" ? (
                         <>
-                          <label className="text-[11px] text-muted">
+                          <label className="text-[12px] text-muted">
                             Position
                             <select
                               value={step.position}
@@ -421,14 +421,14 @@ export function WorkflowBuilderTool() {
                                 })
                               }
                               disabled={running}
-                              className="mt-1 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text"
+                              className="mt-1 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[13px] text-text"
                             >
                               <option value="bottom-center">Bottom center</option>
                               <option value="bottom-right">Bottom right</option>
                               <option value="top-center">Top center</option>
                             </select>
                           </label>
-                          <label className="text-[11px] text-muted">
+                          <label className="text-[12px] text-muted">
                             Start number
                             <input
                               type="number"
@@ -438,7 +438,7 @@ export function WorkflowBuilderTool() {
                                 updateStep(step.id, { startNumber: Number(event.target.value) })
                               }
                               disabled={running}
-                              className="mt-1 h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text"
+                              className="mt-1 h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text"
                             />
                           </label>
                         </>
@@ -446,7 +446,7 @@ export function WorkflowBuilderTool() {
                       {step.type === "crop" ? (
                         <>
                           {(["top", "bottom", "left", "right"] as const).map((side) => (
-                            <label key={side} className="text-[11px] capitalize text-muted">
+                            <label key={side} className="text-[12px] capitalize text-muted">
                               {side} margin (pt)
                               <input
                                 type="number"
@@ -456,7 +456,7 @@ export function WorkflowBuilderTool() {
                                   updateStep(step.id, { [side]: Number(event.target.value) } as Partial<WorkflowStep>)
                                 }
                                 disabled={running}
-                                className="mt-1 h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text"
+                                className="mt-1 h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text"
                               />
                             </label>
                           ))}
@@ -476,8 +476,8 @@ export function WorkflowBuilderTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">Run workflow</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="text-[14px] font-medium text-text">Run workflow</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {steps.length} step(s) · browser-local · source unchanged
                 </p>
               </div>

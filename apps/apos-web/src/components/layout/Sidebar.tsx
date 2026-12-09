@@ -22,7 +22,7 @@ function NavRow({
       title={collapsed ? item.label : undefined}
       className={({ isActive }) =>
         cn(
-          "group relative flex items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-[13.5px] font-medium transition-colors",
+          "group relative flex items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-[14.5px] font-medium transition-colors",
           collapsed && "justify-center px-0",
           isActive
             ? "bg-accent-soft text-accent"
@@ -88,10 +88,10 @@ export function Sidebar({
           </span>
           {!isCollapsed ? (
             <span className="min-w-0">
-              <span className="block text-[15px] font-semibold leading-tight tracking-tight text-text">
+              <span className="block text-[16px] font-semibold leading-tight tracking-tight text-text">
                 apos<span className="text-[#e23b36]">.</span>
               </span>
-              <span className="block truncate text-[10px] font-medium uppercase tracking-[0.1em] text-faint">
+              <span className="block truncate text-[11px] font-medium uppercase tracking-[0.1em] text-faint">
                 Office Suite
               </span>
             </span>
@@ -120,7 +120,7 @@ export function Sidebar({
         className="flex-1 overflow-y-auto px-2 py-3"
       >
         {!isCollapsed ? (
-          <p className="mb-1.5 px-2.5 text-[10px] font-semibold uppercase tracking-[0.13em] text-faint">
+          <p className="mb-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-[0.13em] text-faint">
             Workspace
           </p>
         ) : null}
@@ -139,7 +139,7 @@ export function Sidebar({
           <>
             <div className="my-3 h-px bg-border" />
             {!isCollapsed ? (
-              <p className="mb-1.5 px-2.5 text-[10px] font-semibold uppercase tracking-[0.13em] text-faint">
+              <p className="mb-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-[0.13em] text-faint">
                 Development
               </p>
             ) : null}
@@ -175,7 +175,7 @@ export function Sidebar({
                 title={devMode ? "Disable development mode" : "Enable development mode"}
                 aria-pressed={devMode}
                 className={cn(
-                  "inline-flex h-8 items-center gap-1.5 rounded-[7px] border px-2 text-[11px] font-medium transition-colors",
+                  "inline-flex h-8 items-center gap-1.5 rounded-[7px] border px-2 text-[12px] font-medium transition-colors",
                   devMode
                     ? "border-accent/30 bg-accent-soft text-accent"
                     : "border-border bg-surface text-faint hover:text-text",
@@ -188,7 +188,7 @@ export function Sidebar({
           </div>
         )}
         {!isCollapsed ? (
-          <p className="mt-2 px-1 text-[10px] leading-relaxed text-faint">
+          <p className="mt-2 px-1 text-[11px] leading-relaxed text-faint">
             Local-first. No document leaves this machine.
           </p>
         ) : null}

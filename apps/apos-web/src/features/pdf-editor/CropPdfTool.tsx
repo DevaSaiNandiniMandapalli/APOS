@@ -173,8 +173,8 @@ export function CropPdfTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Page boxes</h2>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Page boxes</h2>
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               Crop updates the <strong className="text-text">CropBox</strong>, the
               region viewers display and print. The{" "}
               <strong className="text-text">MediaBox</strong> and underlying page
@@ -183,8 +183,8 @@ export function CropPdfTool() {
             </p>
           </Card>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Rotation-aware</h2>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Rotation-aware</h2>
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               Top, bottom, left and right insets are applied in the displayed page
               orientation, then converted to unrotated PDF coordinates. Rotated
               and mixed-size pages are supported.
@@ -219,7 +219,7 @@ export function CropPdfTool() {
             hint="Choose a PDF from your device"
           />
           {loadingFile ? (
-            <p className="mt-2 text-[11.5px] text-muted">Reading PDF…</p>
+            <p className="mt-2 text-[12.5px] text-muted">Reading PDF…</p>
           ) : null}
         </ToolStep>
       ) : (
@@ -244,7 +244,7 @@ export function CropPdfTool() {
             <button
               type="button"
               onClick={clearAll}
-              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11px]")}
+              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[12px]")}
             >
               Replace file
             </button>
@@ -252,7 +252,7 @@ export function CropPdfTool() {
 
           <div className="grid grid-cols-1 gap-3 xl:grid-cols-[230px_minmax(0,1fr)_300px]">
             <Card className="order-2 xl:order-1">
-              <h2 className="text-[13px] font-semibold text-text">Pages</h2>
+              <h2 className="text-[14px] font-semibold text-text">Pages</h2>
               <div className="mt-2">
                 <PdfThumbnailGrid
                   file={selected.file}
@@ -280,7 +280,7 @@ export function CropPdfTool() {
                 onPageCount={setPageCount}
                 renderOverlay={(view) => cropOverlay(view.scale)}
               />
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[12px] text-muted">
                 <span>
                   Page {pageNumber} of {pageCount || selected.pageCount} ·{" "}
                   {pages.size} page(s) selected
@@ -291,7 +291,7 @@ export function CropPdfTool() {
               </div>
             </div>
             <Card className="order-3">
-              <h2 className="text-[13px] font-semibold text-text">Crop margins</h2>
+              <h2 className="text-[14px] font-semibold text-text">Crop margins</h2>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 {[
                   ["Top", top, setTop],
@@ -300,7 +300,7 @@ export function CropPdfTool() {
                   ["Right", right, setRight],
                 ].map(([label, value, setter]) => (
                   <label key={String(label)} className="block">
-                    <span className="text-[10.5px] font-medium text-faint">
+                    <span className="text-[11.5px] font-medium text-faint">
                       {String(label)} (pt)
                     </span>
                     <input
@@ -313,7 +313,7 @@ export function CropPdfTool() {
                           Math.max(0, Number(event.target.value) || 0),
                         )
                       }
-                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                     />
                   </label>
                 ))}
@@ -324,13 +324,13 @@ export function CropPdfTool() {
                     key={value}
                     type="button"
                     onClick={() => applyPreset(value)}
-                    className={buttonClasses("ghost", "sm", "h-7 px-2 text-[10.5px]")}
+                    className={buttonClasses("ghost", "sm", "h-7 px-2 text-[11.5px]")}
                   >
                     {value === 0 ? "Reset" : `${value} pt`}
                   </button>
                 ))}
               </div>
-              <p className="mt-2 text-[10.5px] leading-relaxed text-faint">
+              <p className="mt-2 text-[11.5px] leading-relaxed text-faint">
                 Values are applied in the displayed orientation. The selected
                 CropBox is shown by the red boundary; the dark area is excluded.
               </p>
@@ -359,10 +359,10 @@ export function CropPdfTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">
+                <p className="text-[14px] font-medium text-text">
                   Apply the CropBox
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   The original MediaBox is preserved. Export produces a new PDF.
                 </p>
               </div>

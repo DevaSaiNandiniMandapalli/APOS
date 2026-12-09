@@ -21,7 +21,7 @@ export function StudioDetailPage() {
 
   return (
     <div>
-      <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 text-[12px] text-faint">
+      <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 text-[13px] text-faint">
         <Link to="/studios" className="hover:text-text">
           Studios
         </Link>
@@ -36,17 +36,17 @@ export function StudioDetailPage() {
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[11px] font-medium text-faint">
+              <span className="font-mono text-[12px] font-medium text-faint">
                 STUDIO {String(studio.number).padStart(2, "0")}
               </span>
               <Badge tone="neutral">
                 {studioTools.length} {studioTools.length === 1 ? "tool" : "tools"}
               </Badge>
             </div>
-            <h1 className="mt-1 text-[26px] font-semibold leading-tight text-text sm:text-[30px]">
+            <h1 className="mt-1 text-[27px] font-semibold leading-tight text-text sm:text-[31px]">
               {studio.name}
             </h1>
-            <p className="mt-1.5 max-w-2xl text-[13.5px] leading-relaxed text-muted">
+            <p className="mt-1.5 max-w-2xl text-[14.5px] leading-relaxed text-muted">
               {studio.description}
             </p>
           </div>
@@ -65,13 +65,13 @@ export function StudioDetailPage() {
       <div className="mt-8 flex items-center justify-between border-t border-border pt-4">
         <Link
           to="/studios"
-          className="text-[12.5px] font-medium text-muted hover:text-text"
+          className="text-[13.5px] font-medium text-muted hover:text-text"
         >
           ← All studios
         </Link>
         <Link
           to={`/studios/${next.id}`}
-          className="inline-flex items-center gap-1 text-[12.5px] font-medium text-accent hover:underline"
+          className="inline-flex items-center gap-1 text-[13.5px] font-medium text-accent hover:underline"
         >
           Next: {next.name}
           <Icon name="ChevronRight" className="size-3.5" />

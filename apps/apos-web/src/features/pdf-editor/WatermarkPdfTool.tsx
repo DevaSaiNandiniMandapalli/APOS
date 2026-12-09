@@ -421,8 +421,8 @@ export function WatermarkPdfTool() {
       }
       aside={
         <Card>
-          <h2 className="text-[13px] font-semibold text-text">Preview & export</h2>
-          <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+          <h2 className="text-[14px] font-semibold text-text">Preview & export</h2>
+          <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
             Preview is drawn over the rendered page. Export draws the same
             watermark as vector text or an embedded image and validates the new
             PDF. The source file is never overwritten.
@@ -456,7 +456,7 @@ export function WatermarkPdfTool() {
             hint="Choose a PDF from your device"
           />
           {loadingFile ? (
-            <p className="mt-2 text-[11.5px] text-muted">Reading PDF…</p>
+            <p className="mt-2 text-[12.5px] text-muted">Reading PDF…</p>
           ) : null}
         </ToolStep>
       ) : (
@@ -481,7 +481,7 @@ export function WatermarkPdfTool() {
             <button
               type="button"
               onClick={clearAll}
-              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11px]")}
+              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[12px]")}
             >
               Replace file
             </button>
@@ -489,7 +489,7 @@ export function WatermarkPdfTool() {
 
           <div className="grid grid-cols-1 gap-3 xl:grid-cols-[230px_minmax(0,1fr)_320px]">
             <Card className="order-2 xl:order-1">
-              <h2 className="text-[13px] font-semibold text-text">Pages</h2>
+              <h2 className="text-[14px] font-semibold text-text">Pages</h2>
               <div className="mt-2">
                 <PdfThumbnailGrid
                   file={selected.file}
@@ -541,14 +541,14 @@ export function WatermarkPdfTool() {
                   />
                 )}
               />
-              <div className="mt-2 text-[11px] text-muted">
+              <div className="mt-2 text-[12px] text-muted">
                 Previewing page {pageNumber} of {pageCount || selected.pageCount} ·{" "}
                 {pages.size} page(s) selected
               </div>
             </div>
 
             <Card className="order-3">
-              <h2 className="text-[13px] font-semibold text-text">Watermark</h2>
+              <h2 className="text-[14px] font-semibold text-text">Watermark</h2>
               <div className="mt-2">
                 <SegmentedOptions
                   label="Watermark type"
@@ -564,21 +564,21 @@ export function WatermarkPdfTool() {
               {kind === "text" ? (
                 <div className="mt-3 space-y-2.5">
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Text</span>
+                    <span className="text-[11.5px] font-medium text-faint">Text</span>
                     <input
                       value={text}
                       onChange={(event) => setText(event.target.value)}
                       aria-label="Watermark text"
-                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[11.5px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[12.5px] text-text outline-none focus:border-accent/50"
                     />
                   </label>
                   <div className="grid grid-cols-2 gap-2">
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">Font</span>
+                      <span className="text-[11.5px] font-medium text-faint">Font</span>
                       <select
                         value={font}
                         onChange={(event) => setFont(event.target.value as EditorFontId)}
-                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                       >
                         <option value="helvetica">Helvetica</option>
                         <option value="times">Times</option>
@@ -586,7 +586,7 @@ export function WatermarkPdfTool() {
                       </select>
                     </label>
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">
+                      <span className="text-[11.5px] font-medium text-faint">
                         Size ({fontSize}pt)
                       </span>
                       <input
@@ -597,13 +597,13 @@ export function WatermarkPdfTool() {
                         onChange={(event) =>
                           setFontSize(Math.max(6, Number(event.target.value) || 6))
                         }
-                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                       />
                     </label>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">Colour</span>
+                      <span className="text-[11.5px] font-medium text-faint">Colour</span>
                       <input
                         type="color"
                         value={color}
@@ -613,7 +613,7 @@ export function WatermarkPdfTool() {
                       />
                     </label>
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">
+                      <span className="text-[11.5px] font-medium text-faint">
                         Opacity {Math.round(opacity * 100)}%
                       </span>
                       <input
@@ -629,24 +629,24 @@ export function WatermarkPdfTool() {
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">Rotation</span>
+                      <span className="text-[11.5px] font-medium text-faint">Rotation</span>
                       <input
                         type="number"
                         min={-180}
                         max={180}
                         value={rotation}
                         onChange={(event) => setRotation(Number(event.target.value) || 0)}
-                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                       />
                     </label>
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">Position</span>
+                      <span className="text-[11.5px] font-medium text-faint">Position</span>
                       <select
                         value={position}
                         onChange={(event) =>
                           setPosition(event.target.value as WatermarkPosition)
                         }
-                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                       >
                         {POSITIONS.map((item) => (
                           <option key={item.value} value={item.value}>
@@ -660,28 +660,28 @@ export function WatermarkPdfTool() {
                     <button
                       type="button"
                       onClick={() => setRotation(45)}
-                      className={buttonClasses("ghost", "sm", "h-7 px-2 text-[10.5px]")}
+                      className={buttonClasses("ghost", "sm", "h-7 px-2 text-[11.5px]")}
                     >
                       Diagonal 45°
                     </button>
                     <button
                       type="button"
                       onClick={() => setRotation(0)}
-                      className={buttonClasses("ghost", "sm", "h-7 px-2 text-[10.5px]")}
+                      className={buttonClasses("ghost", "sm", "h-7 px-2 text-[11.5px]")}
                     >
                       Horizontal
                     </button>
                     <button
                       type="button"
                       onClick={() => setRotation(90)}
-                      className={buttonClasses("ghost", "sm", "h-7 px-2 text-[10.5px]")}
+                      className={buttonClasses("ghost", "sm", "h-7 px-2 text-[11.5px]")}
                     >
                       Vertical
                     </button>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">Margin (pt)</span>
+                      <span className="text-[11.5px] font-medium text-faint">Margin (pt)</span>
                       <input
                         type="number"
                         min={0}
@@ -690,17 +690,17 @@ export function WatermarkPdfTool() {
                         onChange={(event) =>
                           setMargin(Math.max(0, Number(event.target.value) || 0))
                         }
-                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                       />
                     </label>
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">Alignment</span>
+                      <span className="text-[11.5px] font-medium text-faint">Alignment</span>
                       <select
                         value={align}
                         onChange={(event) =>
                           setAlign(event.target.value as EditorAlignment)
                         }
-                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                       >
                         <option value="left">Left</option>
                         <option value="center">Center</option>
@@ -716,7 +716,7 @@ export function WatermarkPdfTool() {
                   />
                   {tiled ? (
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">
+                      <span className="text-[11.5px] font-medium text-faint">
                         Tile spacing ({tileSpacing}pt)
                       </span>
                       <input
@@ -751,7 +751,7 @@ export function WatermarkPdfTool() {
                         className="mx-auto max-h-24 object-contain"
                       />
                       <div className="mt-1 flex items-center justify-between gap-2">
-                        <span className="truncate text-[10.5px] text-muted">
+                        <span className="truncate text-[11.5px] text-muted">
                           {imageFile.name}
                         </span>
                         <button
@@ -763,7 +763,7 @@ export function WatermarkPdfTool() {
                             setImageBytes(null);
                             setImageUrl(null);
                           }}
-                          className={buttonClasses("ghost", "sm", "h-7 px-2 text-[10.5px] text-danger")}
+                          className={buttonClasses("ghost", "sm", "h-7 px-2 text-[11.5px] text-danger")}
                         >
                           Remove
                         </button>
@@ -772,7 +772,7 @@ export function WatermarkPdfTool() {
                   )}
                   <div className="grid grid-cols-2 gap-2">
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">Width (pt)</span>
+                      <span className="text-[11.5px] font-medium text-faint">Width (pt)</span>
                       <input
                         type="number"
                         min={12}
@@ -780,11 +780,11 @@ export function WatermarkPdfTool() {
                         onChange={(event) =>
                           setImageWidth(Math.max(12, Number(event.target.value) || 12))
                         }
-                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                       />
                     </label>
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">Height (pt)</span>
+                      <span className="text-[11.5px] font-medium text-faint">Height (pt)</span>
                       <input
                         type="number"
                         min={12}
@@ -793,7 +793,7 @@ export function WatermarkPdfTool() {
                         onChange={(event) =>
                           setImageHeight(Math.max(12, Number(event.target.value) || 12))
                         }
-                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none disabled:opacity-60 focus:border-accent/50"
+                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none disabled:opacity-60 focus:border-accent/50"
                       />
                     </label>
                   </div>
@@ -804,7 +804,7 @@ export function WatermarkPdfTool() {
                   />
                   <div className="grid grid-cols-2 gap-2">
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">Opacity</span>
+                      <span className="text-[11.5px] font-medium text-faint">Opacity</span>
                       <input
                         type="range"
                         min={0.05}
@@ -816,25 +816,25 @@ export function WatermarkPdfTool() {
                       />
                     </label>
                     <label className="block">
-                      <span className="text-[10.5px] font-medium text-faint">Rotation</span>
+                      <span className="text-[11.5px] font-medium text-faint">Rotation</span>
                       <input
                         type="number"
                         min={-180}
                         max={180}
                         value={rotation}
                         onChange={(event) => setRotation(Number(event.target.value) || 0)}
-                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                        className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                       />
                     </label>
                   </div>
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Position</span>
+                    <span className="text-[11.5px] font-medium text-faint">Position</span>
                     <select
                       value={position}
                       onChange={(event) =>
                         setPosition(event.target.value as WatermarkPosition)
                       }
-                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                     >
                       {POSITIONS.map((item) => (
                         <option key={item.value} value={item.value}>
@@ -844,7 +844,7 @@ export function WatermarkPdfTool() {
                     </select>
                   </label>
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Margin (pt)</span>
+                    <span className="text-[11.5px] font-medium text-faint">Margin (pt)</span>
                     <input
                       type="number"
                       min={0}
@@ -853,7 +853,7 @@ export function WatermarkPdfTool() {
                       onChange={(event) =>
                         setMargin(Math.max(0, Number(event.target.value) || 0))
                       }
-                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                     />
                   </label>
                 </div>
@@ -876,10 +876,10 @@ export function WatermarkPdfTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">
+                <p className="text-[14px] font-medium text-text">
                   Apply the watermark
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   Generates a new PDF and validates it before download.
                 </p>
               </div>

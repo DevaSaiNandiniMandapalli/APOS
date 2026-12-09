@@ -100,10 +100,10 @@ export function FlattenPdfTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Mode: forms only
             </h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>AcroForm text fields, checkboxes and choice fields.</li>
               <li>Field appearances are written into page content.</li>
               <li>Widget annotations are removed after flattening.</li>
@@ -112,10 +112,10 @@ export function FlattenPdfTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Not enabled
             </h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               Annotation flattening and page rasterization are not implemented
               in this phase. Rasterization would be lossy and is not the default.
             </p>
@@ -130,31 +130,31 @@ export function FlattenPdfTool() {
           onReset={reset}
         >
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Flattening report
             </h2>
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
               <div className="rounded-[7px] bg-surface-2 px-2.5 py-2">
-                <p className="text-[10.5px] text-faint">Fields detected</p>
-                <p className="text-[12.5px] font-semibold text-text">
+                <p className="text-[11.5px] text-faint">Fields detected</p>
+                <p className="text-[13.5px] font-semibold text-text">
                   {String(result.summary.fieldsDetected ?? "-")}
                 </p>
               </div>
               <div className="rounded-[7px] bg-surface-2 px-2.5 py-2">
-                <p className="text-[10.5px] text-faint">Fields flattened</p>
-                <p className="text-[12.5px] font-semibold text-text">
+                <p className="text-[11.5px] text-faint">Fields flattened</p>
+                <p className="text-[13.5px] font-semibold text-text">
                   {String(result.summary.fieldsFlattened ?? "-")}
                 </p>
               </div>
               <div className="rounded-[7px] bg-surface-2 px-2.5 py-2">
-                <p className="text-[10.5px] text-faint">Other annotations</p>
-                <p className="text-[12.5px] font-semibold text-text">
+                <p className="text-[11.5px] text-faint">Other annotations</p>
+                <p className="text-[13.5px] font-semibold text-text">
                   {String(result.summary.annotationsRemaining ?? "-")}
                 </p>
               </div>
               <div className="rounded-[7px] bg-surface-2 px-2.5 py-2">
-                <p className="text-[10.5px] text-faint">Rasterized</p>
-                <p className="text-[12.5px] font-semibold text-text">No</p>
+                <p className="text-[11.5px] text-faint">Rasterized</p>
+                <p className="text-[13.5px] font-semibold text-text">No</p>
               </div>
             </div>
             {annotationTypes && Object.keys(annotationTypes).length > 0 ? (
@@ -162,14 +162,14 @@ export function FlattenPdfTool() {
                 {Object.entries(annotationTypes).map(([type, count]) => (
                   <span
                     key={type}
-                    className="rounded-full border border-border bg-surface px-2 py-0.5 text-[10.5px] text-muted"
+                    className="rounded-full border border-border bg-surface px-2 py-0.5 text-[11.5px] text-muted"
                   >
                     {type}: {count}
                   </span>
                 ))}
               </div>
             ) : null}
-            <p className="mt-2 text-[11px] leading-relaxed text-muted">
+            <p className="mt-2 text-[12px] leading-relaxed text-muted">
               The source values were preserved as visible appearance. A form
               field that was blank remains blank.
             </p>
@@ -222,10 +222,10 @@ export function FlattenPdfTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">
+                <p className="text-[14px] font-medium text-text">
                   Flatten AcroForm fields
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   Source unchanged · validated output · forms-only report
                 </p>
               </div>

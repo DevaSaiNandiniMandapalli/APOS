@@ -132,8 +132,8 @@ export function PrivacyScanTool() {
       mode="browser"
       aside={
         <Card className="border-warning/30 bg-warning-soft/40">
-          <h2 className="text-[13px] font-semibold text-text">Scan, not redaction</h2>
-          <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+          <h2 className="text-[14px] font-semibold text-text">Scan, not redaction</h2>
+          <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
             This tool reveals hidden content; it does not remove it. Use
             Redact PDF to permanently remove findings from a copy. The scan
             is read-only and runs entirely in this browser tab.
@@ -170,8 +170,8 @@ export function PrivacyScanTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="truncate text-[13px] font-medium text-text">{file.name}</p>
-                <p className="mt-0.5 text-[11px] text-muted">{(file.size / 1024).toFixed(1)} KB</p>
+                <p className="truncate text-[14px] font-medium text-text">{file.name}</p>
+                <p className="mt-0.5 text-[12px] text-muted">{(file.size / 1024).toFixed(1)} KB</p>
               </div>
               <div className="flex gap-2">
                 {report ? (
@@ -189,7 +189,7 @@ export function PrivacyScanTool() {
 
           {running ? (
             <Card>
-              <p className="flex items-center gap-2 text-[12.5px] text-muted">
+              <p className="flex items-center gap-2 text-[13.5px] text-muted">
                 <Icon name="LoaderCircle" className="size-4 animate-spin" />
                 {progress ?? "Scanning..."}
               </p>
@@ -200,10 +200,10 @@ export function PrivacyScanTool() {
             <>
               <Card className={`border ${report.score >= 90 ? "border-success/30 bg-success-soft/40" : report.score >= 60 ? "border-warning/30 bg-warning-soft/40" : "border-danger/30 bg-danger-soft/40"}`}>
                 <div className="flex items-center gap-4">
-                  <p className="text-[34px] font-bold leading-none">{report.score}</p>
+                  <p className="text-[35px] font-bold leading-none">{report.score}</p>
                   <div>
-                    <p className="text-[13px] font-semibold">Privacy score</p>
-                    <p className="mt-0.5 text-[11px] opacity-80">
+                    <p className="text-[14px] font-semibold">Privacy score</p>
+                    <p className="mt-0.5 text-[12px] opacity-80">
                       {report.summary.join(" · ")}
                     </p>
                   </div>
@@ -211,9 +211,9 @@ export function PrivacyScanTool() {
               </Card>
 
               <Card>
-                <h2 className="text-[13px] font-semibold text-text">Hidden content</h2>
+                <h2 className="text-[14px] font-semibold text-text">Hidden content</h2>
                 {report.hiddenText.length === 0 ? (
-                  <p className="mt-2 flex items-center gap-2 text-[12px] text-success">
+                  <p className="mt-2 flex items-center gap-2 text-[13px] text-success">
                     <Icon name="Check" className="size-4" />
                     No invisible, white or off-page text found.
                   </p>
@@ -221,10 +221,10 @@ export function PrivacyScanTool() {
                   <ul className="mt-2 space-y-2">
                     {report.hiddenText.map((finding, index) => (
                       <li key={`${finding.category}-${finding.page}-${index}`} className="rounded-[10px] border border-line bg-surface/60 p-3">
-                        <p className="text-[12.5px] font-medium text-text">
+                        <p className="text-[13.5px] font-medium text-text">
                           Page {finding.page} · {_CATEGORY_LABEL[finding.category]} · {finding.hits} hit(s)
                         </p>
-                        <p className="mt-0.5 text-[11px] leading-relaxed text-muted">{finding.detail}</p>
+                        <p className="mt-0.5 text-[12px] leading-relaxed text-muted">{finding.detail}</p>
                       </li>
                     ))}
                   </ul>
@@ -232,31 +232,31 @@ export function PrivacyScanTool() {
               </Card>
 
               <Card>
-                <h2 className="text-[13px] font-semibold text-text">Privacy surface</h2>
+                <h2 className="text-[14px] font-semibold text-text">Privacy surface</h2>
                 <div className="mt-1 space-y-1.5">
-                  <p className="text-[11.5px] text-muted">
+                  <p className="text-[12.5px] text-muted">
                     <span className="font-medium text-text">Metadata fields:</span>{" "}
                     {report.structural.metadataFields.length === 0
                       ? "none"
                       : report.structural.metadataFields.map((field) => `${field.key}="${field.value}"`).join(", ")}
                   </p>
-                  <p className="text-[11.5px] text-muted">
+                  <p className="text-[12.5px] text-muted">
                     <span className="font-medium text-text">XMP metadata stream:</span>{" "}
                     {report.structural.hasXmpMetadata ? "present" : "none"}
                   </p>
-                  <p className="text-[11.5px] text-muted">
+                  <p className="text-[12.5px] text-muted">
                     <span className="font-medium text-text">Embedded attachments:</span>{" "}
                     {report.structural.embeddedFileCount}
                   </p>
-                  <p className="text-[11.5px] text-muted">
+                  <p className="text-[12.5px] text-muted">
                     <span className="font-medium text-text">Auto-run scripts:</span>{" "}
                     {report.structural.autoScriptActions.length === 0 ? "none" : report.structural.autoScriptActions.join(", ")}
                   </p>
-                  <p className="text-[11.5px] text-muted">
+                  <p className="text-[12.5px] text-muted">
                     <span className="font-medium text-text">XFA form data:</span>{" "}
                     {report.structural.hasXfa ? "present" : "none"}
                   </p>
-                  <p className="text-[11.5px] text-muted">
+                  <p className="text-[12.5px] text-muted">
                     <span className="font-medium text-text">Signature fields:</span>{" "}
                     {report.structural.signed ? "present" : "none"}
                   </p>

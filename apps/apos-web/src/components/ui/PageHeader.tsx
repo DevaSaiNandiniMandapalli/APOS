@@ -17,17 +17,17 @@ export function PageHeader({
   return (
     <header className={cn("mb-6 sm:mb-8", className)}>
       {eyebrow ? (
-        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+        <p className="mb-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-accent">
           {eyebrow}
         </p>
       ) : null}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0 max-w-3xl">
-          <h1 className="text-[26px] font-semibold leading-tight text-text sm:text-[32px]">
+          <h1 className="text-[27px] font-semibold leading-tight text-text sm:text-[33px]">
             {title}
           </h1>
           {description ? (
-            <p className="mt-2 text-[14px] leading-relaxed text-muted sm:text-[15px]">
+            <p className="mt-2 text-[15px] leading-relaxed text-muted sm:text-[16px]">
               {description}
             </p>
           ) : null}
@@ -52,9 +52,9 @@ export function SectionHeading({
   return (
     <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h2 className="text-[17px] font-semibold text-text">{title}</h2>
+        <h2 className="text-[18px] font-semibold text-text">{title}</h2>
         {description ? (
-          <p className="mt-1 text-[13px] text-muted">{description}</p>
+          <p className="mt-1 text-[14px] text-muted">{description}</p>
         ) : null}
       </div>
       {action}

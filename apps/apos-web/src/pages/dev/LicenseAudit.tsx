@@ -33,10 +33,10 @@ export function LicenseAuditPage() {
             key={item.label}
             className="rounded-[10px] border border-border bg-surface px-3.5 py-3"
           >
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-faint">
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-faint">
               {item.label}
             </p>
-            <p className="mt-1 text-[22px] font-semibold tabular-nums text-text">
+            <p className="mt-1 text-[23px] font-semibold tabular-nums text-text">
               {item.value}
             </p>
           </div>
@@ -46,7 +46,7 @@ export function LicenseAuditPage() {
       <div className="mb-4 rounded-[10px] border border-border bg-surface-2 px-3.5 py-3">
         <div className="flex items-start gap-2.5">
           <Icon name="Scale" className="mt-0.5 size-4 shrink-0 text-muted" />
-          <p className="text-[12.5px] leading-relaxed text-muted">
+          <p className="text-[13.5px] leading-relaxed text-muted">
             <span className="font-medium text-text">Policy: </span>
             AGPL and commercially restricted components stay isolated for
             research. They are not integrated into the distributable APOS
@@ -63,7 +63,7 @@ export function LicenseAuditPage() {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-[15px] font-semibold text-text">
+                  <h2 className="text-[16px] font-semibold text-text">
                     {audit.projectName}
                   </h2>
                   <Badge
@@ -78,7 +78,7 @@ export function LicenseAuditPage() {
                     {audit.projectLicense}
                   </Badge>
                 </div>
-                <p className="mt-0.5 text-[11.5px] text-faint">
+                <p className="mt-0.5 text-[12.5px] text-faint">
                   {audit.ecosystem} · {audit.totalPackages} packages
                 </p>
               </div>
@@ -94,7 +94,7 @@ export function LicenseAuditPage() {
               </div>
             </div>
 
-            <p className="mt-2.5 text-[12.5px] leading-relaxed text-muted">
+            <p className="mt-2.5 text-[13.5px] leading-relaxed text-muted">
               {audit.verdict}
             </p>
 
@@ -106,7 +106,7 @@ export function LicenseAuditPage() {
                     className="rounded-[8px] border border-border bg-surface-2 px-2.5 py-2"
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[11.5px] font-medium text-text">
+                      <span className="font-mono text-[12.5px] font-medium text-text">
                         {dependency.name}@{dependency.version}
                       </span>
                       <Badge
@@ -117,20 +117,20 @@ export function LicenseAuditPage() {
                         {dependency.license}
                       </Badge>
                     </div>
-                    <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted">
+                    <p className="mt-0.5 text-[12.5px] leading-relaxed text-muted">
                       {dependency.note}
                     </p>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="mt-2 inline-flex items-center gap-1.5 text-[12px] text-success">
+              <p className="mt-2 inline-flex items-center gap-1.5 text-[13px] text-success">
                 <Icon name="Check" className="size-3.5" />
                 No flagged dependencies
               </p>
             )}
 
-            <p className="mt-2.5 font-mono text-[10.5px] text-faint">
+            <p className="mt-2.5 font-mono text-[11.5px] text-faint">
               Raw report: {audit.rawReport}
             </p>
           </Card>

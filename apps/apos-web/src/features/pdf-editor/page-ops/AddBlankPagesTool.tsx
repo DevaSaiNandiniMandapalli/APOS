@@ -164,15 +164,15 @@ export function AddBlankPagesTool() {
         <>
           <PageOpsPrivacyNote />
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">What is inserted</h2>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">What is inserted</h2>
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               APOS creates a new empty PDF page with the selected dimensions. It
               does not screenshot, flatten or copy an existing page.
             </p>
           </Card>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Page sizes</h2>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Page sizes</h2>
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               A4, A3, Letter and Legal are supported in portrait or landscape.
               Dimensions are in PDF points (1/72 inch).
             </p>
@@ -206,7 +206,7 @@ export function AddBlankPagesTool() {
             hint="Choose a PDF from your device"
           />
           {loadingFile ? (
-            <p className="mt-2 text-[11.5px] text-muted">Reading PDF.</p>
+            <p className="mt-2 text-[12.5px] text-muted">Reading PDF.</p>
           ) : null}
         </ToolStep>
       ) : (
@@ -215,8 +215,8 @@ export function AddBlankPagesTool() {
           <Card>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-[13px] font-semibold text-text">Reference pages</h2>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <h2 className="text-[14px] font-semibold text-text">Reference pages</h2>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   Click a page to use it as the Before/After reference. The position controls below remain the source of truth.
                 </p>
               </div>
@@ -234,7 +234,7 @@ export function AddBlankPagesTool() {
           <Card>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <label className="block">
-                <span className="text-[10.5px] font-medium text-faint">Number of blank pages</span>
+                <span className="text-[11.5px] font-medium text-faint">Number of blank pages</span>
                 <input
                   type="number"
                   min={1}
@@ -242,17 +242,17 @@ export function AddBlankPagesTool() {
                   value={count}
                   disabled={running}
                   onChange={(event) => setCount(Math.max(1, Math.min(PROCESSING_LIMITS.maxBlankPages, Number(event.target.value) || 1)))}
-                  className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                  className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                   aria-label="Number of blank pages"
                 />
               </label>
               <label className="block">
-                <span className="text-[10.5px] font-medium text-faint">Insert position</span>
+                <span className="text-[11.5px] font-medium text-faint">Insert position</span>
                 <select
                   value={positionMode}
                   disabled={running}
                   onChange={(event) => setPositionMode(event.target.value as PositionMode)}
-                  className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                  className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                   aria-label="Insert position"
                 >
                   <option value="start">Beginning</option>
@@ -263,7 +263,7 @@ export function AddBlankPagesTool() {
               </label>
               {positionMode === "before" || positionMode === "after" ? (
                 <label className="block">
-                  <span className="text-[10.5px] font-medium text-faint">Reference page</span>
+                  <span className="text-[11.5px] font-medium text-faint">Reference page</span>
                   <input
                     type="number"
                     min={1}
@@ -271,7 +271,7 @@ export function AddBlankPagesTool() {
                     value={targetPage}
                     disabled={running}
                     onChange={(event) => setTargetPage(Number(event.target.value) || 1)}
-                    className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                    className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                     aria-label="Reference page"
                   />
                 </label>
@@ -279,12 +279,12 @@ export function AddBlankPagesTool() {
                 <div className="hidden lg:block" />
               )}
               <label className="block">
-                <span className="text-[10.5px] font-medium text-faint">Page size</span>
+                <span className="text-[11.5px] font-medium text-faint">Page size</span>
                 <select
                   value={size}
                   disabled={running}
                   onChange={(event) => setSize(event.target.value as BlankPageSize)}
-                  className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                  className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                   aria-label="Blank page size"
                 >
                   <option value="A4">A4</option>
@@ -294,12 +294,12 @@ export function AddBlankPagesTool() {
                 </select>
               </label>
               <label className="block">
-                <span className="text-[10.5px] font-medium text-faint">Orientation</span>
+                <span className="text-[11.5px] font-medium text-faint">Orientation</span>
                 <select
                   value={orientation}
                   disabled={running}
                   onChange={(event) => setOrientation(event.target.value as BlankPageOrientation)}
-                  className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                  className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                   aria-label="Blank page orientation"
                 >
                   <option value="portrait">Portrait</option>
@@ -307,7 +307,7 @@ export function AddBlankPagesTool() {
                 </select>
               </label>
             </div>
-            <p className="mt-2 text-[10.5px] leading-relaxed text-faint">
+            <p className="mt-2 text-[11.5px] leading-relaxed text-faint">
               The reference page is only used for Before/After placement. The
               blank page is inserted at the chosen boundary.
             </p>
@@ -315,7 +315,7 @@ export function AddBlankPagesTool() {
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_220px]">
             <PageCountPreview before={pageCount} after={resultingPages} action="After adding blank pages" />
             <Card className="bg-surface-2">
-              <p className="text-[10.5px] font-medium text-faint">Blank-page preview</p>
+              <p className="text-[11.5px] font-medium text-faint">Blank-page preview</p>
               {blankDimensions ? (
                 <div className="mt-2 flex items-center gap-3">
                   <div
@@ -326,7 +326,7 @@ export function AddBlankPagesTool() {
                     }}
                     aria-label="Blank page preview"
                   />
-                  <div className="text-[11px] leading-relaxed text-muted">
+                  <div className="text-[12px] leading-relaxed text-muted">
                     <p className="font-medium text-text">
                       {size} · {orientation}
                     </p>
@@ -352,7 +352,7 @@ export function AddBlankPagesTool() {
               Add blank pages
             </button>
             {resultingPages > PROCESSING_LIMITS.maxPageOpsOutput ? (
-              <p className="text-[11.5px] text-danger">
+              <p className="text-[12.5px] text-danger">
                 The result would exceed the {PROCESSING_LIMITS.maxPageOpsOutput}-page output limit.
               </p>
             ) : null}

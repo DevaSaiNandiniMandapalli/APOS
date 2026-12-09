@@ -155,8 +155,8 @@ export function ExtractTextTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">What is preserved</h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">What is preserved</h2>
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>Page order and PDF.js text item order.</li>
               <li>Page markers in TXT or Markdown.</li>
               <li>A UTF-8 download of all extracted text.</li>
@@ -164,10 +164,10 @@ export function ExtractTextTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Scanned files
             </h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               Image-only PDFs contain no selectable text. Use OCR PDF to add a
               searchable text layer before extracting.
             </p>
@@ -196,12 +196,12 @@ export function ExtractTextTool() {
           />
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-[13px] font-semibold text-text">
+              <h2 className="text-[14px] font-semibold text-text">
                 Text preview
               </h2>
               <Badge tone="neutral">{result.text.length.toLocaleString()} characters</Badge>
             </div>
-            <pre className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap rounded-[7px] bg-surface-2 p-3 text-[11px] leading-relaxed text-text">
+            <pre className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap rounded-[7px] bg-surface-2 p-3 text-[12px] leading-relaxed text-text">
               {result.text.slice(0, 16_000) || "No text extracted."}
             </pre>
           </Card>
@@ -230,7 +230,7 @@ export function ExtractTextTool() {
             inputLabel="Choose a PDF to extract text"
           />
           {reading ? (
-            <p className="mt-2 text-[11.5px] text-muted">Checking the PDF…</p>
+            <p className="mt-2 text-[12.5px] text-muted">Checking the PDF…</p>
           ) : null}
         </ToolStep>
       ) : (
@@ -241,15 +241,15 @@ export function ExtractTextTool() {
                 <Icon name="FileText" className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-medium text-text">{file.name}</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="truncate text-[14px] font-medium text-text">{file.name}</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {formatBytes(file.size)} · PDF · text extraction
                 </p>
               </div>
               <button
                 type="button"
                 onClick={reset}
-                className="text-[11.5px] font-medium text-accent hover:underline"
+                className="text-[12.5px] font-medium text-accent hover:underline"
               >
                 Replace
               </button>
@@ -276,7 +276,7 @@ export function ExtractTextTool() {
                   ]}
                 />
               </OptionField>
-              <label className="flex items-center gap-2 pt-6 text-[11.5px] text-text">
+              <label className="flex items-center gap-2 pt-6 text-[12.5px] text-text">
                 <input
                   type="checkbox"
                   checked={includePageMarkers}
@@ -298,7 +298,7 @@ export function ExtractTextTool() {
             </ConversionNote>
           </ToolStep>
           <ConversionPrivacyDisclosure mode="browser">
-            <p className="mt-1.5 text-[10.5px] text-faint">
+            <p className="mt-1.5 text-[11.5px] text-faint">
               Text is extracted in this tab with the bundled PDF.js worker. No
               PDF bytes or extracted text are sent to APOS or an external service.
             </p>
@@ -306,8 +306,8 @@ export function ExtractTextTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">Extract text</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="text-[14px] font-medium text-text">Extract text</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {format === "markdown" ? "Markdown" : "Plain text"} output · page markers{" "}
                   {includePageMarkers ? "on" : "off"}
                 </p>

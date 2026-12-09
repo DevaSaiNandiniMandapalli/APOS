@@ -77,10 +77,10 @@ export function ConversionLabTool() {
       mode="browser"
       aside={
         <Card>
-          <h2 className="text-[13px] font-semibold text-text">
+          <h2 className="text-[14px] font-semibold text-text">
             Compare, then decide
           </h2>
-          <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+          <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
             Instead of guessing which compression level suits a file, the lab
             runs low, balanced and high on the same input and shows what each
             actually produces. Download only the preset that wins.
@@ -117,8 +117,8 @@ export function ConversionLabTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="truncate text-[13px] font-medium text-text">{file.name}</p>
-                <p className="mt-0.5 text-[11px] text-muted">
+                <p className="truncate text-[14px] font-medium text-text">{file.name}</p>
+                <p className="mt-0.5 text-[12px] text-muted">
                   Source: {formatKb(report?.sourceBytes ?? file.size)}
                   {report ? ` · ${report.runs[0]?.pages ?? 0} pages verified` : " · running..."}
                 </p>
@@ -131,7 +131,7 @@ export function ConversionLabTool() {
 
           {running ? (
             <Card>
-              <p className="flex items-center gap-2 text-[12.5px] text-muted">
+              <p className="flex items-center gap-2 text-[13.5px] text-muted">
                 <Icon name="LoaderCircle" className="size-4 animate-spin" />
                 Running all three presets...
               </p>
@@ -147,7 +147,7 @@ export function ConversionLabTool() {
                     : "border-warning/30 bg-warning-soft/40"
                 }`}
               >
-                <p className="flex gap-2 text-[12.5px] leading-relaxed">
+                <p className="flex gap-2 text-[13.5px] leading-relaxed">
                   <Icon
                     name={report.bestMode ? "Check" : "TriangleAlert"}
                     className="mt-0.5 size-4 shrink-0"
@@ -160,22 +160,22 @@ export function ConversionLabTool() {
                 {report.runs.map((run) => (
                   <Card key={run.mode}>
                     <div className="flex items-center justify-between">
-                      <h2 className="text-[13px] font-semibold capitalize text-text">
+                      <h2 className="text-[14px] font-semibold capitalize text-text">
                         {run.mode}
                       </h2>
                       {report.bestMode === run.mode ? (
-                        <span className="rounded-full bg-success-soft px-2 py-0.5 text-[10px] font-semibold text-success">
+                        <span className="rounded-full bg-success-soft px-2 py-0.5 text-[11px] font-semibold text-success">
                           best
                         </span>
                       ) : null}
                     </div>
                     {run.pagesMatch ? (
                       <>
-                        <p className="mt-1.5 text-[20px] font-bold leading-none">
+                        <p className="mt-1.5 text-[21px] font-bold leading-none">
                           {formatKb(run.sizeBytes)}
                         </p>
                         <p
-                          className={`mt-1 text-[11.5px] font-medium ${
+                          className={`mt-1 text-[12.5px] font-medium ${
                             run.deltaBytes < 0 ? "text-success" : "text-warning"
                           }`}
                         >
@@ -183,7 +183,7 @@ export function ConversionLabTool() {
                           {formatKb(Math.abs(run.deltaBytes))} (
                           {run.deltaPercent.toFixed(1)}%)
                         </p>
-                        <p className="mt-0.5 text-[10.5px] text-faint">
+                        <p className="mt-0.5 text-[11.5px] text-faint">
                           {run.pages} page(s) verified · {run.durationMs} ms
                         </p>
                         <button
@@ -196,7 +196,7 @@ export function ConversionLabTool() {
                         </button>
                       </>
                     ) : (
-                      <p className="mt-2 text-[11.5px] leading-relaxed text-danger">
+                      <p className="mt-2 text-[12.5px] leading-relaxed text-danger">
                         This preset failed on this file. The other presets were
                         unaffected; the original is untouched.
                       </p>

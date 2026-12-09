@@ -43,10 +43,10 @@ export function DownloadPanel({
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-[14px] font-semibold text-text">{title}</h2>
+            <h2 className="text-[15px] font-semibold text-text">{title}</h2>
             <Badge tone="success">Generated</Badge>
           </div>
-          <p className="mt-0.5 text-[12px] text-muted">
+          <p className="mt-0.5 text-[13px] text-muted">
             {files.length} PDF{files.length === 1 ? "" : "s"} ·{" "}
             {formatBytes(totalBytes)} total. The original file was not changed.
           </p>
@@ -58,10 +58,10 @@ export function DownloadPanel({
                 className="flex flex-wrap items-center gap-2 px-3 py-2"
               >
                 <Icon name="FileText" className="size-4 shrink-0 text-muted" />
-                <span className="min-w-0 flex-1 truncate text-[12.5px] text-text">
+                <span className="min-w-0 flex-1 truncate text-[13.5px] text-text">
                   {file.name}
                 </span>
-                <span className="text-[11px] text-faint">
+                <span className="text-[12px] text-faint">
                   {formatBytes(file.bytes.byteLength)}
                 </span>
                 <button
@@ -69,7 +69,7 @@ export function DownloadPanel({
                   onClick={() =>
                     downloadBytes(file.bytes, file.name, file.mimeType)
                   }
-                  className={buttonClasses("secondary", "sm", "h-7 px-2 text-[11.5px]")}
+                  className={buttonClasses("secondary", "sm", "h-7 px-2 text-[12.5px]")}
                 >
                   Download
                 </button>

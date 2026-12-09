@@ -136,8 +136,8 @@ export function ExtractPagesTool() {
       icon="Copy"
       aside={
         <Card>
-          <h2 className="text-[13px] font-semibold text-text">Extract vs split</h2>
-          <ul className="mt-2 space-y-1.5 text-[11.5px] leading-relaxed text-muted">
+          <h2 className="text-[14px] font-semibold text-text">Extract vs split</h2>
+          <ul className="mt-2 space-y-1.5 text-[12.5px] leading-relaxed text-muted">
             <li><strong className="text-text">Extract</strong> creates one PDF from selected pages.</li>
             <li><strong className="text-text">Split</strong> creates multiple PDFs from rules.</li>
             <li>Page order in the selection list becomes output order.</li>
@@ -175,10 +175,10 @@ export function ExtractPagesTool() {
           <div className="flex flex-wrap items-center gap-3 rounded-[9px] border border-border bg-surface-2 px-3 py-2.5">
             <Icon name="FileText" className="size-4 text-muted" />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[12.5px] font-medium text-text">
+              <p className="truncate text-[13.5px] font-medium text-text">
                 {selected.name}
               </p>
-              <p className="text-[11px] text-faint">
+              <p className="text-[12px] text-faint">
                 {selected.pageCount} pages · {formatBytes(selected.size)} ·{" "}
                 {selected.dimensions.join(", ")}
               </p>
@@ -194,7 +194,7 @@ export function ExtractPagesTool() {
           </div>
         )}
         {loadingFile ? (
-          <p className="mt-2 text-[11.5px] text-muted">Reading PDF…</p>
+          <p className="mt-2 text-[12.5px] text-muted">Reading PDF…</p>
         ) : null}
       </ToolStep>
 
@@ -207,14 +207,14 @@ export function ExtractPagesTool() {
           >
             <div className="flex flex-wrap items-end gap-2">
               <label className="min-w-0 flex-1">
-                <span className="text-[11.5px] font-medium text-text">
+                <span className="text-[12.5px] font-medium text-text">
                   Page range
                 </span>
                 <input
                   value={ranges}
                   onChange={(event) => setRanges(event.target.value)}
                   placeholder="1-3, 5, 8"
-                  className="mt-1 h-9 w-full rounded-[7px] border border-border bg-surface px-2.5 font-mono text-[12px] text-text outline-none focus:border-accent/50"
+                  className="mt-1 h-9 w-full rounded-[7px] border border-border bg-surface px-2.5 font-mono text-[13px] text-text outline-none focus:border-accent/50"
                 />
               </label>
               <button
@@ -243,7 +243,7 @@ export function ExtractPagesTool() {
                 Deselect all
               </button>
             </div>
-            <p className="mt-2 text-[11.5px] text-muted">
+            <p className="mt-2 text-[12.5px] text-muted">
               {order.length} of {selected.pageCount} pages selected.
             </p>
 
@@ -257,7 +257,7 @@ export function ExtractPagesTool() {
                 />
               </div>
             ) : (
-              <p className="mt-3 text-[11.5px] text-faint">
+              <p className="mt-3 text-[12.5px] text-faint">
                 Preview is hidden for PDFs over {PROCESSING_LIMITS.maxThumbnails} pages.
                 Use page ranges to select pages.
               </p>
@@ -270,7 +270,7 @@ export function ExtractPagesTool() {
             description="This order becomes the output page order. Use the arrows; touch-friendly."
           >
             {order.length === 0 ? (
-              <p className="text-[12px] text-faint">No pages selected yet.</p>
+              <p className="text-[13px] text-faint">No pages selected yet.</p>
             ) : (
               <ol className="space-y-1.5">
                 {order.map((page, index) => (
@@ -278,10 +278,10 @@ export function ExtractPagesTool() {
                     key={page}
                     className="flex items-center gap-2 rounded-[7px] border border-border bg-surface-2 px-2.5 py-1.5"
                   >
-                    <span className="w-6 text-[11px] tabular-nums text-faint">
+                    <span className="w-6 text-[12px] tabular-nums text-faint">
                       {index + 1}
                     </span>
-                    <span className="min-w-0 flex-1 text-[12px] text-text">
+                    <span className="min-w-0 flex-1 text-[13px] text-text">
                       Source page {page}
                     </span>
                     <button
@@ -319,10 +319,10 @@ export function ExtractPagesTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">
+                <p className="text-[14px] font-medium text-text">
                   Generate extracted PDF
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   One output; the original remains unchanged.
                 </p>
               </div>

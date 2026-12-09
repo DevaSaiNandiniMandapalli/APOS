@@ -238,8 +238,8 @@ export function PageNumbersTool() {
       }
       aside={
         <Card>
-          <h2 className="text-[13px] font-semibold text-text">Numbering logic</h2>
-          <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+          <h2 className="text-[14px] font-semibold text-text">Numbering logic</h2>
+          <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
             <li>Start number applies to the first selected page.</li>
             <li>Offset is added to every selected page number.</li>
             <li>Total pages is the full document page count.</li>
@@ -275,7 +275,7 @@ export function PageNumbersTool() {
             hint="Choose a PDF from your device"
           />
           {loadingFile ? (
-            <p className="mt-2 text-[11.5px] text-muted">Reading PDF…</p>
+            <p className="mt-2 text-[12.5px] text-muted">Reading PDF…</p>
           ) : null}
         </ToolStep>
       ) : (
@@ -300,7 +300,7 @@ export function PageNumbersTool() {
             <button
               type="button"
               onClick={clearAll}
-              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11px]")}
+              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[12px]")}
             >
               Replace file
             </button>
@@ -308,7 +308,7 @@ export function PageNumbersTool() {
 
           <div className="grid grid-cols-1 gap-3 xl:grid-cols-[230px_minmax(0,1fr)_310px]">
             <Card className="order-2 xl:order-1">
-              <h2 className="text-[13px] font-semibold text-text">Pages</h2>
+              <h2 className="text-[14px] font-semibold text-text">Pages</h2>
               <div className="mt-2">
                 <PdfThumbnailGrid
                   file={selected.file}
@@ -336,33 +336,33 @@ export function PageNumbersTool() {
                 onPageCount={setPageCount}
                 renderOverlay={(view) => previewOverlay(view.scale)}
               />
-              <div className="mt-2 text-[11px] text-muted">
+              <div className="mt-2 text-[12px] text-muted">
                 Page {pageNumber} of {pageCount || selected.pageCount} ·{" "}
                 {pages.size} page(s) selected
               </div>
             </div>
             <Card className="order-3">
-              <h2 className="text-[13px] font-semibold text-text">Numbering</h2>
+              <h2 className="text-[14px] font-semibold text-text">Numbering</h2>
               <div className="mt-2 space-y-2.5">
                 <div className="grid grid-cols-2 gap-2">
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Start at</span>
+                    <span className="text-[11.5px] font-medium text-faint">Start at</span>
                     <input
                       type="number"
                       value={startNumber}
                       aria-label="Starting number"
                       onChange={(event) => setStartNumber(Number(event.target.value) || 1)}
-                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Offset</span>
+                    <span className="text-[11.5px] font-medium text-faint">Offset</span>
                     <input
                       type="number"
                       value={offset}
                       aria-label="Numbering offset"
                       onChange={(event) => setOffset(Number(event.target.value) || 0)}
-                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                     />
                   </label>
                 </div>
@@ -380,46 +380,46 @@ export function PageNumbersTool() {
                 </OptionField>
                 {format === "custom" ? (
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">
+                    <span className="text-[11.5px] font-medium text-faint">
                       Custom format
                     </span>
                     <input
                       value={customFormat}
                       onChange={(event) => setCustomFormat(event.target.value)}
                       placeholder="{n} of {total}"
-                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-2 font-mono text-[11px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-2 font-mono text-[12px] text-text outline-none focus:border-accent/50"
                     />
-                    <span className="mt-0.5 block text-[10px] text-faint">
+                    <span className="mt-0.5 block text-[11px] text-faint">
                       Use {"{n}"} and {"{total}"}.
                     </span>
                   </label>
                 ) : null}
                 <div className="grid grid-cols-2 gap-2">
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Prefix</span>
+                    <span className="text-[11.5px] font-medium text-faint">Prefix</span>
                     <input
                       value={prefix}
                       onChange={(event) => setPrefix(event.target.value)}
                       placeholder="Page "
-                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Suffix</span>
+                    <span className="text-[11.5px] font-medium text-faint">Suffix</span>
                     <input
                       value={suffix}
                       onChange={(event) => setSuffix(event.target.value)}
-                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                     />
                   </label>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Font</span>
+                    <span className="text-[11.5px] font-medium text-faint">Font</span>
                     <select
                       value={font}
                       onChange={(event) => setFont(event.target.value as EditorFontId)}
-                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                     >
                       <option value="helvetica">Helvetica</option>
                       <option value="times">Times</option>
@@ -427,20 +427,20 @@ export function PageNumbersTool() {
                     </select>
                   </label>
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Size</span>
+                    <span className="text-[11.5px] font-medium text-faint">Size</span>
                     <input
                       type="number"
                       min={6}
                       max={72}
                       value={fontSize}
                       onChange={(event) => setFontSize(Math.max(6, Number(event.target.value) || 6))}
-                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                     />
                   </label>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Colour</span>
+                    <span className="text-[11.5px] font-medium text-faint">Colour</span>
                     <input
                       type="color"
                       value={color}
@@ -450,7 +450,7 @@ export function PageNumbersTool() {
                     />
                   </label>
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Opacity</span>
+                    <span className="text-[11.5px] font-medium text-faint">Opacity</span>
                     <input
                       type="range"
                       min={0.05}
@@ -464,13 +464,13 @@ export function PageNumbersTool() {
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Position</span>
+                    <span className="text-[11.5px] font-medium text-faint">Position</span>
                     <select
                       value={position}
                       onChange={(event) =>
                         setPosition(event.target.value as typeof position)
                       }
-                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                     >
                       {POSITIONS.map((item) => (
                         <option key={item.value} value={item.value}>
@@ -480,11 +480,11 @@ export function PageNumbersTool() {
                     </select>
                   </label>
                   <label className="block">
-                    <span className="text-[10.5px] font-medium text-faint">Alignment</span>
+                    <span className="text-[11.5px] font-medium text-faint">Alignment</span>
                     <select
                       value={align}
                       onChange={(event) => setAlign(event.target.value as EditorAlignment)}
-                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                      className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                     >
                       <option value="left">Left</option>
                       <option value="center">Center</option>
@@ -493,14 +493,14 @@ export function PageNumbersTool() {
                   </label>
                 </div>
                 <label className="block">
-                  <span className="text-[10.5px] font-medium text-faint">Margin (pt)</span>
+                  <span className="text-[11.5px] font-medium text-faint">Margin (pt)</span>
                   <input
                     type="number"
                     min={0}
                     max={200}
                     value={margin}
                     onChange={(event) => setMargin(Math.max(0, Number(event.target.value) || 0))}
-                    className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[11px] text-text outline-none focus:border-accent/50"
+                    className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
                   />
                 </label>
                 <ToggleOption
@@ -532,10 +532,10 @@ export function PageNumbersTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">
+                <p className="text-[14px] font-medium text-text">
                   Add page numbers
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   Generates a new PDF and validates it before download.
                 </p>
               </div>

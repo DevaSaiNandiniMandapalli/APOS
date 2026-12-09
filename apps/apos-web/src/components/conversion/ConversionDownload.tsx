@@ -24,11 +24,11 @@ export function ConversionDownload({
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-[14px] font-semibold text-text">{title}</h2>
+            <h2 className="text-[15px] font-semibold text-text">{title}</h2>
             <Badge tone="success">Generated</Badge>
             <Badge tone="neutral">{extension}</Badge>
           </div>
-          <p className="mt-0.5 break-words text-[12px] text-muted">
+          <p className="mt-0.5 break-words text-[13px] text-muted">
             {output.name} · {formatBytes(output.size)}. The original file was not
             changed.
           </p>
@@ -46,7 +46,7 @@ export function ConversionDownload({
                     className="block h-28 w-full object-contain"
                     loading="lazy"
                   />
-                  <figcaption className="truncate border-t border-border bg-surface px-1.5 py-1 text-[10px] text-faint">
+                  <figcaption className="truncate border-t border-border bg-surface px-1.5 py-1 text-[11px] text-faint">
                     {preview.name}
                   </figcaption>
                 </figure>
@@ -62,10 +62,10 @@ export function ConversionDownload({
                   className="flex flex-wrap items-center gap-2 px-3 py-2"
                 >
                   <Icon name="FileImage" className="size-4 shrink-0 text-muted" />
-                  <span className="min-w-0 flex-1 truncate text-[12px] text-text">
+                  <span className="min-w-0 flex-1 truncate text-[13px] text-text">
                     {file.name}
                   </span>
-                  <span className="text-[10.5px] text-faint">
+                  <span className="text-[11.5px] text-faint">
                     {formatBytes(file.size)}
                   </span>
                   <button
@@ -76,7 +76,7 @@ export function ConversionDownload({
                     className={buttonClasses(
                       "secondary",
                       "sm",
-                      "h-7 px-2 text-[11px]",
+                      "h-7 px-2 text-[12px]",
                     )}
                   >
                     Download

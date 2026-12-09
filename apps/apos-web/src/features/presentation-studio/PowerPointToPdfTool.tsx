@@ -133,10 +133,10 @@ export function PowerPointToPdfTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Preserved in the PDF
             </h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>Slide order and native slide dimensions.</li>
               <li>Text boxes and basic run styling.</li>
               <li>Pictures and simple tables.</li>
@@ -144,10 +144,10 @@ export function PowerPointToPdfTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Not a PowerPoint clone
             </h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               Animations, transitions, SmartArt, charts, embedded media, speaker
               notes and exact theme typography are not rendered. Charts and
               unsupported shapes are counted and reported.
@@ -202,8 +202,8 @@ export function PowerPointToPdfTool() {
                 <Icon name="Presentation" className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-medium text-text">{file.name}</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="truncate text-[14px] font-medium text-text">{file.name}</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {formatBytes(file.size)} · PPTX · local slide render
                 </p>
                 <Badge tone="warning" className="mt-1.5">
@@ -213,7 +213,7 @@ export function PowerPointToPdfTool() {
               <button
                 type="button"
                 onClick={reset}
-                className="text-[11.5px] font-medium text-accent hover:underline"
+                className="text-[12.5px] font-medium text-accent hover:underline"
               >
                 Replace
               </button>
@@ -233,8 +233,8 @@ export function PowerPointToPdfTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">Render PPTX to PDF</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="text-[14px] font-medium text-text">Render PPTX to PDF</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   Source unchanged · validated PDF · local service
                 </p>
               </div>

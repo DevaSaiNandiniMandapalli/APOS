@@ -38,10 +38,10 @@ export function RepositoryInventoryPage() {
             key={item.label}
             className="rounded-[10px] border border-border bg-surface px-3.5 py-3"
           >
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-faint">
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-faint">
               {item.label}
             </p>
-            <p className="mt-1 text-[22px] font-semibold tabular-nums text-text">
+            <p className="mt-1 text-[23px] font-semibold tabular-nums text-text">
               {item.value}
             </p>
           </div>
@@ -53,7 +53,7 @@ export function RepositoryInventoryPage() {
           <Card key={inventory.projectId} padded={false} className="overflow-hidden">
             <div className="border-b border-border px-4 py-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-[15px] font-semibold text-text">
+                <h2 className="text-[16px] font-semibold text-text">
                   {inventory.projectName}
                 </h2>
                 <div className="flex flex-wrap gap-1">
@@ -64,7 +64,7 @@ export function RepositoryInventoryPage() {
                   ))}
                 </div>
               </div>
-              <dl className="mt-2.5 grid grid-cols-1 gap-x-6 gap-y-1.5 text-[12px] sm:grid-cols-2">
+              <dl className="mt-2.5 grid grid-cols-1 gap-x-6 gap-y-1.5 text-[13px] sm:grid-cols-2">
                 <div className="flex gap-2">
                   <dt className="w-24 shrink-0 text-faint">Package manager</dt>
                   <dd className="text-text">{inventory.packageManager}</dd>
@@ -98,7 +98,7 @@ export function RepositoryInventoryPage() {
                 {inventory.entryPoints.map((entry) => (
                   <span
                     key={entry.path}
-                    className="inline-flex items-center gap-1 rounded border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[10.5px] text-muted"
+                    className="inline-flex items-center gap-1 rounded border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[11.5px] text-muted"
                   >
                     <Icon name="Code2" className="size-3" />
                     {entry.path}
@@ -108,7 +108,7 @@ export function RepositoryInventoryPage() {
             </div>
 
             <details className="group">
-              <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-2.5 text-[12.5px] font-medium text-muted hover:text-text">
+              <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-2.5 text-[13.5px] font-medium text-muted hover:text-text">
                 <span>
                   {inventory.tools.length} tools mapped
                 </span>
@@ -120,7 +120,7 @@ export function RepositoryInventoryPage() {
               <div className="overflow-x-auto border-t border-border">
                 <table className="w-full min-w-[720px] border-collapse text-left">
                   <thead>
-                    <tr className="text-[10.5px] uppercase tracking-[0.08em] text-faint">
+                    <tr className="text-[11.5px] uppercase tracking-[0.08em] text-faint">
                       <th className="px-4 py-2 font-semibold">Tool</th>
                       <th className="px-4 py-2 font-semibold">Source</th>
                       <th className="px-4 py-2 font-semibold">Engine</th>
@@ -131,11 +131,11 @@ export function RepositoryInventoryPage() {
                   </thead>
                   <tbody className="divide-y divide-border">
                     {inventory.tools.map((tool) => (
-                      <tr key={`${tool.name}-${tool.source}`} className="text-[12px]">
+                      <tr key={`${tool.name}-${tool.source}`} className="text-[13px]">
                         <td className="px-4 py-2 font-medium text-text">
                           {tool.name}
                         </td>
-                        <td className="px-4 py-2 font-mono text-[11px] text-muted">
+                        <td className="px-4 py-2 font-mono text-[12px] text-muted">
                           {tool.source}
                         </td>
                         <td className="px-4 py-2 text-muted">{tool.engine}</td>

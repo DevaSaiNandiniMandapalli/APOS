@@ -118,8 +118,8 @@ export function MergePdfTool() {
       icon="Files"
       aside={
         <Card>
-          <h2 className="text-[13px] font-semibold text-text">Merge rules</h2>
-          <ul className="mt-2 space-y-1.5 text-[11.5px] leading-relaxed text-muted">
+          <h2 className="text-[14px] font-semibold text-text">Merge rules</h2>
+          <ul className="mt-2 space-y-1.5 text-[12.5px] leading-relaxed text-muted">
             <li>At least 2 PDFs, up to {PROCESSING_LIMITS.maxMergeFiles}.</li>
             <li>Total source size up to {formatBytes(PROCESSING_LIMITS.maxTotalBytes)}.</li>
             <li>All source files stay unchanged; APOS writes a new PDF.</li>
@@ -154,10 +154,10 @@ export function MergePdfTool() {
           hint="Choose two or more PDFs from your device"
         />
         {loadingFiles ? (
-          <p className="mt-2 text-[11.5px] text-muted">Reading PDFs…</p>
+          <p className="mt-2 text-[12.5px] text-muted">Reading PDFs…</p>
         ) : null}
         {files.length > 0 ? (
-          <p className="mt-2 text-[11.5px] text-faint">
+          <p className="mt-2 text-[12.5px] text-faint">
             {files.length} file{files.length === 1 ? "" : "s"} ·{" "}
             {formatBytes(totalBytes)}
           </p>
@@ -197,14 +197,14 @@ export function MergePdfTool() {
                 className="rounded-[9px] border border-border bg-surface p-2.5"
               >
                 <div className="flex items-start gap-2.5">
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-[6px] bg-surface-2 text-[11px] font-semibold text-muted">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-[6px] bg-surface-2 text-[12px] font-semibold text-muted">
                     {index + 1}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[12.5px] font-medium text-text">
+                    <p className="truncate text-[13.5px] font-medium text-text">
                       {file.name}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-faint">
+                    <p className="mt-0.5 text-[12px] text-faint">
                       {file.pageCount} pages · {formatBytes(file.size)}
                       {file.inspection.pages[0]
                         ? ` · ${formatPageSize(
@@ -259,10 +259,10 @@ export function MergePdfTool() {
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="text-[13px] font-medium text-text">
+            <p className="text-[14px] font-medium text-text">
               Generate the merged PDF
             </p>
-            <p className="mt-0.5 text-[11.5px] text-muted">
+            <p className="mt-0.5 text-[12.5px] text-muted">
               The output is a new download. Nothing is overwritten.
             </p>
           </div>

@@ -40,7 +40,7 @@ export function UndoRedoButtons({
         type="button"
         onClick={onUndo}
         disabled={!canUndo}
-        className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11.5px]")}
+        className={buttonClasses("ghost", "sm", "h-8 px-2 text-[12.5px]")}
         aria-label="Undo"
         title="Undo (Ctrl+Z)"
       >
@@ -51,7 +51,7 @@ export function UndoRedoButtons({
         type="button"
         onClick={onRedo}
         disabled={!canRedo}
-        className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11.5px]")}
+        className={buttonClasses("ghost", "sm", "h-8 px-2 text-[12.5px]")}
         aria-label="Redo"
         title="Redo (Ctrl+Y)"
       >
@@ -83,7 +83,7 @@ export function ZoomControls({
       >
         <Icon name="Minus" className="size-3.5" />
       </button>
-      <span className="w-12 text-center text-[11px] tabular-nums text-muted">
+      <span className="w-12 text-center text-[12px] tabular-nums text-muted">
         {Math.round(zoom * 100)}%
       </span>
       <button
@@ -101,7 +101,7 @@ export function ZoomControls({
         className={buttonClasses(
           fitWidth ? "secondary" : "ghost",
           "sm",
-          "h-8 px-2 text-[11px]",
+          "h-8 px-2 text-[12px]",
         )}
       >
         Fit width
@@ -133,7 +133,7 @@ export function PageNavigation({
       >
         <Icon name="ChevronLeft" className="size-3.5" />
       </button>
-      <label className="flex items-center gap-1 text-[11px] text-muted">
+      <label className="flex items-center gap-1 text-[12px] text-muted">
         <span className="sr-only">{itemLabel}</span>
         <input
           type="number"
@@ -146,7 +146,7 @@ export function PageNavigation({
               onChange(Math.min(safeCount, Math.max(1, next)));
             }
           }}
-          className="h-8 w-12 rounded-[5px] border border-border bg-surface px-1.5 text-center text-[11px] text-text outline-none focus:border-accent/50"
+          className="h-8 w-12 rounded-[5px] border border-border bg-surface px-1.5 text-center text-[12px] text-text outline-none focus:border-accent/50"
           aria-label={`${itemLabel} number`}
         />
         <span>/ {safeCount}</span>
@@ -179,8 +179,8 @@ export function EditorStatusCard({
         tone === "warning" ? "border-warning/30 bg-warning-soft/40" : undefined
       }
     >
-      <h2 className="text-[13px] font-semibold text-text">{title}</h2>
-      <div className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+      <h2 className="text-[14px] font-semibold text-text">{title}</h2>
+      <div className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
         {children}
       </div>
     </Card>

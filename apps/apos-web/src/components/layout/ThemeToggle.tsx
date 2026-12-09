@@ -45,7 +45,7 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
             onClick={() => setMode(value)}
             title={label}
             className={cn(
-              "inline-flex h-8 items-center gap-1.5 rounded-[7px] px-2.5 text-[12px] font-medium transition-colors",
+              "inline-flex h-8 items-center gap-1.5 rounded-[7px] px-2.5 text-[13px] font-medium transition-colors",
               active
                 ? "bg-surface text-text shadow-[var(--shadow-sm)]"
                 : "text-muted hover:text-text",

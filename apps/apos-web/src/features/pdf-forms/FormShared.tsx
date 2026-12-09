@@ -50,8 +50,8 @@ export function FormFileCard({
           <Icon name="FileText" className="size-4" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[13px] font-medium text-text">{selected.name}</p>
-          <p className="mt-0.5 text-[11.5px] text-muted">
+          <p className="truncate text-[14px] font-medium text-text">{selected.name}</p>
+          <p className="mt-0.5 text-[12.5px] text-muted">
             {formatBytes(selected.size)} · {inspection.pageCount} page
             {inspection.pageCount === 1 ? "" : "s"} · PDF {selected.pdfVersion}
           </p>
@@ -64,7 +64,7 @@ export function FormFileCard({
           type="button"
           onClick={onReplace}
           disabled={disabled}
-          className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11.5px]")}
+          className={buttonClasses("ghost", "sm", "h-8 px-2 text-[12.5px]")}
         >
           Replace file
         </button>
@@ -84,8 +84,8 @@ export function FormFieldBadge({ field }: { field: PdfFormField }) {
 export function FormFieldSummary({ field }: { field: PdfFormField }) {
   return (
     <div className="min-w-0">
-      <p className="truncate text-[12.5px] font-medium text-text">{field.name}</p>
-      <p className="mt-0.5 text-[10.5px] text-faint">
+      <p className="truncate text-[13.5px] font-medium text-text">{field.name}</p>
+      <p className="mt-0.5 text-[11.5px] text-faint">
         {field.pageNumbers.length > 0
           ? `Page${field.pageNumbers.length > 1 ? "s" : ""} ${field.pageNumbers.join(", ")}`
           : "Page not mapped"}
@@ -109,7 +109,7 @@ export function FormValueControl({
 }) {
   if (!field.supported) {
     return (
-      <p className="rounded-[6px] border border-warning/25 bg-warning-soft/40 px-2 py-1.5 text-[11px] leading-relaxed text-muted">
+      <p className="rounded-[6px] border border-warning/25 bg-warning-soft/40 px-2 py-1.5 text-[12px] leading-relaxed text-muted">
         {field.unsupportedReason ?? "This field is preserved but cannot be edited here."}
       </p>
     );
@@ -117,7 +117,7 @@ export function FormValueControl({
   const isDisabled = disabled || field.readOnly;
   if (field.kind === "checkbox") {
     return (
-      <label className="flex cursor-pointer items-center gap-2 text-[12px] text-muted">
+      <label className="flex cursor-pointer items-center gap-2 text-[13px] text-muted">
         <input
           type="checkbox"
           checked={value === true}
@@ -136,7 +136,7 @@ export function FormValueControl({
         value={typeof value === "string" ? value : ""}
         disabled={isDisabled}
         onChange={(event) => onChange(event.target.value)}
-        className="h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+        className="h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
         aria-label={field.name}
       >
         <option value="">— Not selected —</option>
@@ -157,7 +157,7 @@ export function FormValueControl({
           maxLength={field.maxLength}
           onChange={(event) => onChange(event.target.value)}
           rows={4}
-          className="w-full rounded-[6px] border border-border bg-surface px-2 py-1.5 text-[12px] text-text outline-none focus:border-accent/50"
+          className="w-full rounded-[6px] border border-border bg-surface px-2 py-1.5 text-[13px] text-text outline-none focus:border-accent/50"
           aria-label={field.name}
         />
       );
@@ -169,7 +169,7 @@ export function FormValueControl({
         disabled={isDisabled}
         maxLength={field.maxLength}
         onChange={(event) => onChange(event.target.value)}
-        className="h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+        className="h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
         aria-label={field.name}
       />
     );
@@ -190,8 +190,8 @@ export function FormFieldEditor({
     <div className="rounded-[8px] border border-border bg-surface-2 p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
-          <p className="truncate text-[12px] font-medium text-text">{field.name}</p>
-          <p className="mt-0.5 text-[10.5px] text-faint">
+          <p className="truncate text-[13px] font-medium text-text">{field.name}</p>
+          <p className="mt-0.5 text-[11.5px] text-faint">
             {field.required ? "Required" : "Optional"}
             {field.maxLength ? ` · Max ${field.maxLength}` : ""}
           </p>
@@ -211,8 +211,8 @@ export function XfaWarning() {
       <div className="flex items-start gap-2.5">
         <Icon name="AlertTriangle" className="mt-0.5 size-4 shrink-0 text-warning" />
         <div>
-          <p className="text-[12.5px] font-medium text-text">XFA form detected</p>
-          <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
+          <p className="text-[13.5px] font-medium text-text">XFA form detected</p>
+          <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
             This PDF uses XFA forms. APOS supports AcroForm fields only. XFA data
             is not modified or claimed as supported; use a PDF reader with XFA
             support for this file.

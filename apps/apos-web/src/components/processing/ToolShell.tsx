@@ -54,7 +54,7 @@ export function ToolShell({
           </span>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-[24px] font-semibold leading-tight text-text sm:text-[28px]">
+              <h1 className="text-[25px] font-semibold leading-tight text-text sm:text-[29px]">
                 {title}
               </h1>
               <Badge tone={status === "available" ? "success" : "warning"}>
@@ -68,7 +68,7 @@ export function ToolShell({
                     : "Browser-local"}
               </Badge>
             </div>
-            <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-muted sm:text-[14px]">
+            <p className="mt-1 max-w-2xl text-[14px] leading-relaxed text-muted sm:text-[15px]">
               {description}
             </p>
           </div>
@@ -90,7 +90,7 @@ export function ToolShell({
             isLocalService || isHybrid ? "text-warning" : "text-success",
           )}
         />
-        <p className="text-[12px] leading-relaxed text-muted">
+        <p className="text-[13px] leading-relaxed text-muted">
           <span className="font-medium text-text">
             {isLocalService
               ? "Local service disclosure."
@@ -129,13 +129,13 @@ export function ToolStep({
   return (
     <Card>
       <div className="flex items-start gap-3">
-        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-surface-3 text-[11px] font-semibold text-muted">
+        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-surface-3 text-[12px] font-semibold text-muted">
           {step}
         </span>
         <div className="min-w-0 flex-1">
-          <h2 className="text-[14px] font-semibold text-text">{title}</h2>
+          <h2 className="text-[15px] font-semibold text-text">{title}</h2>
           {description ? (
-            <p className="mt-0.5 text-[12px] leading-relaxed text-muted">
+            <p className="mt-0.5 text-[13px] leading-relaxed text-muted">
               {description}
             </p>
           ) : null}

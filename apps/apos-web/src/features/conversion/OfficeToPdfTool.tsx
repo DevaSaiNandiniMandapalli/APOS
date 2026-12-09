@@ -123,18 +123,18 @@ export function OfficeToPdfTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Why this is conditional
             </h2>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               APOS does not bundle LibreOffice and does not send Office documents
               to an online converter. The local adapter is disabled until the
               runtime is installed, reviewed and tested.
             </p>
-            <p className="mt-2 text-[11px] leading-relaxed text-muted">
+            <p className="mt-2 text-[12px] leading-relaxed text-muted">
               Activation requires:
             </p>
-            <ol className="mt-1 list-decimal space-y-1 pl-4 text-[11px] leading-relaxed text-muted">
+            <ol className="mt-1 list-decimal space-y-1 pl-4 text-[12px] leading-relaxed text-muted">
               <li>Install LibreOffice locally.</li>
               <li>Review MPL-2.0 and deployment implications.</li>
               <li>Set <code className="font-mono">APOS_ENABLE_LIBREOFFICE=1</code>.</li>
@@ -142,9 +142,9 @@ export function OfficeToPdfTool() {
             </ol>
           </Card>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Engine status</h2>
+            <h2 className="text-[14px] font-semibold text-text">Engine status</h2>
             {capabilityLoading ? (
-              <p className="mt-1.5 text-[11.5px] text-muted">
+              <p className="mt-1.5 text-[12.5px] text-muted">
                 Checking the local service…
               </p>
             ) : (
@@ -157,7 +157,7 @@ export function OfficeToPdfTool() {
                     {office?.detected ? "LibreOffice detected" : "Not detected"}
                   </Badge>
                 </div>
-                <p className="mt-2 text-[11px] leading-relaxed text-muted">
+                <p className="mt-2 text-[12px] leading-relaxed text-muted">
                   {capabilityError?.message ??
                     office?.reason ??
                     "The local service did not report an Office engine."}
@@ -214,10 +214,10 @@ export function OfficeToPdfTool() {
               <div className="flex flex-wrap items-center gap-3 rounded-[9px] border border-border bg-surface-2 px-3 py-2.5">
                 <Icon name="FileText" className="size-4 text-muted" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[12.5px] font-medium text-text">
+                  <p className="truncate text-[13.5px] font-medium text-text">
                     {file.name}
                   </p>
-                  <p className="text-[11px] text-faint">
+                  <p className="text-[12px] text-faint">
                     {formatBytes(file.size)} ·{" "}
                     {extensionOf(file.name).toUpperCase()}
                   </p>
@@ -250,10 +250,10 @@ export function OfficeToPdfTool() {
                       className="mt-0.5 size-4 shrink-0 text-warning"
                     />
                     <div>
-                      <h2 className="text-[13px] font-semibold text-text">
+                      <h2 className="text-[14px] font-semibold text-text">
                         Conversion not available
                       </h2>
-                      <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
+                      <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
                         {office?.reason ??
                           "LibreOffice is not installed or the adapter is not enabled. APOS will not pretend to convert this file."}
                       </p>
@@ -265,10 +265,10 @@ export function OfficeToPdfTool() {
               <Card>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-[13px] font-medium text-text">
+                    <p className="text-[14px] font-medium text-text">
                       Convert with local LibreOffice
                     </p>
-                    <p className="mt-0.5 text-[11.5px] text-muted">
+                    <p className="mt-0.5 text-[12.5px] text-muted">
                       {available
                         ? "The upload starts only after you confirm the local-service disclosure."
                         : "Disabled until the LibreOffice prerequisite and tests are complete."}

@@ -154,13 +154,13 @@ export function PdfDocumentViewer({
       )}
     >
       {status === "loading" ? (
-        <div className="flex min-h-[300px] items-center justify-center gap-2 text-[12px] text-muted">
+        <div className="flex min-h-[300px] items-center justify-center gap-2 text-[13px] text-muted">
           <Icon name="LoaderCircle" className="size-4 animate-spin" />
           Rendering page…
         </div>
       ) : null}
       {status === "error" ? (
-        <div className="flex min-h-[300px] items-center justify-center px-4 text-center text-[12px] text-danger">
+        <div className="flex min-h-[300px] items-center justify-center px-4 text-center text-[13px] text-danger">
           {error}
         </div>
       ) : null}

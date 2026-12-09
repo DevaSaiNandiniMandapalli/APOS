@@ -156,8 +156,8 @@ export function PdfInspectorTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Inspection fields</h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Inspection fields</h2>
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>PDF version, page count and page sizes.</li>
               <li>Encryption method, revision and key length.</li>
               <li>Font names, subtypes and embedding state.</li>
@@ -167,8 +167,8 @@ export function PdfInspectorTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">No content dump</h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">No content dump</h2>
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               Page text and raw object contents are deliberately not returned.
               This is a structural inspection, not a content export.
             </p>
@@ -200,8 +200,8 @@ export function PdfInspectorTool() {
               ["JavaScript", inspection.hasJavaScript ? "present" : "none"],
             ].map(([label, value]) => (
               <Card key={label}>
-                <p className="text-[10.5px] text-faint">{label}</p>
-                <p className="mt-0.5 text-[13px] font-semibold text-text">{String(value)}</p>
+                <p className="text-[11.5px] text-faint">{label}</p>
+                <p className="mt-0.5 text-[14px] font-semibold text-text">{String(value)}</p>
               </Card>
             ))}
           </div>
@@ -209,7 +209,7 @@ export function PdfInspectorTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <h2 className="text-[13px] font-semibold text-text">Inspection JSON</h2>
+                <h2 className="text-[14px] font-semibold text-text">Inspection JSON</h2>
                 <Badge tone={inspection.encrypted ? "warning" : "success"}>
                   {inspection.encrypted ? "Encrypted" : "Unencrypted"}
                 </Badge>
@@ -223,7 +223,7 @@ export function PdfInspectorTool() {
                 {copied ? "Copied" : "Copy JSON"}
               </button>
             </div>
-            <pre className="mt-2 max-h-96 overflow-auto rounded-[7px] bg-surface-2 p-3 text-[10.5px] leading-relaxed text-text">
+            <pre className="mt-2 max-h-96 overflow-auto rounded-[7px] bg-surface-2 p-3 text-[11.5px] leading-relaxed text-text">
               {json.slice(0, 30_000)}
             </pre>
           </Card>
@@ -259,15 +259,15 @@ export function PdfInspectorTool() {
                 <Icon name="FileText" className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-medium text-text">{file.name}</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="truncate text-[14px] font-medium text-text">{file.name}</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {formatBytes(file.size)} · PDF · local structural inspection
                 </p>
               </div>
               <button
                 type="button"
                 onClick={reset}
-                className="text-[11.5px] font-medium text-accent hover:underline"
+                className="text-[12.5px] font-medium text-accent hover:underline"
               >
                 Replace
               </button>
@@ -276,8 +276,8 @@ export function PdfInspectorTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">Inspect PDF structure</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="text-[14px] font-medium text-text">Inspect PDF structure</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   pypdf 7.1.1 · no text extraction · single request
                 </p>
               </div>

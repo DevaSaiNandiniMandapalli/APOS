@@ -144,8 +144,8 @@ export function RotatePdfTool() {
       icon="RotateCw"
       aside={
         <Card>
-          <h2 className="text-[13px] font-semibold text-text">Rotation rules</h2>
-          <ul className="mt-2 space-y-1.5 text-[11.5px] leading-relaxed text-muted">
+          <h2 className="text-[14px] font-semibold text-text">Rotation rules</h2>
+          <ul className="mt-2 space-y-1.5 text-[12.5px] leading-relaxed text-muted">
             <li>Rotation is applied to page geometry; text stays selectable.</li>
             <li>Select pages by clicking their previews.</li>
             <li>Individual rotate buttons apply a further 90°.</li>
@@ -183,10 +183,10 @@ export function RotatePdfTool() {
           <div className="flex flex-wrap items-center gap-3 rounded-[9px] border border-border bg-surface-2 px-3 py-2.5">
             <Icon name="FileText" className="size-4 text-muted" />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[12.5px] font-medium text-text">
+              <p className="truncate text-[13.5px] font-medium text-text">
                 {selected.name}
               </p>
-              <p className="text-[11px] text-faint">
+              <p className="text-[12px] text-faint">
                 {selected.pageCount} pages · {formatBytes(selected.size)}
               </p>
             </div>
@@ -201,7 +201,7 @@ export function RotatePdfTool() {
           </div>
         )}
         {loadingFile ? (
-          <p className="mt-2 text-[11.5px] text-muted">Reading PDF…</p>
+          <p className="mt-2 text-[12.5px] text-muted">Reading PDF…</p>
         ) : null}
       </ToolStep>
 
@@ -275,7 +275,7 @@ export function RotatePdfTool() {
               </button>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-[11.5px] text-muted">
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-[12.5px] text-muted">
               <span>
                 {selectedPages.size
                   ? `${selectedPages.size} page${selectedPages.size === 1 ? "" : "s"} selected`
@@ -318,7 +318,7 @@ export function RotatePdfTool() {
               />
             </div>
             {hasChanges ? (
-              <p className="mt-2 text-[11.5px] text-faint">
+              <p className="mt-2 text-[12.5px] text-faint">
                 Changed pages:{" "}
                 {Object.entries(rotations)
                   .filter(([, value]) => value % 360 !== 0)
@@ -331,10 +331,10 @@ export function RotatePdfTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">
+                <p className="text-[14px] font-medium text-text">
                   Generate rotated PDF
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   Page content is preserved; only its orientation changes.
                 </p>
               </div>

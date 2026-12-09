@@ -46,10 +46,10 @@ function DocumentSummary({ passport }: { passport: DocumentPassport }) {
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-[14px] font-semibold text-text">Document passport generated</h2>
+            <h2 className="text-[15px] font-semibold text-text">Document passport generated</h2>
             <Badge tone="success">SHA-256 fingerprint</Badge>
           </div>
-          <p className="mt-1 text-[11.5px] text-muted">
+          <p className="mt-1 text-[12.5px] text-muted">
             {passport.document.name} · {passport.document.format} ·{" "}
             {formatBytes(passport.document.size)}
             {passport.document.pageCount !== undefined
@@ -61,32 +61,32 @@ function DocumentSummary({ passport }: { passport: DocumentPassport }) {
       </div>
       <dl className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
         <div className="rounded-[7px] border border-border bg-surface/65 p-2.5">
-          <dt className="text-[10.5px] text-faint">SHA-256 fingerprint</dt>
-          <dd className="mt-0.5 break-all font-mono text-[11px] text-text" title={passport.document.sha256}>
+          <dt className="text-[11.5px] text-faint">SHA-256 fingerprint</dt>
+          <dd className="mt-0.5 break-all font-mono text-[12px] text-text" title={passport.document.sha256}>
             {hashPreview(passport.document.sha256)}
           </dd>
         </div>
         <div className="rounded-[7px] border border-border bg-surface/65 p-2.5">
-          <dt className="text-[10.5px] text-faint">Created</dt>
-          <dd className="mt-0.5 text-[11.5px] text-text">
+          <dt className="text-[11.5px] text-faint">Created</dt>
+          <dd className="mt-0.5 text-[12.5px] text-text">
             {new Date(passport.createdAt).toLocaleString()}
           </dd>
         </div>
         <div className="rounded-[7px] border border-border bg-surface/65 p-2.5">
-          <dt className="text-[10.5px] text-faint">Format / MIME</dt>
-          <dd className="mt-0.5 text-[11.5px] text-text">
+          <dt className="text-[11.5px] text-faint">Format / MIME</dt>
+          <dd className="mt-0.5 text-[12.5px] text-text">
             {passport.document.format} · {passport.document.mimeType}
           </dd>
         </div>
         <div className="rounded-[7px] border border-border bg-surface/65 p-2.5">
-          <dt className="text-[10.5px] text-faint">Authenticity</dt>
-          <dd className="mt-0.5 text-[11.5px] text-text">Not evaluated (unsigned passport)</dd>
+          <dt className="text-[11.5px] text-faint">Authenticity</dt>
+          <dd className="mt-0.5 text-[12.5px] text-text">Not evaluated (unsigned passport)</dd>
         </div>
       </dl>
       {metadata && Object.keys(metadata).length > 0 ? (
         <div className="mt-3 rounded-[7px] border border-border bg-surface/65 p-2.5">
-          <p className="text-[10.5px] font-medium text-faint">Captured metadata</p>
-          <dl className="mt-1 grid grid-cols-1 gap-x-4 gap-y-1 text-[11px] sm:grid-cols-2">
+          <p className="text-[11.5px] font-medium text-faint">Captured metadata</p>
+          <dl className="mt-1 grid grid-cols-1 gap-x-4 gap-y-1 text-[12px] sm:grid-cols-2">
             {Object.entries(metadata).map(([key, value]) => (
               <div key={key} className="min-w-0">
                 <dt className="inline text-faint">{key}: </dt>
@@ -96,7 +96,7 @@ function DocumentSummary({ passport }: { passport: DocumentPassport }) {
           </dl>
         </div>
       ) : null}
-      <p className="mt-3 text-[11px] leading-relaxed text-muted">
+      <p className="mt-3 text-[12px] leading-relaxed text-muted">
         This passport is an unsigned integrity record. A matching fingerprint proves
         byte identity only; it does not prove authorship, origin or legal authenticity.
       </p>
@@ -121,42 +121,42 @@ function VerificationSummary({ verification }: { verification: PassportVerificat
         />
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-[14px] font-semibold text-text">
+            <h2 className="text-[15px] font-semibold text-text">
               {match ? "Document matches the passport" : "Document does not match the passport"}
             </h2>
             <Badge tone={match ? "success" : "danger"}>{match ? "Byte identity verified" : "Mismatch"}</Badge>
           </div>
-          <p className="mt-1 text-[11.5px] leading-relaxed text-muted">{verification.message}</p>
+          <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{verification.message}</p>
         </div>
       </div>
-      <dl className="mt-3 grid grid-cols-1 gap-2 text-[11px] sm:grid-cols-2">
+      <dl className="mt-3 grid grid-cols-1 gap-2 text-[12px] sm:grid-cols-2">
         <div className="rounded-[7px] bg-surface/70 p-2.5">
-          <dt className="text-[10.5px] text-faint">Expected fingerprint</dt>
-          <dd className="mt-0.5 break-all font-mono text-[10.5px] text-text">
+          <dt className="text-[11.5px] text-faint">Expected fingerprint</dt>
+          <dd className="mt-0.5 break-all font-mono text-[11.5px] text-text">
             {verification.expectedSha256}
           </dd>
         </div>
         <div className="rounded-[7px] bg-surface/70 p-2.5">
-          <dt className="text-[10.5px] text-faint">Actual fingerprint</dt>
-          <dd className="mt-0.5 break-all font-mono text-[10.5px] text-text">
+          <dt className="text-[11.5px] text-faint">Actual fingerprint</dt>
+          <dd className="mt-0.5 break-all font-mono text-[11.5px] text-text">
             {verification.actualSha256}
           </dd>
         </div>
         <div className="rounded-[7px] bg-surface/70 p-2.5">
-          <dt className="text-[10.5px] text-faint">Size</dt>
-          <dd className="mt-0.5 text-[11.5px] text-text">
+          <dt className="text-[11.5px] text-faint">Size</dt>
+          <dd className="mt-0.5 text-[12.5px] text-text">
             expected {formatBytes(verification.expectedSize)} · actual{" "}
             {formatBytes(verification.actualSize)}
           </dd>
         </div>
         <div className="rounded-[7px] bg-surface/70 p-2.5">
-          <dt className="text-[10.5px] text-faint">Document name</dt>
-          <dd className="mt-0.5 break-words text-[11.5px] text-text">
+          <dt className="text-[11.5px] text-faint">Document name</dt>
+          <dd className="mt-0.5 break-words text-[12.5px] text-text">
             expected {verification.expectedName} · actual {verification.actualName}
           </dd>
         </div>
       </dl>
-      <p className="mt-3 rounded-[7px] border border-border bg-surface/65 px-2.5 py-2 text-[11px] leading-relaxed text-muted">
+      <p className="mt-3 rounded-[7px] border border-border bg-surface/65 px-2.5 py-2 text-[12px] leading-relaxed text-muted">
         Authenticity is <span className="font-medium text-text">not evaluated</span>.
         This passport has no digital signature. A matching hash proves the selected
         bytes match the recorded bytes, not who created or approved the document.
@@ -261,8 +261,8 @@ export function DocumentPassportTool() {
         <>
           <ConversionPrivacyDisclosure mode="browser" />
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">What it proves</h2>
-            <ul className="mt-1.5 space-y-1 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">What it proves</h2>
+            <ul className="mt-1.5 space-y-1 text-[12.5px] leading-relaxed text-muted">
               <li>A reproducible SHA-256 byte fingerprint.</li>
               <li>Whether a selected file exactly matches a recorded fingerprint.</li>
               <li>Whether the recorded size and name still match.</li>
@@ -270,16 +270,16 @@ export function DocumentPassportTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">What it does not prove</h2>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">What it does not prove</h2>
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               A hash is not a signature. A matching passport does not prove authorship,
               approval, origin or legal authenticity. APOS does not store private keys
               or issue signed passports in this phase.
             </p>
           </Card>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Privacy</h2>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Privacy</h2>
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               The document stays in the tab. The generated passport contains the
               fingerprint, basic metadata and processing information; review it before
               sharing.
@@ -343,8 +343,8 @@ export function DocumentPassportTool() {
                     <Icon name="Fingerprint" className="size-4" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13px] font-medium text-text">{documentFile.name}</p>
-                    <p className="mt-0.5 text-[11.5px] text-muted">
+                    <p className="truncate text-[14px] font-medium text-text">{documentFile.name}</p>
+                    <p className="mt-0.5 text-[12.5px] text-muted">
                       {formatBytes(documentFile.size)} · {documentFile.type || "unknown MIME type"}
                     </p>
                   </div>
@@ -352,7 +352,7 @@ export function DocumentPassportTool() {
                     type="button"
                     onClick={reset}
                     disabled={busy}
-                    className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11.5px]")}
+                    className={buttonClasses("ghost", "sm", "h-8 px-2 text-[12.5px]")}
                   >
                     Replace / reset
                   </button>
@@ -370,7 +370,7 @@ export function DocumentPassportTool() {
                     <Icon name={busy ? "LoaderCircle" : "Fingerprint"} className={busy ? "size-4 animate-spin" : "size-4"} />
                     {busy ? "Fingerprinting" : "Generate document passport"}
                   </button>
-                  <span className="text-[11px] text-faint">
+                  <span className="text-[12px] text-faint">
                     SHA-256 runs in this browser via Web Crypto.
                   </span>
                 </div>
@@ -430,8 +430,8 @@ export function DocumentPassportTool() {
             >
               {passportJsonFile && importedPassport ? (
                 <div className="mb-2 rounded-[7px] border border-border bg-surface-2 px-2.5 py-2">
-                  <p className="truncate text-[11.5px] text-text">{passportJsonFile.name}</p>
-                  <p className="mt-0.5 text-[10.5px] text-faint">
+                  <p className="truncate text-[12.5px] text-text">{passportJsonFile.name}</p>
+                  <p className="mt-0.5 text-[11.5px] text-faint">
                     {importedPassport.document.name} · {importedPassport.document.format} ·{" "}
                     {new Date(importedPassport.createdAt).toLocaleDateString()}
                   </p>
@@ -456,8 +456,8 @@ export function DocumentPassportTool() {
                 <div className="mb-2 flex items-center gap-2 rounded-[7px] border border-border bg-surface-2 px-2.5 py-2">
                   <Icon name="FileText" className="size-4 shrink-0 text-muted" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[11.5px] text-text">{verificationDocument.name}</p>
-                    <p className="text-[10.5px] text-faint">{formatBytes(verificationDocument.size)}</p>
+                    <p className="truncate text-[12.5px] text-text">{verificationDocument.name}</p>
+                    <p className="text-[11.5px] text-faint">{formatBytes(verificationDocument.size)}</p>
                   </div>
                   <button
                     type="button"
@@ -465,7 +465,7 @@ export function DocumentPassportTool() {
                       setVerificationDocument(null);
                       setVerification(null);
                     }}
-                    className="text-[10.5px] text-accent hover:underline"
+                    className="text-[11.5px] text-accent hover:underline"
                   >
                     Clear
                   </button>
@@ -505,7 +505,7 @@ export function DocumentPassportTool() {
             >
               Reset
             </button>
-            <span className="text-[11px] text-faint">
+            <span className="text-[12px] text-faint">
               Byte comparison only; no authenticity or signature claim.
             </span>
           </div>

@@ -161,15 +161,15 @@ export function DuplicatePagesTool() {
         <>
           <PageOpsPrivacyNote />
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Order matters</h2>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Order matters</h2>
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               The preview is the exact page order that will be written. Duplicated
               pages are independent copies, not links to the source page.
             </p>
           </Card>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Placement</h2>
-            <ul className="mt-1.5 space-y-1 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Placement</h2>
+            <ul className="mt-1.5 space-y-1 text-[12.5px] leading-relaxed text-muted">
               <li>After each selected page keeps each copy next to its source.</li>
               <li>At the end appends all copies in selected-page order.</li>
               <li>Before/after a chosen page inserts the copies at that boundary.</li>
@@ -204,7 +204,7 @@ export function DuplicatePagesTool() {
             hint="Choose a PDF from your device"
           />
           {loadingFile ? (
-            <p className="mt-2 text-[11.5px] text-muted">Reading PDF.</p>
+            <p className="mt-2 text-[12.5px] text-muted">Reading PDF.</p>
           ) : null}
         </ToolStep>
       ) : (
@@ -221,12 +221,12 @@ export function DuplicatePagesTool() {
           <Card>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-[13px] font-semibold text-text">Choose pages to duplicate</h2>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <h2 className="text-[14px] font-semibold text-text">Choose pages to duplicate</h2>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   Select one page, several pages or all pages. Non-consecutive selections are supported.
                 </p>
               </div>
-              <span className="text-[11px] text-faint">{selectedPages.size} selected</span>
+              <span className="text-[12px] text-faint">{selectedPages.size} selected</span>
             </div>
             <PdfThumbnailGrid
               file={selected.file}
@@ -240,7 +240,7 @@ export function DuplicatePagesTool() {
           <Card>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <label className="block">
-                <span className="text-[10.5px] font-medium text-faint">Extra copies per page</span>
+                <span className="text-[11.5px] font-medium text-faint">Extra copies per page</span>
                 <input
                   type="number"
                   min={1}
@@ -248,17 +248,17 @@ export function DuplicatePagesTool() {
                   value={copies}
                   disabled={running}
                   onChange={(event) => setCopies(Math.max(1, Math.min(PROCESSING_LIMITS.maxDuplicateCopies, Number(event.target.value) || 1)))}
-                  className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                  className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                   aria-label="Extra copies per page"
                 />
               </label>
               <label className="block">
-                <span className="text-[10.5px] font-medium text-faint">Insertion position</span>
+                <span className="text-[11.5px] font-medium text-faint">Insertion position</span>
                 <select
                   value={placementMode}
                   disabled={running}
                   onChange={(event) => setPlacementMode(event.target.value as DuplicatePlacement["mode"])}
-                  className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                  className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                   aria-label="Insertion position"
                 >
                   {Object.entries(DUPLICATE_PLACEMENT_LABELS).map(([value, label]) => (
@@ -270,7 +270,7 @@ export function DuplicatePagesTool() {
               </label>
               {placementMode === "before" || placementMode === "after" ? (
                 <label className="block">
-                  <span className="text-[10.5px] font-medium text-faint">Reference page</span>
+                  <span className="text-[11.5px] font-medium text-faint">Reference page</span>
                   <input
                     type="number"
                     min={1}
@@ -278,7 +278,7 @@ export function DuplicatePagesTool() {
                     value={targetPage}
                     disabled={running}
                     onChange={(event) => setTargetPage(Number(event.target.value) || 1)}
-                    className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                    className="mt-0.5 h-9 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                     aria-label="Reference page"
                   />
                 </label>
@@ -286,7 +286,7 @@ export function DuplicatePagesTool() {
                 <div className="hidden sm:block" />
               )}
             </div>
-            <p className="mt-2 text-[10.5px] leading-relaxed text-faint">
+            <p className="mt-2 text-[11.5px] leading-relaxed text-faint">
               A “copy” means an additional occurrence of the selected page; the
               original page remains in its original position.
             </p>
@@ -296,14 +296,14 @@ export function DuplicatePagesTool() {
           {preview?.order ? (
             <Card>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-[13px] font-semibold text-text">Expected page order</h2>
-                <span className="text-[11px] text-faint">{preview.order.length} output pages</span>
+                <h2 className="text-[14px] font-semibold text-text">Expected page order</h2>
+                <span className="text-[12px] text-faint">{preview.order.length} output pages</span>
               </div>
               <div className="mt-2 flex max-h-48 flex-wrap gap-1 overflow-auto rounded-[7px] border border-border bg-surface-2 p-2">
                 {preview.order.map((sourceIndex, outputIndex) => (
                   <span
                     key={`${outputIndex}-${sourceIndex}`}
-                    className="inline-flex min-w-8 items-center justify-center rounded-[5px] border border-border bg-surface px-1.5 py-0.5 text-[10.5px] text-muted"
+                    className="inline-flex min-w-8 items-center justify-center rounded-[5px] border border-border bg-surface px-1.5 py-0.5 text-[11.5px] text-muted"
                     title={`Output page ${outputIndex + 1} from source page ${sourceIndex + 1}`}
                   >
                     {sourceIndex + 1}
@@ -323,7 +323,7 @@ export function DuplicatePagesTool() {
               Duplicate selected pages
             </button>
             {resultingPages > PROCESSING_LIMITS.maxPageOpsOutput ? (
-              <p className="text-[11.5px] text-danger">
+              <p className="text-[12.5px] text-danger">
                 The result would exceed the {PROCESSING_LIMITS.maxPageOpsOutput}-page output limit.
               </p>
             ) : null}

@@ -66,7 +66,7 @@ function SignatureVerdict({
         />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               {intact
                 ? "Signature is cryptographically intact"
                 : "Signature is not intact"}
@@ -78,7 +78,7 @@ function SignatureVerdict({
               {verification.signatureCount} signature(s)
             </Badge>
           </div>
-          <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
+          <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
             Intactness proves the signed bytes were not changed after signing.
             Trust is a separate result based on the local certificate trust
             store. A self-signed certificate is intact but untrusted by default.
@@ -87,7 +87,7 @@ function SignatureVerdict({
             {verification.signatures.map((signature, index) => (
               <li
                 key={index}
-                className="rounded-[7px] border border-border bg-surface px-2.5 py-2 text-[11.5px]"
+                className="rounded-[7px] border border-border bg-surface px-2.5 py-2 text-[12.5px]"
               >
                 <div className="flex flex-wrap items-center gap-1.5">
                   <Badge tone={signature.intact ? "success" : "danger"}>
@@ -100,23 +100,23 @@ function SignatureVerdict({
                     {signature.trusted ? "Trusted" : "Untrusted"}
                   </Badge>
                   {signature.coverage ? (
-                    <span className="text-[10.5px] text-faint">
+                    <span className="text-[11.5px] text-faint">
                       Coverage: {signature.coverage}
                     </span>
                   ) : null}
                 </div>
                 {signature.certificate ? (
-                  <p className="mt-1 break-words text-[11px] text-muted">
+                  <p className="mt-1 break-words text-[12px] text-muted">
                     {signature.certificate.subject}
                   </p>
                 ) : null}
                 {signature.summary ? (
-                  <p className="mt-0.5 break-words text-[10.5px] text-faint">
+                  <p className="mt-0.5 break-words text-[11.5px] text-faint">
                     {signature.summary}
                   </p>
                 ) : null}
                 {signature.trustProblems && signature.trustProblems.length > 0 ? (
-                  <p className="mt-1 break-words text-[10.5px] text-warning">
+                  <p className="mt-1 break-words text-[11.5px] text-warning">
                     {signature.trustProblems.join("; ")}
                   </p>
                 ) : null}
@@ -126,7 +126,7 @@ function SignatureVerdict({
           {verification.warnings.length > 0 ? (
             <ul className="mt-2 space-y-1">
               {verification.warnings.map((warning) => (
-                <li key={warning.code} className="text-[11px] text-muted">
+                <li key={warning.code} className="text-[12px] text-muted">
                   {warning.message}
                 </li>
               ))}
@@ -398,10 +398,10 @@ export function SignPdfTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               What signing means
             </h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>PKCS#7 signature with SHA-256 digest.</li>
               <li>Private key loaded from your PKCS#12 certificate.</li>
               <li>Signed bytes are verified immediately after signing.</li>
@@ -410,10 +410,10 @@ export function SignPdfTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Certificate password
             </h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               The PFX password and private key are used only in the isolated
               local service workspace and are cleared from this form after
               signing. APOS does not persist them.
@@ -443,7 +443,7 @@ export function SignPdfTool() {
                 {result.summary.trusted ? "Trusted chain" : "Untrusted chain"}
               </Badge>
             </div>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               {summaryIntact
                 ? "The signed byte range was verified. A trusted result additionally requires the signing certificate chain to be trusted by the local trust store."
                 : "The signature was created but validation did not report an intact and valid result. Do not treat this output as a verified signature."}
@@ -480,7 +480,7 @@ export function SignPdfTool() {
             inputLabel="Choose a PDF to sign"
           />
           {reading ? (
-            <p className="mt-2 text-[11.5px] text-muted">Reading the PDF structure…</p>
+            <p className="mt-2 text-[12.5px] text-muted">Reading the PDF structure…</p>
           ) : null}
         </ToolStep>
       ) : (
@@ -498,7 +498,7 @@ export function SignPdfTool() {
                   <div className="rounded-[7px] border border-border bg-surface-2 px-2.5 py-2">
                     <div className="flex items-center gap-2">
                       <Icon name="FileText" className="size-4 text-muted" />
-                      <span className="min-w-0 flex-1 truncate text-[12px] text-text">
+                      <span className="min-w-0 flex-1 truncate text-[13px] text-text">
                         {certificate.name}
                       </span>
                       <button
@@ -508,7 +508,7 @@ export function SignPdfTool() {
                           setInspection(null);
                           setCertificatePassword("");
                         }}
-                        className="text-[11px] text-accent hover:underline"
+                        className="text-[12px] text-accent hover:underline"
                       >
                         Remove
                       </button>
@@ -567,7 +567,7 @@ export function SignPdfTool() {
                   onChange={(event) => setSignerName(event.target.value)}
                   placeholder="Alice Example"
                   disabled={running}
-                  className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                  className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                 />
               </OptionField>
               <OptionField label="Signature field name">
@@ -576,7 +576,7 @@ export function SignPdfTool() {
                   onChange={(event) => setFieldName(event.target.value)}
                   placeholder="Signature1"
                   disabled={running}
-                  className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                  className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                 />
               </OptionField>
               <OptionField label="Reason (optional)">
@@ -585,7 +585,7 @@ export function SignPdfTool() {
                   onChange={(event) => setReason(event.target.value)}
                   placeholder="Approved for release"
                   disabled={running}
-                  className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                  className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                 />
               </OptionField>
               <OptionField label="Location (optional)">
@@ -594,7 +594,7 @@ export function SignPdfTool() {
                   onChange={(event) => setLocation(event.target.value)}
                   placeholder="Local APOS"
                   disabled={running}
-                  className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                  className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                 />
               </OptionField>
             </div>
@@ -607,7 +607,7 @@ export function SignPdfTool() {
                     applyPreset(event.target.value as typeof preset)
                   }
                   disabled={running}
-                  className="h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[12px] text-text outline-none focus:border-accent/50"
+                  className="h-8 w-full rounded-[6px] border border-border bg-surface px-1.5 text-[13px] text-text outline-none focus:border-accent/50"
                 >
                   <option value="bottom-right">Bottom right</option>
                   <option value="bottom-left">Bottom left</option>
@@ -630,7 +630,7 @@ export function SignPdfTool() {
                     setPreset("custom");
                   }}
                   disabled={running}
-                  className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                  className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                 />
               </OptionField>
               <OptionField label="Height (pt)">
@@ -647,7 +647,7 @@ export function SignPdfTool() {
                     setPreset("custom");
                   }}
                   disabled={running}
-                  className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                  className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                 />
               </OptionField>
               <OptionField label="X from left (pt)">
@@ -663,7 +663,7 @@ export function SignPdfTool() {
                     setPreset("custom");
                   }}
                   disabled={running}
-                  className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                  className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                 />
               </OptionField>
               <OptionField label="Y from top (pt)">
@@ -679,11 +679,11 @@ export function SignPdfTool() {
                     setPreset("custom");
                   }}
                   disabled={running}
-                  className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[12px] text-text outline-none focus:border-accent/50"
+                  className="h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[13px] text-text outline-none focus:border-accent/50"
                 />
               </OptionField>
               <OptionField label="Signed page">
-                <span className="flex h-8 items-center text-[12px] text-text">
+                <span className="flex h-8 items-center text-[13px] text-text">
                   Page {pageNumber} of {pageCount || 1}
                 </span>
               </OptionField>
@@ -729,14 +729,14 @@ export function SignPdfTool() {
                         height: `${box.height * (metrics?.scale ?? 1)}px`,
                       }}
                     >
-                      <span className="absolute -top-5 left-0 whitespace-nowrap rounded bg-accent px-1 text-[9px] font-medium text-accent-contrast">
+                      <span className="absolute -top-5 left-0 whitespace-nowrap rounded bg-accent px-1 text-[10px] font-medium text-accent-contrast">
                         Signature field
                       </span>
                     </div>
                   )}
                 />
               ) : null}
-              <p className="mt-1.5 text-[10.5px] text-faint">
+              <p className="mt-1.5 text-[11.5px] text-faint">
                 The preview box is approximate on rotated pages. The local
                 service maps the placement onto the page&apos;s crop box.
               </p>
@@ -746,10 +746,10 @@ export function SignPdfTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">
+                <p className="text-[14px] font-medium text-text">
                   Sign with the loaded certificate
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   Page {pageNumber} · PKCS#7 · verified after signing · password
                   clears after processing
                 </p>
@@ -777,7 +777,7 @@ export function SignPdfTool() {
           <div className="rounded-[7px] border border-border bg-surface-2 px-2.5 py-2">
             <div className="flex items-center gap-2">
               <Icon name="FileText" className="size-4 text-muted" />
-              <span className="min-w-0 flex-1 truncate text-[12px] text-text">
+              <span className="min-w-0 flex-1 truncate text-[13px] text-text">
                 {verifyFile.name}
               </span>
               <button
@@ -787,7 +787,7 @@ export function SignPdfTool() {
                   setVerification(null);
                   setVerifyError(null);
                 }}
-                className="text-[11px] text-accent hover:underline"
+                className="text-[12px] text-accent hover:underline"
               >
                 Remove
               </button>

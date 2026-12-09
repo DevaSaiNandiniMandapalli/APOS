@@ -137,8 +137,8 @@ export function FillPdfFormTool() {
         <>
           <ConversionPrivacyDisclosure mode="browser" />
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Supported fields</h2>
-            <ul className="mt-1.5 space-y-1 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Supported fields</h2>
+            <ul className="mt-1.5 space-y-1 text-[12.5px] leading-relaxed text-muted">
               <li>Text fields, including multiline fields.</li>
               <li>Checkboxes.</li>
               <li>Radio groups.</li>
@@ -148,8 +148,8 @@ export function FillPdfFormTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">Not supported</h2>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Not supported</h2>
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               XFA forms, signature fields, buttons and list boxes are not edited.
               They are preserved where the PDF engine can carry them, and shown as
               unsupported rather than silently removed.
@@ -164,8 +164,8 @@ export function FillPdfFormTool() {
             <div className="flex items-start gap-2.5">
               <Icon name="Check" className="mt-0.5 size-4 text-success" />
               <div>
-                <p className="text-[13px] font-medium text-text">Filled form is ready</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="text-[14px] font-medium text-text">Filled form is ready</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {String(result.summary?.filledCount ?? 0)} of{" "}
                   {String(result.summary?.fieldCount ?? 0)} fields updated. The
                   output was reopened and filled values were verified.
@@ -198,7 +198,7 @@ export function FillPdfFormTool() {
             title="Drop a PDF form"
             hint="Choose a PDF with AcroForm fields"
           />
-          {loadingFile ? <p className="mt-2 text-[11.5px] text-muted">Reading form fields.</p> : null}
+          {loadingFile ? <p className="mt-2 text-[12.5px] text-muted">Reading form fields.</p> : null}
         </ToolStep>
       ) : (
         <>
@@ -207,8 +207,8 @@ export function FillPdfFormTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-[13px] font-semibold text-text">Form fields</h2>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <h2 className="text-[14px] font-semibold text-text">Form fields</h2>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {inspection.supportedCount} supported
                   {inspection.unsupportedCount > 0
                     ? ` · ${inspection.unsupportedCount} unsupported/preserved`
@@ -223,13 +223,13 @@ export function FillPdfFormTool() {
             </div>
             {inspection.pageCount > 1 ? (
               <label className="mt-2 block max-w-xs">
-                <span className="text-[10.5px] font-medium text-faint">Show fields for page</span>
+                <span className="text-[11.5px] font-medium text-faint">Show fields for page</span>
                 <select
                   value={pageFilter}
                   onChange={(event) =>
                     setPageFilter(event.target.value === "all" ? "all" : Number(event.target.value))
                   }
-                  className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[11.5px] text-text outline-none focus:border-accent/50"
+                  className="mt-0.5 h-8 w-full rounded-[6px] border border-border bg-surface px-2 text-[12.5px] text-text outline-none focus:border-accent/50"
                   aria-label="Show fields for page"
                 >
                   <option value="all">All pages</option>
@@ -248,8 +248,8 @@ export function FillPdfFormTool() {
 
           {inspection.fields.length === 0 ? (
             <Card className="border-warning/30 bg-warning-soft/40">
-              <p className="text-[12.5px] font-medium text-text">No AcroForm fields detected</p>
-              <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
+              <p className="text-[13.5px] font-medium text-text">No AcroForm fields detected</p>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
                 This PDF has no editable AcroForm fields. It may be a flat scan or
                 an unsupported XFA form. No fake fields are shown.
               </p>
@@ -271,8 +271,8 @@ export function FillPdfFormTool() {
 
           {validationErrors.length > 0 ? (
             <Card className="border-warning/30 bg-warning-soft/40">
-              <p className="text-[12px] font-medium text-text">Validation</p>
-              <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[11.5px] text-muted">
+              <p className="text-[13px] font-medium text-text">Validation</p>
+              <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[12.5px] text-muted">
                 {validationErrors.map((message) => (
                   <li key={message}>{message}</li>
                 ))}
@@ -281,8 +281,8 @@ export function FillPdfFormTool() {
           ) : null}
           {unsupportedFields.length > 0 ? (
             <Card>
-              <p className="text-[12px] font-medium text-text">Preserved but unsupported</p>
-              <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
+              <p className="text-[13px] font-medium text-text">Preserved but unsupported</p>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
                 {unsupportedFields.map((field) => field.name).join(", ")}. These
                 fields are not edited or removed.
               </p>
@@ -304,7 +304,7 @@ export function FillPdfFormTool() {
               <Icon name="FilePenLine" className="size-4" />
               Fill and download PDF
             </button>
-            <span className="text-[11px] text-faint">
+            <span className="text-[12px] text-faint">
               Fields remain editable after download. No flattening is applied.
             </span>
           </div>

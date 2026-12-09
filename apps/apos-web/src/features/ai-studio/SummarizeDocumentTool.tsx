@@ -157,10 +157,10 @@ export function SummarizeDocumentTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Local extractive engine
             </h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>PDF text via PDF.js.</li>
               <li>DOCX text via local ZIP/XML parsing.</li>
               <li>TXT text from the selected file.</li>
@@ -169,10 +169,10 @@ export function SummarizeDocumentTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Not an abstractive model
             </h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               The summary selects and reorders source sentences. It may miss
               context, irony or cross-sentence meaning and does not verify claims.
             </p>
@@ -202,7 +202,7 @@ export function SummarizeDocumentTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <h2 className="text-[13px] font-semibold text-text">Generated summary</h2>
+                <h2 className="text-[14px] font-semibold text-text">Generated summary</h2>
                 <Badge tone="accent">Local</Badge>
                 <Badge tone="neutral">Extractive</Badge>
               </div>
@@ -215,7 +215,7 @@ export function SummarizeDocumentTool() {
                 {copied ? "Copied" : "Copy"}
               </button>
             </div>
-            <pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap rounded-[7px] bg-surface-2 p-3 text-[11.5px] leading-relaxed text-text">
+            <pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap rounded-[7px] bg-surface-2 p-3 text-[12.5px] leading-relaxed text-text">
               {result.text}
             </pre>
           </Card>
@@ -244,7 +244,7 @@ export function SummarizeDocumentTool() {
             inputLabel="Choose a document to summarize"
           />
           {reading ? (
-            <p className="mt-2 text-[11.5px] text-muted">Extracting source text locally…</p>
+            <p className="mt-2 text-[12.5px] text-muted">Extracting source text locally…</p>
           ) : null}
         </ToolStep>
       ) : (
@@ -255,8 +255,8 @@ export function SummarizeDocumentTool() {
                 <Icon name="Sparkles" className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-medium text-text">{file.name}</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="truncate text-[14px] font-medium text-text">{file.name}</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {source?.kind.toUpperCase()} · {source?.segments.length ?? 0} section(s) ·{" "}
                   {source?.characters.toLocaleString() ?? 0} characters
                 </p>
@@ -267,7 +267,7 @@ export function SummarizeDocumentTool() {
               <button
                 type="button"
                 onClick={reset}
-                className="text-[11.5px] font-medium text-accent hover:underline"
+                className="text-[12.5px] font-medium text-accent hover:underline"
               >
                 Replace
               </button>
@@ -275,7 +275,7 @@ export function SummarizeDocumentTool() {
             {source && source.warnings.length > 0 ? (
               <ul className="mt-2 space-y-1">
                 {source.warnings.map((message, index) => (
-                  <li key={index} className="text-[10.5px] text-warning">
+                  <li key={index} className="text-[11.5px] text-warning">
                     {message}
                   </li>
                 ))}
@@ -327,7 +327,7 @@ export function SummarizeDocumentTool() {
             </ConversionNote>
           </ToolStep>
           <ConversionPrivacyDisclosure mode="browser">
-            <p className="mt-1.5 text-[10.5px] text-faint">
+            <p className="mt-1.5 text-[11.5px] text-faint">
               Source text, extracted DOCX XML and generated summaries remain in
               this browser tab. No external model or analytics request is made.
             </p>
@@ -335,8 +335,8 @@ export function SummarizeDocumentTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">Summarize locally</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="text-[14px] font-medium text-text">Summarize locally</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {source?.characters.toLocaleString() ?? 0} characters ·{" "}
                   {length} · {format}
                 </p>

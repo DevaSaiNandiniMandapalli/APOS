@@ -24,10 +24,10 @@ function DevGate({ children }: { children: React.ReactNode }) {
       <span className="flex size-12 items-center justify-center rounded-full border border-border bg-surface-2 text-muted">
         <Icon name="Terminal" className="size-6" />
       </span>
-      <h1 className="mt-4 text-[22px] font-semibold text-text">
+      <h1 className="mt-4 text-[23px] font-semibold text-text">
         Development mode is off
       </h1>
-      <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+      <p className="mt-1.5 text-[14px] leading-relaxed text-muted">
         Acquired projects, repository inventory, licence audit and build status
         are developer surfaces. They are hidden from ordinary users.
       </p>
@@ -40,7 +40,7 @@ function DevGate({ children }: { children: React.ReactNode }) {
       </button>
       <Link
         to="/"
-        className="mt-3 text-[12.5px] font-medium text-muted hover:text-text"
+        className="mt-3 text-[13.5px] font-medium text-muted hover:text-text"
       >
         Back to workspace
       </Link>

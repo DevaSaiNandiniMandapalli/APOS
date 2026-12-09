@@ -36,7 +36,7 @@ function PdfSlot({
   if (!file) {
     return (
       <div>
-        <p className="mb-1.5 text-[12px] font-medium text-text">{label}</p>
+        <p className="mb-1.5 text-[13px] font-medium text-text">{label}</p>
         <ConversionDropzone
           accept=".pdf,application/pdf"
           onFiles={onFiles}
@@ -51,17 +51,17 @@ function PdfSlot({
   }
   return (
     <div>
-      <p className="mb-1.5 text-[12px] font-medium text-text">{label}</p>
+      <p className="mb-1.5 text-[13px] font-medium text-text">{label}</p>
       <div className="flex items-center gap-2 rounded-[7px] border border-border bg-surface-2 px-2.5 py-2">
         <Icon name="FileText" className="size-4 shrink-0 text-muted" />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[12px] font-medium text-text">{file.name}</p>
-          <p className="text-[10.5px] text-faint">{formatBytes(file.size)}</p>
+          <p className="truncate text-[13px] font-medium text-text">{file.name}</p>
+          <p className="text-[11.5px] text-faint">{formatBytes(file.size)}</p>
         </div>
         <button
           type="button"
           onClick={onClear}
-          className="text-[10.5px] text-accent hover:underline"
+          className="text-[11.5px] text-accent hover:underline"
         >
           Clear
         </button>
@@ -185,8 +185,8 @@ export function VerifyCompareTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">What is compared</h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">What is compared</h2>
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>Rendered page pixels at a bounded resolution.</li>
               <li>Changed-pixel percentage per page.</li>
               <li>Page count and page-size differences.</li>
@@ -194,8 +194,8 @@ export function VerifyCompareTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">Visual, not semantic</h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Visual, not semantic</h2>
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               A visual diff does not tell you whether a change is a correction,
               a formatting shift or hidden metadata. It does not classify text
               edits.
@@ -236,14 +236,14 @@ export function VerifyCompareTool() {
             }))}
           />
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Changed pages</h2>
+            <h2 className="text-[14px] font-semibold text-text">Changed pages</h2>
             <ul className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
               {result.pages.map((page) => (
                 <li
                   key={page.pageNumber}
                   className="flex flex-wrap items-center justify-between gap-2 rounded-[7px] bg-surface-2 px-2.5 py-1.5"
                 >
-                  <span className="text-[11.5px] text-text">Page {page.pageNumber}</span>
+                  <span className="text-[12.5px] text-text">Page {page.pageNumber}</span>
                   <span className="flex items-center gap-1.5">
                     {page.sizeMismatch ? (
                       <Badge tone="warning">size differs</Badge>
@@ -303,7 +303,7 @@ export function VerifyCompareTool() {
         </ConversionNote>
       </ToolStep>
       <ConversionPrivacyDisclosure mode="browser">
-        <p className="mt-1.5 text-[10.5px] text-faint">
+        <p className="mt-1.5 text-[11.5px] text-faint">
           Both PDFs and every rendered diff remain in this tab. No document is
           uploaded and no external service is contacted.
         </p>
@@ -311,8 +311,8 @@ export function VerifyCompareTool() {
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="text-[13px] font-medium text-text">Compare pages</p>
-            <p className="mt-0.5 text-[11.5px] text-muted">
+            <p className="text-[14px] font-medium text-text">Compare pages</p>
+            <p className="mt-0.5 text-[12.5px] text-muted">
               {first?.name ?? "no A"} · {second?.name ?? "no B"}
             </p>
           </div>

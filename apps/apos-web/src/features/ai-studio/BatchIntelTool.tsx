@@ -65,10 +65,10 @@ export function BatchIntelTool() {
       mode="browser"
       aside={
         <Card>
-          <h2 className="text-[13px] font-semibold text-text">
+          <h2 className="text-[14px] font-semibold text-text">
             Bytes over names
           </h2>
-          <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+          <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
             A file renamed to .pdf is not a PDF. Batch Intelligence reads
             magic signatures, so mismatches are caught before conversion -
             and encrypted PDFs, empty files and oversized inputs are flagged
@@ -101,7 +101,7 @@ export function BatchIntelTool() {
         <>
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-[13px] font-medium text-text">
+              <p className="text-[14px] font-medium text-text">
                 {plan.summary.total} file(s) · {plan.summary.ok} ready ·{" "}
                 {plan.summary.warnings} with warnings · {plan.summary.errors}{" "}
                 excluded
@@ -119,24 +119,24 @@ export function BatchIntelTool() {
           </Card>
 
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Advice</h2>
+            <h2 className="text-[14px] font-semibold text-text">Advice</h2>
             <ul className="mt-1.5 space-y-1.5">
               {plan.advice.map((line) => (
-                <li key={line} className="flex gap-1.5 text-[11.5px] leading-relaxed text-muted">
+                <li key={line} className="flex gap-1.5 text-[12.5px] leading-relaxed text-muted">
                   <Icon name="Lightbulb" className="mt-0.5 size-3.5 shrink-0 text-warning" />
                   {line}
                 </li>
               ))}
             </ul>
             {plan.summary.routes.length > 0 ? (
-              <p className="mt-2 text-[11px] text-faint">
+              <p className="mt-2 text-[12px] text-faint">
                 Routes: {plan.summary.routes.map((route) => `${route.route} (${route.count})`).join(" · ")}
               </p>
             ) : null}
           </Card>
 
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Per-file plan</h2>
+            <h2 className="text-[14px] font-semibold text-text">Per-file plan</h2>
             <ul className="mt-2 space-y-2">
               {plan.files.map((file) => (
                 <li
@@ -144,19 +144,19 @@ export function BatchIntelTool() {
                   className="rounded-[10px] border border-line bg-surface/60 p-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="min-w-0 truncate text-[12.5px] font-medium text-text">
+                    <p className="min-w-0 truncate text-[13.5px] font-medium text-text">
                       {file.fileName}
                     </p>
-                    <span className={`text-[11px] font-semibold ${_VERDICT_STYLE[file.verdict]}`}>
+                    <span className={`text-[12px] font-semibold ${_VERDICT_STYLE[file.verdict]}`}>
                       {_VERDICT_LABEL[file.verdict]}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-[11px] text-muted">
+                  <p className="mt-0.5 text-[12px] text-muted">
                     {file.kindLabel} · {(file.sizeBytes / 1024).toFixed(1)} KB → {file.recommendedTool}
                   </p>
-                  <p className="mt-0.5 text-[10.5px] text-faint">{file.suggestedSettings}</p>
+                  <p className="mt-0.5 text-[11.5px] text-faint">{file.suggestedSettings}</p>
                   {file.flags.map((flag) => (
-                    <p key={flag.id} className="mt-1 flex gap-1.5 text-[11px] leading-relaxed text-warning">
+                    <p key={flag.id} className="mt-1 flex gap-1.5 text-[12px] leading-relaxed text-warning">
                       <Icon name="TriangleAlert" className="mt-0.5 size-3.5 shrink-0" />
                       {flag.detail}
                     </p>

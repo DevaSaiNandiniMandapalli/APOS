@@ -25,13 +25,13 @@ export function HtmlPreview({ html }: { html: string }) {
 
   if (error) {
     return (
-      <p className="rounded-[6px] border border-warning/30 bg-warning-soft px-2.5 py-2 text-[11px] text-muted">
+      <p className="rounded-[6px] border border-warning/30 bg-warning-soft px-2.5 py-2 text-[12px] text-muted">
         {error}
       </p>
     );
   }
   if (!sanitized) {
-    return <p className="text-[11px] text-muted">Nothing to preview yet.</p>;
+    return <p className="text-[12px] text-muted">Nothing to preview yet.</p>;
   }
   return (
     <div

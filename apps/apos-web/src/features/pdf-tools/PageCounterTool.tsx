@@ -105,8 +105,8 @@ export function PageCounterTool() {
       icon="Hash"
       aside={
         <Card>
-          <h2 className="text-[13px] font-semibold text-text">What is read</h2>
-          <ul className="mt-2 space-y-1.5 text-[11.5px] leading-relaxed text-muted">
+          <h2 className="text-[14px] font-semibold text-text">What is read</h2>
+          <ul className="mt-2 space-y-1.5 text-[12.5px] leading-relaxed text-muted">
             <li>PDF header/version.</li>
             <li>Page tree and page dimensions.</li>
             <li>File size from the selected file.</li>
@@ -134,10 +134,10 @@ export function PageCounterTool() {
         <Card>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-[14px] font-semibold text-text">
+              <h2 className="text-[15px] font-semibold text-text">
                 Document summary
               </h2>
-              <p className="mt-0.5 text-[11.5px] text-muted">
+              <p className="mt-0.5 text-[12.5px] text-muted">
                 {entries.length} file{entries.length === 1 ? "" : "s"} ·{" "}
                 {totalPages} page{totalPages === 1 ? "" : "s"} ·{" "}
                 {formatBytes(totalSize)}
@@ -160,10 +160,10 @@ export function PageCounterTool() {
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="truncate text-[12.5px] font-medium text-text">
+                    <p className="truncate text-[13.5px] font-medium text-text">
                       {entry.name}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-faint">
+                    <p className="mt-0.5 text-[12px] text-faint">
                       {formatBytes(entry.size)}
                       {entry.inspection
                         ? ` · PDF ${entry.inspection.pdfVersion}`
@@ -182,13 +182,13 @@ export function PageCounterTool() {
                 </div>
 
                 {entry.error ? (
-                  <p className="mt-2 text-[11.5px] text-danger">
+                  <p className="mt-2 text-[12.5px] text-danger">
                     {entry.error.message}
                   </p>
                 ) : null}
 
                 {entry.inspection ? (
-                  <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] sm:grid-cols-4">
+                  <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-[12px] sm:grid-cols-4">
                     <div>
                       <dt className="text-faint">Pages</dt>
                       <dd className="font-medium text-text">
@@ -228,7 +228,7 @@ export function PageCounterTool() {
         </Card>
       ) : (
         <Card>
-          <div className="flex items-center gap-2 text-[12px] text-muted">
+          <div className="flex items-center gap-2 text-[13px] text-muted">
             <Icon name="Info" className="size-4" />
             Add a PDF to see its page count and structure.
           </div>

@@ -80,24 +80,24 @@ export function PdfToPowerPointTool() {
             ]}
           />
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Local service status
             </h2>
             {capabilityLoading ? (
-              <p className="mt-1.5 text-[11.5px] text-muted">
+              <p className="mt-1.5 text-[12.5px] text-muted">
                 Checking 127.0.0.1:8000…
               </p>
             ) : serviceReady ? (
               <div className="mt-1.5 flex items-center gap-1.5">
                 <Badge tone="success">Connected</Badge>
-                <span className="text-[11px] text-muted">Local only</span>
+                <span className="text-[12px] text-muted">Local only</span>
               </div>
             ) : (
               <>
                 <div className="mt-1.5">
                   <Badge tone="danger">Unavailable</Badge>
                 </div>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+                <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
                   {capabilityError?.message ??
                     capability?.reason ??
                     "Start the local API with `npm run dev:api`."}
@@ -145,10 +145,10 @@ export function PdfToPowerPointTool() {
           {selected ? (
             <>
               <Card>
-                <h2 className="text-[13px] font-semibold text-text">
+                <h2 className="text-[14px] font-semibold text-text">
                   Editable reconstruction
                 </h2>
-                <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
+                <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
                   APOS positions editable text boxes and extracted images
                   approximately where they appear in the PDF. Font metrics differ
                   between PDF and PowerPoint, so line wrapping and spacing may
@@ -173,10 +173,10 @@ export function PdfToPowerPointTool() {
               <Card>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-[13px] font-medium text-text">
+                    <p className="text-[14px] font-medium text-text">
                       Build the editable presentation
                     </p>
-                    <p className="mt-0.5 text-[11.5px] text-muted">
+                    <p className="mt-0.5 text-[12.5px] text-muted">
                       The upload starts only after you confirm the local-service
                       disclosure.
                     </p>

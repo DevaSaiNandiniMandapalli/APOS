@@ -252,8 +252,8 @@ export function BatchConvertTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Queue behavior</h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Queue behavior</h2>
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>Each file becomes one PDF output.</li>
               <li>Failed files do not discard successful outputs.</li>
               <li>Retry failed files without redoing successes.</li>
@@ -262,8 +262,8 @@ export function BatchConvertTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">Per-file modes</h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Per-file modes</h2>
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               Images and text are converted in this tab. Office files are sent
               only to the local APOS service on this computer. No external
               conversion API or shell command is used.
@@ -341,7 +341,7 @@ export function BatchConvertTool() {
             inputLabel="Choose files for batch conversion"
           />
           {adding ? (
-            <p className="mt-2 text-[11.5px] text-muted">Classifying files…</p>
+            <p className="mt-2 text-[12.5px] text-muted">Classifying files…</p>
           ) : null}
         </ToolStep>
       ) : (
@@ -349,8 +349,8 @@ export function BatchConvertTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-[13px] font-semibold text-text">Batch queue</h2>
-                <p className="mt-0.5 text-[11px] text-muted">
+                <h2 className="text-[14px] font-semibold text-text">Batch queue</h2>
+                <p className="mt-0.5 text-[12px] text-muted">
                   {queue.length} file(s) · {succeeds} converted · {failures} failed ·{" "}
                   {skipped} skipped
                 </p>
@@ -394,8 +394,8 @@ export function BatchConvertTool() {
                 >
                   <Icon name="FileText" className="mt-0.5 size-4 shrink-0 text-muted" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[12px] font-medium text-text">{item.name}</p>
-                    <p className="mt-0.5 text-[10.5px] text-faint">
+                    <p className="truncate text-[13px] font-medium text-text">{item.name}</p>
+                    <p className="mt-0.5 text-[11.5px] text-faint">
                       {formatBytes(item.size)} · {item.kind.toUpperCase()} ·{" "}
                       {item.mode === "local-service"
                         ? "local service"
@@ -404,13 +404,13 @@ export function BatchConvertTool() {
                           : "skipped"}
                     </p>
                     {item.error ? (
-                      <p className="mt-0.5 text-[10.5px] text-danger">{item.error}</p>
+                      <p className="mt-0.5 text-[11.5px] text-danger">{item.error}</p>
                     ) : null}
                     {item.reason && item.status === "skipped" ? (
-                      <p className="mt-0.5 text-[10.5px] text-muted">{item.reason}</p>
+                      <p className="mt-0.5 text-[11.5px] text-muted">{item.reason}</p>
                     ) : null}
                     {item.output ? (
-                      <p className="mt-0.5 text-[10.5px] text-success">
+                      <p className="mt-0.5 text-[11.5px] text-success">
                         {item.output.name} · {item.output.pages} page(s)
                       </p>
                     ) : null}
@@ -420,7 +420,7 @@ export function BatchConvertTool() {
                     type="button"
                     onClick={() => removeItem(item.id)}
                     disabled={running}
-                    className="text-[10.5px] text-danger hover:underline disabled:opacity-50"
+                    className="text-[11.5px] text-danger hover:underline disabled:opacity-50"
                   >
                     Remove
                   </button>
@@ -441,8 +441,8 @@ export function BatchConvertTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">Convert queue to PDF</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="text-[14px] font-medium text-text">Convert queue to PDF</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {queue.filter((item) => item.status === "pending").length} pending ·{" "}
                   {formatBytes(queue.reduce((sum, item) => sum + item.size, 0))}
                 </p>

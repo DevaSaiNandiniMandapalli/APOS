@@ -239,8 +239,8 @@ export function ReorderPagesTool() {
             rotation.
           </EditorStatusCard>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Touch controls</h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Touch controls</h2>
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               Drag-and-drop is available on desktop. On touch devices use the
               up/down buttons and the move-to-start/end actions; no hover or drag
               gesture is required.
@@ -275,7 +275,7 @@ export function ReorderPagesTool() {
             hint="Choose a PDF from your device"
           />
           {loadingFile ? (
-            <p className="mt-2 text-[11.5px] text-muted">Reading PDF…</p>
+            <p className="mt-2 text-[12.5px] text-muted">Reading PDF…</p>
           ) : null}
         </ToolStep>
       ) : (
@@ -293,32 +293,32 @@ export function ReorderPagesTool() {
               onClick={() =>
                 setSelectedIds(new Set(history.present.map((item) => item.id)))
               }
-              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[10.5px]")}
+              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11.5px]")}
             >
               Select all
             </button>
             <button
               type="button"
               onClick={() => setSelectedIds(new Set())}
-              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[10.5px]")}
+              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11.5px]")}
             >
               Clear selection
             </button>
             <button
               type="button"
               onClick={reverseOrder}
-              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[10.5px]")}
+              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11.5px]")}
             >
               Reverse
             </button>
             <button
               type="button"
               onClick={resetOrder}
-              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[10.5px]")}
+              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11.5px]")}
             >
               Reset order
             </button>
-            <span className="ml-auto text-[10.5px] text-faint">
+            <span className="ml-auto text-[11.5px] text-faint">
               {selectedIds.size} selected · {history.present.length} output pages
             </span>
             {history.canUndo ? <Badge tone="warning">Unsaved</Badge> : null}
@@ -329,7 +329,7 @@ export function ReorderPagesTool() {
               type="button"
               onClick={() => moveSelected(-1)}
               disabled={selectedIds.size === 0}
-              className={buttonClasses("secondary", "sm", "h-8 px-2 text-[10.5px]")}
+              className={buttonClasses("secondary", "sm", "h-8 px-2 text-[11.5px]")}
             >
               <Icon name="ArrowUp" className="size-3.5" />
               Move up
@@ -338,7 +338,7 @@ export function ReorderPagesTool() {
               type="button"
               onClick={() => moveSelected(1)}
               disabled={selectedIds.size === 0}
-              className={buttonClasses("secondary", "sm", "h-8 px-2 text-[10.5px]")}
+              className={buttonClasses("secondary", "sm", "h-8 px-2 text-[11.5px]")}
             >
               <Icon name="ArrowDown" className="size-3.5" />
               Move down
@@ -347,7 +347,7 @@ export function ReorderPagesTool() {
               type="button"
               onClick={() => moveSelectedTo("start")}
               disabled={selectedIds.size === 0}
-              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[10.5px]")}
+              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11.5px]")}
             >
               To start
             </button>
@@ -355,7 +355,7 @@ export function ReorderPagesTool() {
               type="button"
               onClick={() => moveSelectedTo("end")}
               disabled={selectedIds.size === 0}
-              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[10.5px]")}
+              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11.5px]")}
             >
               To end
             </button>
@@ -363,7 +363,7 @@ export function ReorderPagesTool() {
               type="button"
               onClick={() => rotateSelected(90)}
               disabled={selectedIds.size === 0}
-              className={buttonClasses("secondary", "sm", "h-8 px-2 text-[10.5px]")}
+              className={buttonClasses("secondary", "sm", "h-8 px-2 text-[11.5px]")}
             >
               <Icon name="RotateCw" className="size-3.5" />
               Rotate 90°
@@ -372,7 +372,7 @@ export function ReorderPagesTool() {
               type="button"
               onClick={duplicateSelected}
               disabled={selectedIds.size === 0}
-              className={buttonClasses("secondary", "sm", "h-8 px-2 text-[10.5px]")}
+              className={buttonClasses("secondary", "sm", "h-8 px-2 text-[11.5px]")}
             >
               <Icon name="Copy" className="size-3.5" />
               Duplicate
@@ -381,7 +381,7 @@ export function ReorderPagesTool() {
               type="button"
               onClick={deleteSelected}
               disabled={selectedIds.size === 0}
-              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[10.5px] text-danger")}
+              className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11.5px] text-danger")}
             >
               <Icon name="X" className="size-3.5" />
               Delete
@@ -436,15 +436,15 @@ export function ReorderPagesTool() {
                           loading="lazy"
                         />
                       ) : (
-                        <div className="flex h-full items-center justify-center text-[10px] text-faint">
+                        <div className="flex h-full items-center justify-center text-[11px] text-faint">
                           Page {item.sourceIndex + 1}
                         </div>
                       )}
-                      <span className="absolute left-1 top-1 rounded bg-black/75 px-1.5 py-0.5 text-[9.5px] font-medium text-white">
+                      <span className="absolute left-1 top-1 rounded bg-black/75 px-1.5 py-0.5 text-[10.5px] font-medium text-white">
                         {index + 1}
                       </span>
                       {active ? (
-                        <span className="absolute right-1 top-1 rounded bg-accent px-1 py-0.5 text-[9px] font-medium text-white">
+                        <span className="absolute right-1 top-1 rounded bg-accent px-1 py-0.5 text-[10px] font-medium text-white">
                           selected
                         </span>
                       ) : null}
@@ -461,7 +461,7 @@ export function ReorderPagesTool() {
                         <Icon name="RotateCw" className="size-3" />
                       </button>
                     </div>
-                    <p className="mt-1 truncate text-[9.5px] text-faint">
+                    <p className="mt-1 truncate text-[10.5px] text-faint">
                       Source {item.sourceIndex + 1}
                       {item.rotation ? ` · +${item.rotation}°` : ""}
                     </p>
@@ -483,10 +483,10 @@ export function ReorderPagesTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">
+                <p className="text-[14px] font-medium text-text">
                   Export the reordered PDF
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   Page count and order are validated after generation.
                 </p>
               </div>

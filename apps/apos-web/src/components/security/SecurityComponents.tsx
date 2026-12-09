@@ -68,17 +68,17 @@ export function SecuritySummary({
   if (rows.length === 0) return null;
   return (
     <Card>
-      <h2 className="text-[13px] font-semibold text-text">{title}</h2>
+      <h2 className="text-[14px] font-semibold text-text">{title}</h2>
       <dl className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {rows.map(([key, value]) => (
           <div
             key={key}
             className="flex min-w-0 items-start justify-between gap-3 rounded-[7px] bg-surface-2 px-2.5 py-1.5"
           >
-            <dt className="min-w-0 text-[11.5px] leading-relaxed text-faint">
+            <dt className="min-w-0 text-[12.5px] leading-relaxed text-faint">
               {labelFor(key)}
             </dt>
-            <dd className="max-w-[60%] break-words text-right text-[12px] font-medium text-text">
+            <dd className="max-w-[60%] break-words text-right text-[13px] font-medium text-text">
               {value}
             </dd>
           </div>
@@ -125,7 +125,7 @@ export function SecurityResult({
       <Card className="border-border bg-surface-2">
         <div className="flex items-start gap-2.5">
           <Icon name="Info" className="mt-0.5 size-4 shrink-0 text-muted" />
-          <p className="text-[11.5px] leading-relaxed text-muted">
+          <p className="text-[12.5px] leading-relaxed text-muted">
             The source file was not modified. The local service wrote a new
             output in an isolated temporary workspace and deletes it after the
             single-use download. This is not guaranteed forensic erasure of
@@ -153,10 +153,10 @@ export function PdfInputDetails({
           <Icon name="FileText" className="size-4" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[13px] font-medium text-text">
+          <p className="truncate text-[14px] font-medium text-text">
             {selected.name}
           </p>
-          <p className="mt-0.5 text-[11.5px] text-muted">
+          <p className="mt-0.5 text-[12.5px] text-muted">
             {selected.pageCount} page(s) · {formatBytes(selected.size)} · PDF{" "}
             {selected.pdfVersion || "version unknown"}
           </p>
@@ -166,7 +166,7 @@ export function PdfInputDetails({
           <button
             type="button"
             onClick={onReplace}
-            className="text-[11.5px] font-medium text-accent hover:underline"
+            className="text-[12.5px] font-medium text-accent hover:underline"
           >
             Replace
           </button>
@@ -192,8 +192,8 @@ export function FileDetails({
           <Icon name="FileText" className="size-4" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[13px] font-medium text-text">{file.name}</p>
-          <p className="mt-0.5 text-[11.5px] text-muted">
+          <p className="truncate text-[14px] font-medium text-text">{file.name}</p>
+          <p className="mt-0.5 text-[12.5px] text-muted">
             {formatBytes(file.size)} · PDF · source remains unchanged
           </p>
           {children}
@@ -202,7 +202,7 @@ export function FileDetails({
           <button
             type="button"
             onClick={onReplace}
-            className="text-[11.5px] font-medium text-accent hover:underline"
+            className="text-[12.5px] font-medium text-accent hover:underline"
           >
             Replace
           </button>
@@ -227,7 +227,7 @@ export function CertificateDetails({
   return (
     <Card>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-[13px] font-semibold text-text">{title}</h2>
+        <h2 className="text-[14px] font-semibold text-text">{title}</h2>
         <div className="flex flex-wrap gap-1.5">
           <Badge tone={certificate.selfSigned ? "warning" : "info"}>
             {certificate.selfSigned ? "Self-signed" : "Issued certificate"}
@@ -241,7 +241,7 @@ export function CertificateDetails({
           </Badge>
         </div>
       </div>
-      <dl className="mt-2.5 space-y-1.5 text-[11.5px]">
+      <dl className="mt-2.5 space-y-1.5 text-[12.5px]">
         <div>
           <dt className="text-faint">Subject</dt>
           <dd className="break-words text-text">{certificate.subject}</dd>
@@ -267,7 +267,7 @@ export function CertificateDetails({
           </dd>
         </div>
       </dl>
-      <p className="mt-2 text-[11px] leading-relaxed text-faint">
+      <p className="mt-2 text-[12px] leading-relaxed text-faint">
         Self-signed certificates produce cryptographically intact signatures,
         but PDF viewers will report them as untrusted unless the certificate is
         explicitly trusted on the viewing system.
@@ -295,7 +295,7 @@ export function PasswordField({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-[11.5px] font-medium text-text">
+      <label htmlFor={id} className="block text-[12.5px] font-medium text-text">
         {label}
       </label>
       <input
@@ -306,9 +306,9 @@ export function PasswordField({
         autoComplete={autoComplete}
         disabled={disabled}
         spellCheck={false}
-        className="mt-1 h-9 w-full rounded-[7px] border border-border bg-surface px-2.5 text-[12.5px] text-text outline-none focus:border-accent/60 disabled:opacity-60"
+        className="mt-1 h-9 w-full rounded-[7px] border border-border bg-surface px-2.5 text-[13.5px] text-text outline-none focus:border-accent/60 disabled:opacity-60"
       />
-      {hint ? <p className="mt-1 text-[10.5px] text-faint">{hint}</p> : null}
+      {hint ? <p className="mt-1 text-[11.5px] text-faint">{hint}</p> : null}
     </div>
   );
 }
@@ -336,8 +336,8 @@ export function PermissionToggle({
         className="mt-0.5 size-3.5 accent-[var(--color-accent)]"
       />
       <span className="min-w-0">
-        <span className="block text-[12px] font-medium text-text">{label}</span>
-        <span className="mt-0.5 block text-[10.5px] leading-relaxed text-faint">
+        <span className="block text-[13px] font-medium text-text">{label}</span>
+        <span className="mt-0.5 block text-[11.5px] leading-relaxed text-faint">
           {description}
         </span>
       </span>

@@ -219,8 +219,8 @@ export function ChatConvertTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">How it works</h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">How it works</h2>
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>1. Attach files (drag & drop or the paperclip).</li>
               <li>2. Type a command like "convert this to PDF".</li>
               <li>3. The parser maps it to a real engine and runs it.</li>
@@ -228,8 +228,8 @@ export function ChatConvertTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">Honest by design</h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Honest by design</h2>
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               This is a local command parser wired to the same verified engines as
               the individual tools - not a language model. Commands it cannot
               execute are refused with an explanation instead of a fake answer.
@@ -241,7 +241,7 @@ export function ChatConvertTool() {
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <h2 className="text-[13px] font-semibold text-text">Conversation</h2>
+            <h2 className="text-[14px] font-semibold text-text">Conversation</h2>
             <Badge tone="accent">Local parser</Badge>
             <Badge tone="neutral">Real engines</Badge>
           </div>
@@ -257,10 +257,10 @@ export function ChatConvertTool() {
           {messages.length === 0 ? (
             <div className="flex h-32 flex-col items-center justify-center gap-1.5 text-center">
               <Icon name="MessageSquareText" className="size-5 text-muted" />
-              <p className="text-[12px] text-muted">
+              <p className="text-[13px] text-muted">
                 Attach files below, then tell me what to do with them.
               </p>
-              <p className="text-[11px] text-muted/80">
+              <p className="text-[12px] text-muted/80">
                 Try: convert this to PDF · merge these · split every page
               </p>
             </div>
@@ -268,14 +268,14 @@ export function ChatConvertTool() {
           {messages.map((message) =>
             message.role === "user" ? (
               <div key={message.id} className="flex justify-end">
-                <div className="max-w-[85%] rounded-[10px] rounded-br-[3px] bg-accent px-3 py-2 text-[12px] leading-relaxed text-white">
+                <div className="max-w-[85%] rounded-[10px] rounded-br-[3px] bg-accent px-3 py-2 text-[13px] leading-relaxed text-white">
                   <p className="whitespace-pre-wrap">{message.text}</p>
                   {message.files?.length ? (
                     <div className="mt-1.5 flex flex-wrap gap-1">
                       {message.files.map((file) => (
                         <span
                           key={file.name}
-                          className="rounded-full bg-white/15 px-2 py-0.5 text-[10.5px]"
+                          className="rounded-full bg-white/15 px-2 py-0.5 text-[11.5px]"
                         >
                           {file.name} · {formatBytes(file.size)}
                         </span>
@@ -286,7 +286,7 @@ export function ChatConvertTool() {
               </div>
             ) : (
               <div key={message.id} className="flex justify-start">
-                <div className="max-w-[90%] rounded-[10px] rounded-bl-[3px] border border-border bg-surface px-3 py-2 text-[12px] leading-relaxed text-text">
+                <div className="max-w-[90%] rounded-[10px] rounded-bl-[3px] border border-border bg-surface px-3 py-2 text-[13px] leading-relaxed text-text">
                   {message.running ? (
                     <p className="flex items-center gap-2 text-muted">
                       <Icon name="LoaderCircle" className="size-3.5 animate-spin" />
@@ -302,7 +302,7 @@ export function ChatConvertTool() {
                               key={output.objectUrl}
                               href={output.objectUrl}
                               download={output.name}
-                              className="flex items-center justify-between gap-2 rounded-[7px] border border-border bg-surface-2 px-2.5 py-1.5 text-[11.5px] transition-colors hover:border-accent"
+                              className="flex items-center justify-between gap-2 rounded-[7px] border border-border bg-surface-2 px-2.5 py-1.5 text-[12.5px] transition-colors hover:border-accent"
                             >
                               <span className="flex min-w-0 items-center gap-2">
                                 <Icon name="Download" className="size-3.5 shrink-0 text-accent" />
@@ -314,14 +314,14 @@ export function ChatConvertTool() {
                         </div>
                       ) : null}
                       {message.summary ? (
-                        <p className="mt-1.5 text-[11px] text-muted">{message.summary}</p>
+                        <p className="mt-1.5 text-[12px] text-muted">{message.summary}</p>
                       ) : null}
                       {message.warnings?.length ? (
                         <div className="mt-1.5 space-y-1">
                           {message.warnings.slice(0, 6).map((warningMessage, index) => (
                             <p
                               key={index}
-                              className="rounded-[6px] bg-warning-soft/60 px-2 py-1 text-[10.5px] leading-relaxed text-text"
+                              className="rounded-[6px] bg-warning-soft/60 px-2 py-1 text-[11.5px] leading-relaxed text-text"
                             >
                               ⚠ {warningMessage}
                             </p>
@@ -329,7 +329,7 @@ export function ChatConvertTool() {
                         </div>
                       ) : null}
                       {message.serviceUsed ? (
-                        <p className="mt-1.5 flex items-center gap-1 text-[10.5px] text-muted">
+                        <p className="mt-1.5 flex items-center gap-1 text-[11.5px] text-muted">
                           <Icon name="ShieldCheck" className="size-3" />
                           Processed by the local APOS service on this computer (loopback upload).
                         </p>
@@ -402,7 +402,7 @@ export function ChatConvertTool() {
             placeholder='e.g. "convert this to PDF" or "merge these"'
             disabled={running}
             aria-label="Conversion command"
-            className="h-9 min-w-0 flex-1 rounded-[7px] border border-border bg-surface px-3 text-[12.5px] text-text outline-none placeholder:text-muted focus:border-accent disabled:opacity-60"
+            className="h-9 min-w-0 flex-1 rounded-[7px] border border-border bg-surface px-3 text-[13.5px] text-text outline-none placeholder:text-muted focus:border-accent disabled:opacity-60"
           />
           <button
             type="submit"
@@ -424,7 +424,7 @@ export function ChatConvertTool() {
                 setDraft(suggestion);
                 send(suggestion);
               }}
-              className="rounded-full border border-border px-2.5 py-1 text-[11px] text-muted transition-colors hover:border-accent hover:text-text disabled:opacity-50"
+              className="rounded-full border border-border px-2.5 py-1 text-[12px] text-muted transition-colors hover:border-accent hover:text-text disabled:opacity-50"
             >
               {suggestion}
             </button>

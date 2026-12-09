@@ -108,16 +108,16 @@ export function SearchDialog({
             }}
             placeholder={`Search ${tools.length} tools...`}
             aria-label="Search tools"
-            className="h-12 w-full bg-transparent text-[14px] text-text outline-none placeholder:text-faint"
+            className="h-12 w-full bg-transparent text-[15px] text-text outline-none placeholder:text-faint"
           />
-          <kbd className="hidden shrink-0 rounded border border-border bg-surface-2 px-1.5 py-0.5 text-[10px] font-medium text-faint sm:block">
+          <kbd className="hidden shrink-0 rounded border border-border bg-surface-2 px-1.5 py-0.5 text-[11px] font-medium text-faint sm:block">
             Esc
           </kbd>
         </div>
 
         <div className="max-h-[52vh] overflow-y-auto p-1.5">
           {results.length === 0 ? (
-            <p className="px-3 py-8 text-center text-[13px] text-muted">
+            <p className="px-3 py-8 text-center text-[14px] text-muted">
               No tool matches “{query}”.
             </p>
           ) : (
@@ -144,10 +144,10 @@ export function SearchDialog({
                         <Icon name={studio?.icon ?? "FileText"} className="size-4" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[13.5px] font-medium text-text">
+                        <span className="block truncate text-[14.5px] font-medium text-text">
                           {tool.name}
                         </span>
-                        <span className="block truncate text-[11.5px] text-faint">
+                        <span className="block truncate text-[12.5px] text-faint">
                           {studio?.name}
                         </span>
                       </span>

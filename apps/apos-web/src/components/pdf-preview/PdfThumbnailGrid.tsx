@@ -118,9 +118,9 @@ export function PdfThumbnailGrid({
   return (
     <div>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[12px] font-medium text-muted">{label}</p>
+        <p className="text-[13px] font-medium text-muted">{label}</p>
         {status === "loading" ? (
-          <span className="inline-flex items-center gap-1.5 text-[11.5px] text-faint">
+          <span className="inline-flex items-center gap-1.5 text-[12.5px] text-faint">
             <Icon name="LoaderCircle" className="size-3.5 animate-spin" />
             Rendering preview…
           </span>
@@ -128,7 +128,7 @@ export function PdfThumbnailGrid({
       </div>
 
       {status === "error" ? (
-        <p className="rounded-[8px] border border-warning/30 bg-warning-soft px-3 py-2 text-[12px] text-muted">
+        <p className="rounded-[8px] border border-warning/30 bg-warning-soft px-3 py-2 text-[13px] text-muted">
           {error}
         </p>
       ) : null}
@@ -196,11 +196,11 @@ export function PdfThumbnailGrid({
                   </div>
                 )}
                 <div className="mt-1 flex items-center justify-between gap-1 px-0.5">
-                  <span className="text-[10.5px] font-medium text-muted">
+                  <span className="text-[11.5px] font-medium text-muted">
                     Page {thumb.pageNumber}
                   </span>
                   {labelRotation ? (
-                    <span className="text-[10px] text-accent">
+                    <span className="text-[11px] text-accent">
                       {formatRotation(labelRotation)}
                     </span>
                   ) : null}
@@ -222,9 +222,9 @@ export function PdfThumbnailGrid({
         </div>
       ) : null}
 
-      {note ? <p className="mt-2 text-[11.5px] text-faint">{note}</p> : null}
+      {note ? <p className="mt-2 text-[12.5px] text-faint">{note}</p> : null}
       {status === "ready" && pageCount > 0 && !note ? (
-        <p className="mt-2 text-[11.5px] text-faint">
+        <p className="mt-2 text-[12.5px] text-faint">
           {pageCount} page{pageCount === 1 ? "" : "s"} rendered locally.
         </p>
       ) : null}

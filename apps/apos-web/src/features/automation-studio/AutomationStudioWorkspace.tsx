@@ -23,7 +23,7 @@ export function AutomationStudioWorkspace({ toolId }: { toolId: string }) {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-[40vh] items-center justify-center gap-2 text-[13px] text-muted">
+        <div className="flex min-h-[40vh] items-center justify-center gap-2 text-[14px] text-muted">
           <Icon name="LoaderCircle" className="size-4 animate-spin" />
           Loading the automation engine.
         </div>

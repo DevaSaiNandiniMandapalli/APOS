@@ -59,8 +59,8 @@ export function PdfMetadataTool() {
       icon="Info"
       aside={
         <Card>
-          <h2 className="text-[13px] font-semibold text-text">Read-only</h2>
-          <p className="mt-2 text-[11.5px] leading-relaxed text-muted">
+          <h2 className="text-[14px] font-semibold text-text">Read-only</h2>
+          <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
             This first implementation inspects metadata. Editing metadata will
             be a separate, validated operation in a later phase.
           </p>
@@ -85,10 +85,10 @@ export function PdfMetadataTool() {
           <div className="flex flex-wrap items-center gap-3 rounded-[9px] border border-border bg-surface-2 px-3 py-2.5">
             <Icon name="FileText" className="size-4 text-muted" />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[12.5px] font-medium text-text">
+              <p className="truncate text-[13.5px] font-medium text-text">
                 {selected.name}
               </p>
-              <p className="text-[11px] text-faint">
+              <p className="text-[12px] text-faint">
                 {formatBytes(selected.size)} · {selected.pageCount} pages
               </p>
             </div>
@@ -105,7 +105,7 @@ export function PdfMetadataTool() {
           </div>
         )}
         {loading ? (
-          <p className="mt-2 text-[11.5px] text-muted">Reading metadata…</p>
+          <p className="mt-2 text-[12.5px] text-muted">Reading metadata…</p>
         ) : null}
       </ToolStep>
 
@@ -114,10 +114,10 @@ export function PdfMetadataTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-[14px] font-semibold text-text">
+                <h2 className="text-[15px] font-semibold text-text">
                   Document metadata
                 </h2>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   Values are shown exactly as stored or marked as unavailable/empty.
                 </p>
               </div>
@@ -134,29 +134,29 @@ export function PdfMetadataTool() {
                   className="rounded-[8px] border border-border bg-surface-2 px-3 py-2"
                 >
                   <dt className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-medium text-faint">
+                    <span className="text-[12px] font-medium text-faint">
                       {field.label}
                     </span>
                     <Badge tone={metadataTone(field)}>{field.state}</Badge>
                   </dt>
-                  <dd className="mt-1 break-words text-[12px] text-text">
+                  <dd className="mt-1 break-words text-[13px] text-text">
                     {metadataText(field)}
                   </dd>
                 </div>
               ))}
               <div className="rounded-[8px] border border-border bg-surface-2 px-3 py-2">
-                <dt className="text-[11px] font-medium text-faint">
+                <dt className="text-[12px] font-medium text-faint">
                   Page count
                 </dt>
-                <dd className="mt-1 text-[12px] text-text">
+                <dd className="mt-1 text-[13px] text-text">
                   {selected.pageCount}
                 </dd>
               </div>
               <div className="rounded-[8px] border border-border bg-surface-2 px-3 py-2">
-                <dt className="text-[11px] font-medium text-faint">
+                <dt className="text-[12px] font-medium text-faint">
                   PDF version
                 </dt>
-                <dd className="mt-1 text-[12px] text-text">
+                <dd className="mt-1 text-[13px] text-text">
                   {selected.pdfVersion === "Unknown"
                     ? "Unavailable"
                     : selected.pdfVersion}
@@ -166,15 +166,15 @@ export function PdfMetadataTool() {
           </Card>
 
           <Card>
-            <h2 className="text-[14px] font-semibold text-text">Page dimensions</h2>
-            <p className="mt-0.5 text-[11.5px] text-muted">
+            <h2 className="text-[15px] font-semibold text-text">Page dimensions</h2>
+            <p className="mt-0.5 text-[12.5px] text-muted">
               Unique page sizes in PDF points (72 pt = 1 inch).
             </p>
             <ul className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
               {selected.inspection.pages.slice(0, 20).map((page) => (
                 <li
                   key={page.index}
-                  className="flex items-center justify-between rounded-[6px] bg-surface-2 px-2.5 py-1.5 text-[11.5px]"
+                  className="flex items-center justify-between rounded-[6px] bg-surface-2 px-2.5 py-1.5 text-[12.5px]"
                 >
                   <span className="text-text">Page {page.index + 1}</span>
                   <span className="text-muted">
@@ -184,7 +184,7 @@ export function PdfMetadataTool() {
               ))}
             </ul>
             {selected.inspection.pages.length > 20 ? (
-              <p className="mt-2 text-[11px] text-faint">
+              <p className="mt-2 text-[12px] text-faint">
                 Showing the first 20 of {selected.inspection.pages.length} pages.
               </p>
             ) : null}

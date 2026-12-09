@@ -8,10 +8,10 @@ export function NotFoundPage() {
       <span className="flex size-12 items-center justify-center rounded-full border border-border bg-surface-2 text-muted">
         <Icon name="FileSearch" className="size-6" />
       </span>
-      <h1 className="mt-4 text-[22px] font-semibold text-text">
+      <h1 className="mt-4 text-[23px] font-semibold text-text">
         This page does not exist
       </h1>
-      <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+      <p className="mt-1.5 text-[14px] leading-relaxed text-muted">
         The route may have moved, or the tool or studio identifier is not part
         of the APOS directory.
       </p>

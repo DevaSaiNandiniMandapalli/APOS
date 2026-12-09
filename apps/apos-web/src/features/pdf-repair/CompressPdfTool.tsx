@@ -99,8 +99,8 @@ export function CompressPdfTool() {
         <>
           <ConversionPrivacyDisclosure mode="browser" />
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">What can change</h2>
-            <ul className="mt-1.5 space-y-1 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">What can change</h2>
+            <ul className="mt-1.5 space-y-1 text-[12.5px] leading-relaxed text-muted">
               <li>Structural object streams are rewritten.</li>
               <li>Large DeviceRGB JPEG photos may be downsampled and re-encoded.</li>
               <li>CMYK, masked, indexed and unsupported images are skipped.</li>
@@ -110,8 +110,8 @@ export function CompressPdfTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">Honest result</h2>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Honest result</h2>
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               Already-compressed or small PDFs can grow after a rewrite. APOS
               reports the real bytes and warns you instead of claiming success.
             </p>
@@ -130,14 +130,14 @@ export function CompressPdfTool() {
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <h2 className="text-[14px] font-semibold text-text">
+                <h2 className="text-[15px] font-semibold text-text">
                   {outputLarger
                     ? "Output is larger than the source"
                     : noReduction
                       ? "No reduction achieved"
                       : "Compression result"}
                 </h2>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {COMPRESSION_MODES[mode].label} · {durationMs} ms ·{" "}
                   {imagesOptimized} image{imagesOptimized === 1 ? "" : "s"} optimized
                   {imagesSkipped > 0 ? `, ${imagesSkipped} skipped` : ""}
@@ -149,25 +149,25 @@ export function CompressPdfTool() {
             </div>
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
               <div className="rounded-[7px] bg-surface/70 px-2.5 py-2">
-                <p className="text-[10.5px] text-faint">Original</p>
-                <p className="text-[12.5px] font-semibold text-text">{formatBytes(originalBytes)}</p>
+                <p className="text-[11.5px] text-faint">Original</p>
+                <p className="text-[13.5px] font-semibold text-text">{formatBytes(originalBytes)}</p>
               </div>
               <div className="rounded-[7px] bg-surface/70 px-2.5 py-2">
-                <p className="text-[10.5px] text-faint">Compressed</p>
-                <p className="text-[12.5px] font-semibold text-text">{formatBytes(outputBytes)}</p>
+                <p className="text-[11.5px] text-faint">Compressed</p>
+                <p className="text-[13.5px] font-semibold text-text">{formatBytes(outputBytes)}</p>
               </div>
               <div className="rounded-[7px] bg-surface/70 px-2.5 py-2">
-                <p className="text-[10.5px] text-faint">Bytes saved</p>
-                <p className="text-[12.5px] font-semibold text-text">
+                <p className="text-[11.5px] text-faint">Bytes saved</p>
+                <p className="text-[13.5px] font-semibold text-text">
                   {bytesSaved > 0 ? `-${formatBytes(bytesSaved)}` : `+${formatBytes(Math.abs(bytesSaved))}`}
                 </p>
               </div>
               <div className="rounded-[7px] bg-surface/70 px-2.5 py-2">
-                <p className="text-[10.5px] text-faint">Reduction</p>
-                <p className="text-[12.5px] font-semibold text-text">{percentReduction}%</p>
+                <p className="text-[11.5px] text-faint">Reduction</p>
+                <p className="text-[13.5px] font-semibold text-text">{percentReduction}%</p>
               </div>
             </div>
-            <p className="mt-2 text-[11.5px] leading-relaxed text-muted">
+            <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
               {outputLarger
                 ? "The output is larger. The source was not modified; download only if the result is useful."
                 : noReduction
@@ -200,7 +200,7 @@ export function CompressPdfTool() {
             title="Drop a PDF to compress"
             hint="Choose a PDF from your device"
           />
-          {loadingFile ? <p className="mt-2 text-[11.5px] text-muted">Reading PDF.</p> : null}
+          {loadingFile ? <p className="mt-2 text-[12.5px] text-muted">Reading PDF.</p> : null}
         </ToolStep>
       ) : (
         <>
@@ -210,8 +210,8 @@ export function CompressPdfTool() {
                 <Icon name="FileText" className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-medium text-text">{selected.name}</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="truncate text-[14px] font-medium text-text">{selected.name}</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {formatBytes(selected.size)} · {selected.pageCount} pages · {selectedDimensions} · PDF {selected.pdfVersion}
                 </p>
               </div>
@@ -219,7 +219,7 @@ export function CompressPdfTool() {
                 type="button"
                 onClick={clearAll}
                 disabled={running}
-                className={buttonClasses("ghost", "sm", "h-8 px-2 text-[11.5px]")}
+                className={buttonClasses("ghost", "sm", "h-8 px-2 text-[12.5px]")}
               >
                 Replace file
               </button>
@@ -228,8 +228,8 @@ export function CompressPdfTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-[13px] font-semibold text-text">Compression mode</h2>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <h2 className="text-[14px] font-semibold text-text">Compression mode</h2>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   Stronger modes process only large, safely supported JPEG photos.
                 </p>
               </div>
@@ -257,9 +257,9 @@ export function CompressPdfTool() {
                         onChange={() => setMode(item)}
                         className="size-4 accent-[var(--color-accent)]"
                       />
-                      <span className="text-[12px] font-medium text-text">{definition.label}</span>
+                      <span className="text-[13px] font-medium text-text">{definition.label}</span>
                     </span>
-                    <span className="mt-1 block text-[10.5px] leading-relaxed text-muted">
+                    <span className="mt-1 block text-[11.5px] leading-relaxed text-muted">
                       {definition.description}
                     </span>
                   </label>
@@ -269,8 +269,8 @@ export function CompressPdfTool() {
           </Card>
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-[13px] font-semibold text-text">File preview</h2>
-              <span className="text-[11px] text-faint">First pages, rendered locally</span>
+              <h2 className="text-[14px] font-semibold text-text">File preview</h2>
+              <span className="text-[12px] text-faint">First pages, rendered locally</span>
             </div>
             <div className="mt-2 max-w-xl">
               <PdfThumbnailGrid
@@ -291,7 +291,7 @@ export function CompressPdfTool() {
               <Icon name="Minimize2" className="size-4" />
               Compress PDF
             </button>
-            <span className="text-[11px] text-faint">
+            <span className="text-[12px] text-faint">
               Compression runs locally; the source file is never changed.
             </span>
           </div>

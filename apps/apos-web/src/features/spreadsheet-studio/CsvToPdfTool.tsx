@@ -192,8 +192,8 @@ export function CsvToPdfTool() {
       aside={
         <>
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Table behavior</h2>
-            <ul className="mt-1.5 space-y-1 text-[11px] leading-relaxed text-muted">
+            <h2 className="text-[14px] font-semibold text-text">Table behavior</h2>
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>Quoted delimiters and embedded newlines are parsed.</li>
               <li>The first row can repeat as a header on every page.</li>
               <li>Formula-like text is displayed literally and never executed.</li>
@@ -201,10 +201,10 @@ export function CsvToPdfTool() {
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[13px] font-semibold text-text">
+            <h2 className="text-[14px] font-semibold text-text">
               Large tables
             </h2>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               Very wide or long tables may produce small text or truncated cells.
               APOS reports truncation and page-limit warnings instead of hiding
               them.
@@ -257,7 +257,7 @@ export function CsvToPdfTool() {
             inputLabel="Choose a CSV or TSV file"
           />
           {reading ? (
-            <p className="mt-2 text-[11.5px] text-muted">Reading and parsing the table…</p>
+            <p className="mt-2 text-[12.5px] text-muted">Reading and parsing the table…</p>
           ) : null}
         </ToolStep>
       ) : (
@@ -268,10 +268,10 @@ export function CsvToPdfTool() {
                 <Icon name="Table2" className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-medium text-text">
+                <p className="truncate text-[14px] font-medium text-text">
                   {selected.file.name}
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {parsed?.rows.length ?? 0} row(s) · {previewColumns} column(s) ·{" "}
                   {formatBytes(selected.file.size)}
                 </p>
@@ -284,7 +284,7 @@ export function CsvToPdfTool() {
               <button
                 type="button"
                 onClick={reset}
-                className="text-[11.5px] font-medium text-accent hover:underline"
+                className="text-[12.5px] font-medium text-accent hover:underline"
               >
                 Replace
               </button>
@@ -323,7 +323,7 @@ export function CsvToPdfTool() {
                   ]}
                 />
               </OptionField>
-              <label className="flex items-center gap-2 pt-6 text-[11.5px] text-text">
+              <label className="flex items-center gap-2 pt-6 text-[12.5px] text-text">
                 <input
                   type="checkbox"
                   checked={firstRowHeader}
@@ -341,13 +341,13 @@ export function CsvToPdfTool() {
           </ToolStep>
 
           <Card>
-            <h2 className="text-[13px] font-semibold text-text">Table preview</h2>
-            <p className="mt-0.5 text-[10.5px] text-faint">
+            <h2 className="text-[14px] font-semibold text-text">Table preview</h2>
+            <p className="mt-0.5 text-[11.5px] text-faint">
               First {previewRows.length} row(s) shown; the PDF includes all{" "}
               {parsed?.rows.length ?? 0} row(s).
             </p>
             <div className="mt-2 overflow-x-auto rounded-[7px] border border-border">
-              <table className="w-full min-w-[520px] border-collapse text-[10.5px]">
+              <table className="w-full min-w-[520px] border-collapse text-[11.5px]">
                 <tbody>
                   {previewRows.map((row, rowIndex) => (
                     <tr key={rowIndex} className={rowIndex === 0 && firstRowHeader ? "bg-surface-2 font-semibold" : ""}>
@@ -368,7 +368,7 @@ export function CsvToPdfTool() {
           </Card>
 
           <ConversionPrivacyDisclosure mode="browser">
-            <p className="mt-1.5 text-[10.5px] text-faint">
+            <p className="mt-1.5 text-[11.5px] text-faint">
               CSV rows are parsed and rendered in this tab. APOS does not upload
               the file or evaluate spreadsheet formulas.
             </p>
@@ -377,8 +377,8 @@ export function CsvToPdfTool() {
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[13px] font-medium text-text">Render table to PDF</p>
-                <p className="mt-0.5 text-[11.5px] text-muted">
+                <p className="text-[14px] font-medium text-text">Render table to PDF</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
                   {parsed?.rows.length ?? 0} rows · {previewColumns} columns ·{" "}
                   {orientation}
                 </p>
