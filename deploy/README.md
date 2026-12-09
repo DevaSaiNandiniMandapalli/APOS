@@ -1,9 +1,13 @@
-# APOS Phase 10 Deployment
+# APOS Deployment
 
-**Status:** Local production simulation passed. Public deployment to
-`apos.nxtgensec.org` is **not approved or performed**. The domain currently
-serves a different live APOS deployment (Next.js) and must not be overwritten
-without explicit approval, a backup and a rollback window.
+**Status:** The new browser-local APOS (this repository, `apps/apos-web`) is
+deployed to Cloudflare Workers at **https://apos.nxtgensec.org** (custom
+domain, assets-only Worker, config in `apps/apos-web/wrangler.jsonc`).
+Browser-local tools run fully on the live site. Server-dependent tools
+(Office conversions, OCR, PDF Inspector) require the local APOS API
+(`apps/apos-api`) on the visitor's own machine and say so honestly.
+The docker/nginx/VPS path below remains a documented option for hosting
+the backend publicly; it is not in use.
 
 ## Architecture
 

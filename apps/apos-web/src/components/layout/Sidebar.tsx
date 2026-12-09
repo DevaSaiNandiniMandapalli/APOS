@@ -77,13 +77,19 @@ export function Sidebar({
           className="flex min-w-0 items-center gap-2.5"
           aria-label="APOS home"
         >
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-text">
-            <span className="text-[13px] font-bold leading-none text-bg">A</span>
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-[#d42924]">
+            <svg viewBox="0 0 512 512" className="size-5" role="img" aria-label="apos logo">
+              <rect width="512" height="512" rx="112" fill="#d42924" />
+              <rect x="112" y="112" width="128" height="128" rx="26" fill="#ffffff" opacity="0.95" />
+              <rect x="272" y="112" width="128" height="128" rx="26" fill="#ffffff" opacity="0.6" />
+              <rect x="112" y="272" width="128" height="128" rx="26" fill="#ffffff" opacity="0.6" />
+              <rect x="272" y="272" width="128" height="128" rx="26" fill="#ffffff" opacity="0.95" />
+            </svg>
           </span>
           {!isCollapsed ? (
             <span className="min-w-0">
               <span className="block text-[15px] font-semibold leading-tight tracking-tight text-text">
-                APOS
+                apos<span className="text-[#e23b36]">.</span>
               </span>
               <span className="block truncate text-[10px] font-medium uppercase tracking-[0.1em] text-faint">
                 Office Suite
