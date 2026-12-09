@@ -5,25 +5,28 @@ import { Icon } from "@/components/ui/Icon";
 import { PROCESSING_LIMITS, formatBytes } from "@/core/engine/processing-limits";
 
 interface ToolShellProps {
-  title: string;
-  description: string;
-  icon: string;
+  title?: string;
+  description?: string;
+  icon?: string;
   children: ReactNode;
   aside?: ReactNode;
   status?: "available" | "conditional";
   mode?: "browser" | "local-service" | "hybrid";
   limits?: ReactNode;
+  /** Hide the title/description header for tools with their own hero. */
+  hideHeader?: boolean;
 }
 
 export function ToolShell({
   title,
   description,
-  icon,
+  icon = "FileText",
   children,
   aside,
   status = "available",
   mode = "browser",
   limits,
+  hideHeader = false,
 }: ToolShellProps) {
   const isLocalService = mode === "local-service";
   const isHybrid = mode === "hybrid";
@@ -46,33 +49,37 @@ export function ToolShell({
   return (
     <div className="mx-auto max-w-6xl">
       {/* Minimal header: red tool tile, one-line title, quiet meta row. */}
-      <div className="mb-4 flex items-center gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-accent text-accent-contrast">
-          <Icon name={icon} className="size-5" />
-        </span>
-        <div className="min-w-0">
-          <h1 className="truncate text-[22px] font-bold leading-tight tracking-tight text-text sm:text-[25px]">
-            {title}
-          </h1>
-          <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-faint">
-            {status !== "available" ? (
-              <>
-                <span className="inline-flex items-center gap-1">
-                  <span className="size-1.5 rounded-full bg-warning" aria-hidden="true" />
-                  Coming soon
-                </span>
+      {!hideHeader ? (
+        <>
+          <div className="mb-4 flex items-center gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-accent text-accent-contrast">
+              <Icon name={icon} className="size-5" />
+            </span>
+            <div className="min-w-0">
+              <h1 className="truncate text-[22px] font-bold leading-tight tracking-tight text-text sm:text-[25px]">
+                {title}
+              </h1>
+              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-faint">
+                {status !== "available" ? (
+                  <>
+                    <span className="inline-flex items-center gap-1">
+                      <span className="size-1.5 rounded-full bg-warning" aria-hidden="true" />
+                      Coming soon
+                    </span>
+                    <span aria-hidden="true">·</span>
+                  </>
+                ) : null}
+                <span>{processingLabel}</span>
                 <span aria-hidden="true">·</span>
-              </>
-            ) : null}
-            <span>{processingLabel}</span>
-            <span aria-hidden="true">·</span>
-            <span>{shortLimits}</span>
+                <span>{shortLimits}</span>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-      <p className="mb-3 max-w-3xl text-[14px] leading-relaxed text-muted">
-        {description}
-      </p>
+          <p className="mb-3 max-w-3xl text-[14px] leading-relaxed text-muted">
+            {description}
+          </p>
+        </>
+      ) : null}
 
       {/* Privacy line: quiet by default, full disclosure one click away. */}
       <details className="group mb-4 rounded-[9px] border border-border bg-surface-2/60 px-3 py-2 open:bg-surface-2">
