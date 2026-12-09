@@ -39,12 +39,20 @@ export interface ExtractImagesResult {
     imagesExtracted: number;
     duplicatesRemoved: number;
     unsupportedSkipped: number;
+    /** Tiny icons, strips and decorations below the minimum picture size. */
+    smallSkipped: number;
   };
 }
 
 /** Extraction guards: decompression bombs and runaway documents are refused. */
 const MAX_IMAGES = 400;
 const MAX_PIXELS_PER_IMAGE = 60_000_000; // 60 MP decoded guard
+/**
+ * Minimum extracted picture size, in pixels on each side. Objects smaller
+ * than this are icons, bullets, separator strips and other decorations,
+ * not pictures the user wants.
+ */
+const MIN_PICTURE_SIDE = 48;
 const MAX_MASK_PIXELS = 60_000_000;
 
 interface ImageObject {
@@ -439,21 +447,36 @@ export async function extractPdfImages(
     );
   }
 
+  // Only real pictures are extracted: tiny icons, bullets and decoration
+  // strips below the minimum size are skipped and reported honestly.
+  const pictures = images.filter(
+    (image) => image.width >= MIN_PICTURE_SIDE && image.height >= MIN_PICTURE_SIDE,
+  );
+  const smallSkipped = images.length - pictures.length;
+  if (pictures.length === 0) {
+    throw new ConversionError(
+      "no-images",
+      smallSkipped > 0
+        ? "This PDF contains no real pictures — only tiny icons and decoration graphics (smaller than 48 px), which are not extracted."
+        : "This PDF contains no embedded raster images to extract. It may be pure text and vector graphics.",
+    );
+  }
+
   const warnings = new Set<string>();
   const files: ExtractedImageFile[] = [];
   const seen = new Set<string>();
   let duplicatesRemoved = 0;
   let extracted = 0;
 
-  for (let index = 0; index < images.length; index += 1) {
+  for (let index = 0; index < pictures.length; index += 1) {
     if (signal?.aborted) {
       throw new ConversionError("cancelled", "Image extraction was cancelled.");
     }
-    const image = images[index];
+    const image = pictures[index];
     onProgress?.({
       phase: "processing",
-      percent: 6 + Math.round((index / images.length) * 84),
-      message: `Extracting image ${index + 1} of ${images.length}…`,
+      percent: 6 + Math.round((index / pictures.length) * 84),
+      message: `Extracting image ${index + 1} of ${pictures.length}…`,
     });
 
     try {
@@ -591,6 +614,12 @@ export async function extractPdfImages(
     message: "Image extraction complete.",
   });
 
+  if (smallSkipped > 0) {
+    warnings.add(
+      `${smallSkipped} tiny graphic${smallSkipped === 1 ? "" : "s"} below ${MIN_PICTURE_SIDE} px (icons and decorations) ${smallSkipped === 1 ? "was" : "were"} not extracted.`,
+    );
+  }
+
   return {
     files,
     archive: {
@@ -605,6 +634,7 @@ export async function extractPdfImages(
       imagesExtracted: extracted,
       duplicatesRemoved,
       unsupportedSkipped: unsupported,
+      smallSkipped,
     },
   };
 }

@@ -69,14 +69,47 @@ export const COMPRESSION_MODES: Record<
   },
 };
 
+/**
+ * Internal escalation settings. "ultra" is never exposed in the UI; the
+ * compressor only reaches it when the requested mode cannot reach the
+ * promised reduction floor.
+ */
+type InternalMode = CompressionMode | "ultra";
+
+const INTERNAL_SETTINGS: Record<
+  InternalMode,
+  (typeof COMPRESSION_MODES)[CompressionMode]
+> = {
+  ...COMPRESSION_MODES,
+  ultra: {
+    label: "Ultra compression",
+    description:
+      "Strongest pass: images above 12 KB are re-encoded at quality 0.5 and downscaled above 1200 px.",
+    quality: 0.5,
+    maxDimension: 1200,
+    minBytes: 12 * 1024,
+    minPixels: 40_000,
+    optimizeImages: true,
+  },
+};
+
+/** Minimum size reduction (%) the compressor promises before escalating. */
+const REDUCTION_FLOOR_PERCENT = 10;
+
 interface ImageCandidate {
   ref: PDFRef;
   dict: PDFDict;
   bytes: Uint8Array;
   width: number;
   height: number;
-  /** "jpeg" re-encodes an existing JPEG; "flate" converts lossless pixels to JPEG. */
-  kind: "jpeg" | "flate";
+  /**
+   * "jpeg" re-encodes an existing JPEG; "jpeg-chain" inflates a
+   * zlib-wrapped JPEG ([/FlateDecode, /DCTDecode]) first; "flate" converts
+   * lossless pixels to JPEG.
+   */
+  kind: "jpeg" | "jpeg-chain" | "flate";
+  /** Chain Decode array [1 0 …]: channels are stored inverted. */
+  invert: boolean;
   /** Flate images: 3 = DeviceRGB, 1 = DeviceGray. */
   components: number;
 }
@@ -121,7 +154,7 @@ export function collectImageCandidates(document: PDFDocument): ImageCandidate[] 
     const bits = dict.lookupMaybe(PDFName.of("BitsPerComponent"), PDFNumber);
     if (!bits || bits.asNumber() !== 8) continue;
 
-    if (hasAnyKey(dict, ["SMask", "Mask", "Decode", "ImageMask", "Alternates"])) {
+    if (hasAnyKey(dict, ["SMask", "Mask", "ImageMask", "Alternates"])) {
       continue;
     }
 
@@ -129,21 +162,83 @@ export function collectImageCandidates(document: PDFDocument): ImageCandidate[] 
     const colorSpaceName =
       colorSpace instanceof PDFName ? colorSpace.asString() : null;
 
-    const filter = dict.lookup(PDFName.of("Filter"));
-    const filterName = filter instanceof PDFName ? filter.asString() : null;
+    const filterObj = dict.lookup(PDFName.of("Filter"));
+    const filters =
+      filterObj instanceof PDFArray
+        ? filterObj
+            .asArray()
+            .map((entry) =>
+              entry instanceof PDFName ? entry.asString() : null,
+            )
+        : filterObj instanceof PDFName
+          ? [filterObj.asString()]
+          : [];
     const contents = object.getContents();
     if (contents.length === 0) continue;
 
-    if (filterName === "/DCTDecode" && colorSpaceName === "/DeviceRGB") {
-      candidates.push({ ref, dict, bytes: contents, width, height, kind: "jpeg", components: 3 });
+    // [/FlateDecode, /DCTDecode] chain: the JPEG bytes are zlib-wrapped.
+    // Safe when the Flate stage has no Predictor and the Decode array is
+    // absent or a uniform mapping (applied before re-encoding).
+    if (
+      filters.length === 2 &&
+      filters[0] === "/FlateDecode" &&
+      filters[1] === "/DCTDecode" &&
+      (colorSpaceName === "/DeviceRGB" || colorSpaceName === "/DeviceGray")
+    ) {
+      const parms = dict.lookup(PDFName.of("DecodeParms"));
+      if (parms instanceof PDFArray && parms.size() > 0) {
+        const flateParms = dict.context.lookup(parms.get(0));
+        const predictor =
+          flateParms instanceof PDFDict
+            ? flateParms.lookupMaybe(PDFName.of("Predictor"), PDFNumber)
+                ?.asNumber() ?? 1
+            : Number.POSITIVE_INFINITY;
+        if (predictor > 1) continue;
+      } else if (parms != null) {
+        continue;
+      }
+
+      const decode = dict.lookup(PDFName.of("Decode"));
+      let invert = false;
+      if (decode != null) {
+        if (!(decode instanceof PDFArray) || decode.size() % 2 !== 0) continue;
+        const values = decode
+          .asArray()
+          .map((value) =>
+            value instanceof PDFNumber ? value.asNumber() : NaN,
+          );
+        if (values.some((value) => !Number.isFinite(value))) continue;
+        const pairs: Array<[number, number]> = [];
+        for (let index = 0; index < values.length; index += 2) {
+          pairs.push([values[index], values[index + 1]]);
+        }
+        if (pairs.every(([lo, hi]) => lo === 1 && hi === 0)) invert = true;
+        else if (!pairs.every(([lo, hi]) => lo === 0 && hi === 1)) continue;
+      }
+
+      candidates.push({
+        ref,
+        dict,
+        bytes: contents,
+        width,
+        height,
+        kind: "jpeg-chain",
+        invert,
+        components: colorSpaceName === "/DeviceRGB" ? 3 : 1,
+      });
       continue;
     }
 
-    if (filterName === "/FlateDecode" && dict.has(PDFName.of("DecodeParms"))) {
+    if (filters.length === 1 && filters[0] === "/DCTDecode" && colorSpaceName === "/DeviceRGB") {
+      candidates.push({ ref, dict, bytes: contents, width, height, kind: "jpeg", invert: false, components: 3 });
+      continue;
+    }
+
+    if (filters.length === 1 && filters[0] === "/FlateDecode" && dict.has(PDFName.of("DecodeParms"))) {
       // Predictors change the pixel layout; refuse rather than guess.
       continue;
     }
-    if (filterName === "/FlateDecode" && (colorSpaceName === "/DeviceRGB" || colorSpaceName === "/DeviceGray")) {
+    if (filters.length === 1 && filters[0] === "/FlateDecode" && (colorSpaceName === "/DeviceRGB" || colorSpaceName === "/DeviceGray")) {
       candidates.push({
         ref,
         dict,
@@ -151,6 +246,7 @@ export function collectImageCandidates(document: PDFDocument): ImageCandidate[] 
         width,
         height,
         kind: "flate",
+        invert: false,
         components: colorSpaceName === "/DeviceRGB" ? 3 : 1,
       });
     }
@@ -204,9 +300,9 @@ async function renderToJpeg(
 
 async function recompressCandidate(
   candidate: ImageCandidate,
-  mode: CompressionMode,
+  mode: InternalMode,
 ): Promise<{ bytes: Uint8Array; width: number; height: number } | null> {
-  const settings = COMPRESSION_MODES[mode];
+  const settings = INTERNAL_SETTINGS[mode];
   if (!settings.optimizeImages) return null;
   // Tiny icons, thumbnails and already-small images are left alone.
   if (candidate.bytes.byteLength < settings.minBytes) return null;
@@ -236,6 +332,57 @@ async function recompressCandidate(
         // Do not replace an image unless the result is meaningfully smaller.
         if (result.bytes.length >= candidate.bytes.length * 0.95) return null;
         return result;
+      } finally {
+        bitmap.close();
+      }
+    }
+
+    // zlib-wrapped JPEG chain: inflate to the raw JPEG bytes, decode,
+    // undo a [1 0 …] Decode mapping, then re-encode.
+    if (candidate.kind === "jpeg-chain") {
+      const jpeg = await inflateFlate(candidate.bytes);
+      if (jpeg.length < 4 || jpeg[0] !== 0xff || jpeg[1] !== 0xd8) return null;
+      const blob = new Blob([jpeg as BlobPart], { type: "image/jpeg" });
+      const bitmap = await createImageBitmap(blob, {
+        imageOrientation: "none",
+        premultiplyAlpha: "none",
+        colorSpaceConversion: "none",
+      });
+      try {
+        let source: ImageBitmap | ImageData = bitmap;
+        if (candidate.invert) {
+          const canvas = new OffscreenCanvas(
+            candidate.width,
+            candidate.height,
+          );
+          const context = canvas.getContext("2d");
+          if (!context) return null;
+          context.drawImage(bitmap, 0, 0);
+          const imageData = context.getImageData(
+            0,
+            0,
+            candidate.width,
+            candidate.height,
+          );
+          const pixels = imageData.data;
+          for (let index = 0; index < pixels.length; index += 4) {
+            pixels[index] = 255 - pixels[index];
+            pixels[index + 1] = 255 - pixels[index + 1];
+            pixels[index + 2] = 255 - pixels[index + 2];
+          }
+          source = imageData;
+        }
+        const scaled = await renderToJpeg(
+          source,
+          candidate.width,
+          candidate.height,
+          settings,
+        );
+        if (!scaled) return null;
+        // Compare against the unwrapped JPEG: that is what a passthrough
+        // would store, so the re-encode must beat it.
+        if (scaled.bytes.length >= jpeg.length * 0.95) return null;
+        return scaled;
       } finally {
         bitmap.close();
       }
@@ -292,6 +439,7 @@ function installCompressedImage(
   candidate.dict.set(PDFName.of("ColorSpace"), PDFName.of("DeviceRGB"));
   candidate.dict.set(PDFName.of("BitsPerComponent"), PDFNumber.of(8));
   candidate.dict.delete(PDFName.of("DecodeParms"));
+  candidate.dict.delete(PDFName.of("Decode"));
   document.context.assign(
     candidate.ref,
     PDFRawStream.of(candidate.dict, replacement.bytes),
@@ -445,13 +593,13 @@ async function validateCompressedOutput(
   }
 }
 
-export async function compressPdf(
+async function runCompressionPass(
   input: PdfBytesInput,
-  options: CompressionOptions,
+  mode: InternalMode,
   onProgress?: ProgressListener,
 ): Promise<ProcessingResult> {
   const started = Date.now();
-  const settings = COMPRESSION_MODES[options.mode];
+  const settings = INTERNAL_SETTINGS[mode];
   if (!settings) {
     throw new ProcessingError("invalid-options", "Choose a valid compression mode.");
   }
@@ -486,7 +634,7 @@ export async function compressPdf(
         total: candidates.length,
         message: `Checking embedded image ${index + 1} of ${candidates.length}.`,
       });
-      const replacement = await recompressCandidate(candidates[index], options.mode);
+      const replacement = await recompressCandidate(candidates[index], mode);
       if (replacement) {
         installCompressedImage(document, candidates[index], replacement);
         imagesOptimized += 1;
@@ -535,7 +683,7 @@ export async function compressPdf(
       },
     ],
     summary: {
-      mode: options.mode,
+      mode,
       modeLabel: settings.label,
       originalBytes,
       outputBytes,
@@ -552,4 +700,42 @@ export async function compressPdf(
       imageOptimization: settings.optimizeImages,
     },
   };
+}
+
+/**
+ * Compress with a reduction guarantee: when the requested pass cannot reach
+ * the promised floor, the engine escalates to stronger passes and keeps the
+ * smallest verified output. PDFs without optimizable images may still fall
+ * short of the floor; the honest numbers are always reported.
+ */
+export async function compressPdf(
+  input: PdfBytesInput,
+  options: CompressionOptions,
+  onProgress?: ProgressListener,
+): Promise<ProcessingResult> {
+  const reduction = (result: ProcessingResult): number =>
+    typeof result.summary?.percentReduction === "number"
+      ? result.summary.percentReduction
+      : 0;
+
+  let best = await runCompressionPass(input, options.mode, onProgress);
+
+  const ladder: InternalMode[] = [];
+  if (options.mode !== "high") ladder.push("high");
+  ladder.push("ultra");
+
+  for (const mode of ladder) {
+    if (reduction(best) >= REDUCTION_FLOOR_PERCENT) break;
+    onProgress?.({
+      phase: "processing",
+      percent: 50,
+      current: 0,
+      total: 0,
+      message: "Trying a stronger compression pass for a smaller result.",
+    });
+    const next = await runCompressionPass(input, mode, onProgress);
+    if (reduction(next) > reduction(best)) best = next;
+  }
+
+  return best;
 }

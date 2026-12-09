@@ -90,8 +90,9 @@ export function CompressPdfTool() {
       limits={
         <>
           Up to {formatBytes(PROCESSING_LIMITS.maxFileBytes)} and{" "}
-          {PROCESSING_LIMITS.maxPagesPerFile} pages. Images are re-encoded only
-          when the result is at least 5% smaller; nothing is rasterized.
+          {PROCESSING_LIMITS.maxPagesPerFile} pages. The engine targets at
+          least 10% reduction and automatically runs stronger passes when the
+          first one falls short.
         </>
       }
     >
@@ -114,7 +115,8 @@ export function CompressPdfTool() {
                       : "Compression result"}
                 </h2>
                 <p className="mt-0.5 text-[12.5px] text-muted">
-                  {COMPRESSION_MODES[mode].label} · {durationMs} ms ·{" "}
+                  {String(summary?.modeLabel ?? COMPRESSION_MODES[mode].label)} ·{" "}
+                  {durationMs} ms ·{" "}
                   {imagesOptimized} image{imagesOptimized === 1 ? "" : "s"} optimized
                   {imagesSkipped > 0 ? `, ${imagesSkipped} skipped` : ""}
                   {imagesDeduplicated > 0
