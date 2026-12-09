@@ -141,7 +141,7 @@ function _routeFor(kind: IntelKind): Route {
     case "ooxml-excel":
     case "ooxml-powerpoint":
     case "ooxml-unknown":
-      return { tool: "Office to PDF", toolId: "office-to-pdf", settings: "Default rendering via the local APOS service.", route: "local-service" };
+      return { tool: "Office to PDF", toolId: "office-to-pdf", settings: "Default rendering via the APOS online conversion service.", route: "local-service" };
     case "png":
     case "jpeg":
     case "gif":
@@ -265,7 +265,7 @@ export function buildBatchPlan(files: BatchFileIntel[]): BatchIntelPlan {
     if (file.verdict === "error") continue;
     const label =
       file.route === "local-service"
-        ? "Local APOS service"
+        ? "APOS online conversion service"
         : file.recommendedTool;
     routeCounts.set(label, (routeCounts.get(label) ?? 0) + 1);
   }
@@ -280,7 +280,7 @@ export function buildBatchPlan(files: BatchFileIntel[]): BatchIntelPlan {
   const office = files.filter((file) => file.route === "local-service");
   if (office.length && office.length < files.length) {
     advice.push(
-      `${office.length} file(s) need the local APOS service (Office conversions); the rest stay in this browser tab.`,
+      `${office.length} file(s) need the APOS online conversion service (Office conversions); the rest stay in this browser tab.`,
     );
   }
   const mixed =

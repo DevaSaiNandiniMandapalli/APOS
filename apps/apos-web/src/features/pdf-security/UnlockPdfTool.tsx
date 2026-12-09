@@ -167,7 +167,7 @@ export function UnlockPdfTool() {
         <ToolStep
           step={1}
           title="Choose an encrypted PDF"
-          description="The file stays on this computer and is processed by the local APOS service."
+          description="The file is uploaded to and processed by the APOS online conversion service."
         >
           <ConversionDropzone
             accept=".pdf,application/pdf"

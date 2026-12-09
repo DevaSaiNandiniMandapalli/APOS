@@ -39,6 +39,7 @@ export function CompressPdfTool() {
   const noReduction = outputBytes >= originalBytes;
   const imagesOptimized = Number(summary?.imagesOptimized ?? 0);
   const imagesSkipped = Number(summary?.imagesSkipped ?? 0);
+  const imagesDeduplicated = Number(summary?.imagesDeduplicated ?? 0);
 
   const selectedDimensions = useMemo(() => {
     if (!selected || selected.dimensions.length === 0) return "—";
@@ -102,7 +103,9 @@ export function CompressPdfTool() {
             <h2 className="text-[14px] font-semibold text-text">What can change</h2>
             <ul className="mt-1.5 space-y-1 text-[12.5px] leading-relaxed text-muted">
               <li>Structural object streams are rewritten.</li>
-              <li>Large DeviceRGB JPEG photos may be downsampled and re-encoded.</li>
+              <li>Identical duplicate images are removed; every page still shows them.</li>
+              <li>Large JPEG photos may be downsampled and re-encoded.</li>
+              <li>Lossless Flate images may be converted to JPEG.</li>
               <li>CMYK, masked, indexed and unsupported images are skipped.</li>
               <li>Text, fonts, page size, forms, links and annotations are preserved.</li>
               <li>Existing digital signatures are invalidated by compression.</li>
@@ -141,6 +144,9 @@ export function CompressPdfTool() {
                   {COMPRESSION_MODES[mode].label} · {durationMs} ms ·{" "}
                   {imagesOptimized} image{imagesOptimized === 1 ? "" : "s"} optimized
                   {imagesSkipped > 0 ? `, ${imagesSkipped} skipped` : ""}
+                  {imagesDeduplicated > 0
+                    ? `, ${imagesDeduplicated} duplicate${imagesDeduplicated === 1 ? "" : "s"} removed`
+                    : ""}
                 </p>
               </div>
               <Badge tone={noReduction ? "warning" : "success"}>
@@ -230,7 +236,7 @@ export function CompressPdfTool() {
               <div>
                 <h2 className="text-[14px] font-semibold text-text">Compression mode</h2>
                 <p className="mt-0.5 text-[12.5px] text-muted">
-                  Stronger modes process only large, safely supported JPEG photos.
+                  An image is replaced only when the re-encoded copy is at least 5% smaller; otherwise the original pixels stay.
                 </p>
               </div>
               <Badge tone="neutral">{mode === "balanced" ? "Recommended" : mode === "high" ? "Smaller file" : "High quality"}</Badge>
@@ -286,7 +292,7 @@ export function CompressPdfTool() {
               type="button"
               onClick={() => void compress()}
               disabled={running}
-              className={buttonClasses("primary", "md")}
+              className={buttonClasses("primary", "lg", "min-w-[220px]")}
             >
               <Icon name="Minimize2" className="size-4" />
               Compress PDF

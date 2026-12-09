@@ -66,7 +66,7 @@ const HELP_TEXT = [
   "",
   "Attach one or more files, then type the command. Conversions run in your",
   "browser where possible; Office and PDF-to-Office conversions use the local",
-  "APOS service on this computer (loopback, disclosed per run).",
+  "APOS online conversion service (disclosed per run).",
 ].join("\n");
 
 function downloadOutputs(outputs: ChatOutputFile[]): ChatOutput[] {
@@ -212,7 +212,7 @@ export function ChatConvertTool() {
         <>
           A rule-based command parser runs in this browser tab - not a generative
           AI model. Unsupported requests are refused honestly. Office and
-          PDF-to-Office conversions are processed by the local APOS service on
+          PDF-to-Office conversions are processed by the APOS online conversion service on
           this computer.
         </>
       }
@@ -331,7 +331,7 @@ export function ChatConvertTool() {
                       {message.serviceUsed ? (
                         <p className="mt-1.5 flex items-center gap-1 text-[11.5px] text-muted">
                           <Icon name="ShieldCheck" className="size-3" />
-                          Processed by the local APOS service on this computer (loopback upload).
+                          Processed by the APOS online conversion service (uploaded, disclosed per run).
                         </p>
                       ) : null}
                     </>
@@ -440,7 +440,7 @@ export function ChatConvertTool() {
           disabled={running}
           title="Drop files for the chat"
           hint="PDF, Word, Excel, PowerPoint, images, TXT, Markdown, HTML"
-          note="Files stay in this browser tab unless a command explicitly uses the local APOS service."
+          note="Files stay in this browser tab unless a command explicitly uses the APOS online conversion service."
           icon="Upload"
           inputLabel="Choose files for the chat"
         />

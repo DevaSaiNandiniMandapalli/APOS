@@ -18,15 +18,21 @@ import {
   type PdfImageFormat,
   type PdfToImagesResult,
 } from "@/core/conversion/pdf-to-images";
+import {
+  extractPdfImages,
+  type ExtractImagesResult,
+} from "@/core/conversion/extract-pdf-images";
 import type { ConversionProgress, ConversionOutput } from "@/core/conversion/conversion-types";
 import { formatBytes } from "@/core/engine/processing-limits";
 import { parseRangeList } from "@/core/pdf/page-ranges";
 import { inspectSelectedPdf, type SelectedPdf } from "@/core/pdf/selected-pdf";
 
 type Dpi = 96 | 150 | 300;
+type ExtractMode = "pages" | "embedded";
 
 export function PdfToImagesTool() {
   const [selected, setSelected] = useState<SelectedPdf | null>(null);
+  const [mode, setMode] = useState<ExtractMode>("pages");
   const [pages, setPages] = useState<Set<number>>(new Set());
   const [range, setRange] = useState("1");
   const [format, setFormat] = useState<PdfImageFormat>("png");
@@ -39,7 +45,7 @@ export function PdfToImagesTool() {
   const [selectionError, setSelectionError] = useState<ConversionError | null>(
     null,
   );
-  const [result, setResult] = useState<PdfToImagesResult | null>(null);
+  const [result, setResult] = useState<PdfToImagesResult | ExtractImagesResult | null>(null);
   const [previews, setPreviews] = useState<
     Array<{ name: string; url: string; pageNumber: number }>
   >([]);
@@ -144,7 +150,7 @@ export function PdfToImagesTool() {
 
   const handleExport = async () => {
     if (!selected) return;
-    if (pages.size === 0) {
+    if (mode === "pages" && pages.size === 0) {
       setSelectionError(
         new ConversionError("no-pages", "Select at least one page to export."),
       );
@@ -161,24 +167,35 @@ export function PdfToImagesTool() {
     abortRef.current = controller;
     try {
       const orderedPages = [...pages].sort((a, b) => a - b);
-      const next = await renderPdfToImages(
-        selected.file,
-        {
-          pages: orderedPages,
-          format,
-          dpi,
-          quality: quality / 100,
-          baseName: selected.name,
-        },
-        { signal: controller.signal, onProgress: setProgress },
-      );
+      const next: PdfToImagesResult | ExtractImagesResult =
+        mode === "embedded"
+          ? await extractPdfImages(
+              selected.file,
+              { baseName: selected.name },
+              { signal: controller.signal, onProgress: setProgress },
+            )
+          : await renderPdfToImages(
+              selected.file,
+              {
+                pages: orderedPages,
+                format,
+                dpi,
+                quality: quality / 100,
+                baseName: selected.name,
+              },
+              { signal: controller.signal, onProgress: setProgress },
+            );
       const urls: string[] = [];
-      const nextPreviews = next.files.slice(0, 12).map((file) => {
+      const nextPreviews = next.files.slice(0, 12).map((file, fileIndex) => {
         const url = URL.createObjectURL(
           new Blob([file.bytes as BlobPart], { type: file.mimeType }),
         );
         urls.push(url);
-        return { name: file.name, url, pageNumber: file.pageNumber };
+        return {
+          name: file.name,
+          url,
+          pageNumber: "pageNumber" in file ? file.pageNumber : fileIndex + 1,
+        };
       });
       previewUrlsRef.current = urls;
       setPreviews(nextPreviews);
@@ -227,7 +244,7 @@ export function PdfToImagesTool() {
   return (
     <ToolShell
       title="PDF to Images"
-      description="Render selected PDF pages to PNG or JPEG at your chosen resolution, then download individually or as a ZIP."
+      description="Extract only the embedded pictures from a PDF, or render selected pages to PNG/JPEG. Download individually or as a ZIP."
       icon="Image"
       mode="browser"
       limits={
@@ -239,12 +256,13 @@ export function PdfToImagesTool() {
       }
       aside={
         <Card>
-          <h2 className="text-[14px] font-semibold text-text">Render rules</h2>
+          <h2 className="text-[14px] font-semibold text-text">Rules</h2>
           <ul className="mt-2 space-y-1.5 text-[12.5px] leading-relaxed text-muted">
-            <li>PDF.js renders in a Web Worker; the file never uploads.</li>
-            <li>PNG is lossless; JPEG uses the quality slider.</li>
-            <li>Resolution is 96, 150 or 300 DPI.</li>
-            <li>Large pages are scaled down to stay within canvas limits.</li>
+            <li>Embedded mode extracts only the images stored in the PDF.</li>
+            <li>JPEG images keep their original bytes; lossless images become PNG.</li>
+            <li>Transparency masks are baked into PNG alpha when decodable.</li>
+            <li>Unsupported encodings (JPEG 2000, CCITT fax) are skipped and reported.</li>
+            <li>Page mode renders with PDF.js in a Web Worker; the file never uploads.</li>
             <li>Password-protected PDFs are rejected clearly.</li>
           </ul>
         </Card>
@@ -255,16 +273,30 @@ export function PdfToImagesTool() {
           <ConversionDownload
             output={output}
             onReset={handleReset}
-            title={`${result?.files.length ?? 0} page images are ready`}
+            title={
+              mode === "embedded"
+                ? `${result?.files.length ?? 0} embedded images are ready`
+                : `${result?.files.length ?? 0} page images are ready`
+            }
           />
           <ConversionSummary
-            summary={{
-              pagesExported: result?.files.length ?? 0,
-              format: format.toUpperCase(),
-              dpi,
-              jpegQuality: format === "jpeg" ? `${quality}%` : "N/A",
-              archive: result?.archive.name,
-            }}
+            summary={
+              mode === "embedded" && result && "summary" in result
+                ? {
+                    imagesFound: result.summary.imagesFound,
+                    imagesExtracted: result.summary.imagesExtracted,
+                    duplicatesRemoved: result.summary.duplicatesRemoved,
+                    unsupportedSkipped: result.summary.unsupportedSkipped,
+                    archive: result.archive.name,
+                  }
+                : {
+                    pagesExported: result?.files.length ?? 0,
+                    format: format.toUpperCase(),
+                    dpi,
+                    jpegQuality: format === "jpeg" ? `${quality}%` : "N/A",
+                    archive: result?.archive.name,
+                  }
+            }
           />
           <ConversionWarnings
             warnings={(result?.warnings ?? []).map((message, index) => ({
@@ -324,9 +356,47 @@ export function PdfToImagesTool() {
             <>
               <ToolStep
                 step={2}
-                title="Choose pages"
-                description="Click thumbnails or enter a range. Output order always follows page order."
+                title={mode === "embedded" ? "Choose what to extract" : "Choose pages"}
+                description={
+                  mode === "embedded"
+                    ? "Only the pictures stored inside the PDF are extracted. JPEGs keep their original bytes; lossless images become PNG."
+                    : "Click thumbnails or enter a range. Output order always follows page order."
+                }
               >
+                <OptionField label="Extraction mode">
+                  <SegmentedOptions
+                    label="Extraction mode"
+                    value={mode}
+                    onChange={(value) => {
+                      resetResult();
+                      setMode(value as ExtractMode);
+                    }}
+                    options={[
+                      {
+                        value: "pages",
+                        label: "Whole pages",
+                        hint: "Render each selected page as an image",
+                      },
+                      {
+                        value: "embedded",
+                        label: "Embedded images only",
+                        hint: "Beta · Pulls out the pictures stored in the PDF",
+                      },
+                    ]}
+                  />
+                </OptionField>
+
+                {mode === "embedded" ? (
+                  <div className="mt-3">
+                    <ConversionNote>
+                      Embedded extraction reads the image objects inside the PDF
+                      — logos, photos and graphics — and ignores page text and
+                      layout. Images are extracted in document order; identical
+                      copies are removed.
+                    </ConversionNote>
+                  </div>
+                ) : (
+                <>
                 <div className="flex flex-wrap items-end gap-2">
                   <label className="min-w-0 flex-1">
                     <span className="text-[12.5px] font-medium text-text">
@@ -405,8 +475,11 @@ export function PdfToImagesTool() {
                     </ConversionNote>
                   </div>
                 )}
+                </>
+                )}
               </ToolStep>
 
+              {mode === "pages" ? (
               <Card>
                 <OptionField label="Image format">
                   <SegmentedOptions
@@ -460,12 +533,13 @@ export function PdfToImagesTool() {
                   </ConversionNote>
                 </div>
               </Card>
+              ) : null}
 
               <Card>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="text-[14px] font-medium text-text">
-                      Render selected pages
+                      {mode === "embedded" ? "Extract embedded images" : "Render selected pages"}
                     </p>
                     <p className="mt-0.5 text-[12.5px] text-muted">
                       Individual image downloads and a ZIP are produced.
@@ -474,11 +548,17 @@ export function PdfToImagesTool() {
                   <button
                     type="button"
                     onClick={() => void handleExport()}
-                    disabled={running || pages.size === 0 || loadingFile}
+                    disabled={
+                      running ||
+                      loadingFile ||
+                      (mode === "pages" && pages.size === 0)
+                    }
                     className={buttonClasses("primary", "md")}
                   >
                     <Icon name="Image" className="size-4" />
-                    Export {pages.size || ""} image{pages.size === 1 ? "" : "s"}
+                    {mode === "embedded"
+                      ? "Extract images"
+                      : `Export ${pages.size || ""} image${pages.size === 1 ? "" : "s"}`}
                   </button>
                 </div>
               </Card>

@@ -265,7 +265,7 @@ export function BatchConvertTool() {
             <h2 className="text-[14px] font-semibold text-text">Per-file modes</h2>
             <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               Images and text are converted in this tab. Office files are sent
-              only to the local APOS service on this computer. No external
+              only to the APOS online conversion service. No external
               conversion API or shell command is used.
             </p>
           </Card>
@@ -336,7 +336,7 @@ export function BatchConvertTool() {
             disabled={adding || running}
             title="Drop files for batch conversion"
             hint={`Up to ${BATCH_LIMITS.maxFiles} files / 200 MB · per-file status`}
-            note="Office files use the local APOS service; other formats stay in this browser."
+            note="Office files use the APOS online conversion service; other formats stay in this browser."
             icon="Workflow"
             inputLabel="Choose files for batch conversion"
           />

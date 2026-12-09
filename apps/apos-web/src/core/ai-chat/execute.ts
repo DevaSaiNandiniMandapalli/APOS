@@ -3,7 +3,7 @@
  *
  * Runs a parsed ChatIntent against the real APOS processing cores (the same
  * code paths the individual tool pages use): browser-local PDF/image cores
- * where possible, the local APOS service for Office and PDF->Office
+ * where possible, the APOS online conversion service for Office and PDF->Office
  * conversions. Nothing is simulated; failures surface as honest errors.
  */
 
@@ -48,7 +48,7 @@ export interface ChatRunResult {
   outputs: ChatOutputFile[];
   warnings: string[];
   summary: string;
-  /** True when any part of the run used the local APOS service (loopback). */
+  /** True when any part of the run used the APOS online conversion service. */
   serviceUsed: boolean;
 }
 
@@ -181,7 +181,7 @@ async function runConvertToPdf(files: File[]): Promise<ChatRunResult> {
     operation: "Convert to PDF",
     outputs,
     warnings,
-    summary: `${outputs.length} PDF${outputs.length === 1 ? "" : "s"} created${serviceUsed ? " (Office files rendered on the local APOS service)" : " locally in your browser"}.`,
+    summary: `${outputs.length} PDF${outputs.length === 1 ? "" : "s"} created${serviceUsed ? " (Office files rendered on the APOS online conversion service)" : " locally in your browser"}.`,
     serviceUsed,
   };
 }
@@ -254,7 +254,7 @@ async function runConvertFromPdf(
     operation: `PDF to ${target.toUpperCase()}`,
     outputs,
     warnings,
-    summary: `${outputs.length} ${target.toUpperCase()} file${outputs.length === 1 ? "" : "s"} produced on the local APOS service (files were sent to the loopback service on this computer).`,
+    summary: `${outputs.length} ${target.toUpperCase()} file${outputs.length === 1 ? "" : "s"} produced on the APOS online conversion service (files were sent to the APOS online conversion service).`,
     serviceUsed: true,
   };
 }

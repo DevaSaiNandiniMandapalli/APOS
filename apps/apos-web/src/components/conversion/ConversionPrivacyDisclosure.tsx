@@ -33,11 +33,11 @@ export function ConversionPrivacyDisclosure({
         />
         <div className="min-w-0 flex-1">
           <h2 className="text-[14px] font-semibold text-text">
-            {local ? "Local APOS service processing" : "Browser-local processing"}
+            {local ? "APOS online service processing" : "Browser-local processing"}
           </h2>
           <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
             {local
-              ? "The selected file is sent to the APOS service running on this computer at 127.0.0.1:8000. It is not sent to an external server or online converter. The service writes the file to an isolated temporary job directory and deletes it after download or when the ten-minute token expires."
+              ? "The selected file is uploaded over an encrypted connection to the APOS conversion service. It is not sent to any external or third-party converter. The service writes the file to an isolated temporary job directory and deletes it after download or when the ten-minute token expires."
               : "The selected file remains inside this browser tab. No document bytes are sent to a server. Output is created locally and downloaded directly."}
           </p>
           {children}
@@ -54,8 +54,9 @@ export function ConversionPrivacyDisclosure({
                 className="mt-0.5 size-4 accent-[var(--color-accent)]"
               />
               <span className="text-[12.5px] leading-relaxed text-muted">
-                I understand this conversion uses the local APOS service on this
-                computer.
+                I understand this conversion uploads the file to the APOS
+                online conversion service, which processes it temporarily and
+                deletes it afterwards.
               </span>
             </label>
           ) : null}

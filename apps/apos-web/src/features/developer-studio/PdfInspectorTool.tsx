@@ -144,7 +144,7 @@ export function PdfInspectorTool() {
   return (
     <ToolShell
       title="PDF Inspector"
-      description="Inspect PDF structure, fonts, images, forms, attachments and encryption with the local APOS service — without dumping document text."
+      description="Inspect PDF structure, fonts, images, forms, attachments and encryption with the APOS online conversion service — without dumping document text."
       icon="FileSearch"
       mode="local-service"
       limits={
@@ -238,14 +238,14 @@ export function PdfInspectorTool() {
         <ToolStep
           step={1}
           title="Choose a PDF"
-          description="The PDF is inspected by pypdf inside the local APOS service on this computer."
+          description="The PDF is inspected by pypdf inside the APOS online conversion service."
         >
           <ConversionDropzone
             accept=".pdf,application/pdf"
             onFiles={(files) => void addFile(files)}
             disabled={running}
             title="Drop a PDF to inspect"
-            hint="PDF only · local APOS service"
+            hint="PDF only · APOS online conversion service"
             note="Structural metadata only; no document text is returned."
             icon="FileSearch"
             inputLabel="Choose a PDF to inspect"

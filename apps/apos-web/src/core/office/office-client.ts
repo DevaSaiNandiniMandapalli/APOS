@@ -4,7 +4,7 @@ import {
 } from "@/core/conversion/conversion-errors";
 import { CONVERSION_LIMITS } from "@/core/conversion/conversion-limits";
 import { safeDownloadName } from "@/core/conversion/download";
-import { localApiUrl } from "@/lib/service-base";
+import { serviceApiUrl } from "@/lib/service-base";
 import type {
   OfficeProgress,
   OfficeResult,
@@ -43,14 +43,14 @@ function apiError(payload: unknown): ConversionError {
     };
     return new ConversionError(
       record.code ?? "office-render-failed",
-      record.message ?? "The local APOS service rejected the document.",
+      record.message ?? "The APOS online conversion service rejected the document.",
       undefined,
       Array.isArray(record.warnings) ? record.warnings : [],
     );
   }
   return new ConversionError(
     "office-render-failed",
-    "The local APOS service returned an unexpected response.",
+    "The APOS online conversion service returned an unexpected response.",
   );
 }
 
@@ -103,7 +103,7 @@ export async function renderOfficeOnLocalService(
       resolve(result);
     };
 
-    xhr.open("POST", localApiUrl(ENDPOINTS[target]), true);
+    xhr.open("POST", serviceApiUrl(ENDPOINTS[target]), true);
     xhr.timeout = (CONVERSION_LIMITS.localServiceTimeoutSeconds + 60) * 1000;
     xhr.setRequestHeader("Accept", "application/json");
 
@@ -112,14 +112,14 @@ export async function renderOfficeOnLocalService(
       onProgress?.({
         phase: "uploading",
         percent: Math.min(60, 4 + Math.round((event.loaded / event.total) * 56)),
-        message: "Sending the document to the local APOS service on this computer.",
+        message: "Sending the document to the APOS online conversion service.",
       });
     };
     xhr.upload.onload = () => {
       onProgress?.({
         phase: "processing",
         percent: 65,
-        message: "The local APOS service is rendering the document.",
+        message: "The APOS online conversion service is rendering the document.",
       });
     };
     xhr.onerror = () =>
@@ -152,7 +152,7 @@ export async function renderOfficeOnLocalService(
           fail(
             new ConversionError(
               "office-render-failed",
-              "The local APOS service rejected the document.",
+              "The APOS online conversion service rejected the document.",
               `HTTP ${xhr.status}`,
             ),
           );
@@ -166,7 +166,7 @@ export async function renderOfficeOnLocalService(
         fail(
           new ConversionError(
             "office-render-failed",
-            "The local APOS service returned unreadable data.",
+            "The APOS online conversion service returned unreadable data.",
           ),
         );
         return;
@@ -176,7 +176,7 @@ export async function renderOfficeOnLocalService(
         percent: 88,
         message: "Downloading the rendered PDF from the local service.",
       });
-      fetch(localApiUrl(payload.downloadUrl), { signal, cache: "no-store" })
+      fetch(serviceApiUrl(payload.downloadUrl), { signal, cache: "no-store" })
         .then(async (response) => {
           if (!response.ok) throw apiError(await response.json().catch(() => null));
           const blob = await response.blob();

@@ -88,8 +88,13 @@ export function Sidebar({
           </span>
           {!isCollapsed ? (
             <span className="min-w-0">
-              <span className="block text-[16px] font-semibold leading-tight tracking-tight text-text">
-                apos<span className="text-[#e23b36]">.</span>
+              <span className="flex items-center gap-1.5">
+                <span className="text-[16px] font-semibold leading-tight tracking-tight text-text">
+                  apos<span className="text-[#e23b36]">.</span>
+                </span>
+                <span className="rounded-[4px] border border-accent/40 bg-accent-soft/50 px-1 py-px text-[9px] font-semibold uppercase tracking-[0.08em] text-accent">
+                  Beta
+                </span>
               </span>
               <span className="block truncate text-[11px] font-medium uppercase tracking-[0.1em] text-faint">
                 Office Suite

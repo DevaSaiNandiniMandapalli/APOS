@@ -12,7 +12,7 @@ import {
   CONVERSION_LIMITS,
 } from "./conversion-limits";
 import { safeDownloadName } from "./download";
-import { localApiUrl } from "@/lib/service-base";
+import { serviceApiUrl } from "@/lib/service-base";
 
 const ENDPOINTS: Record<
   "pdf-to-word" | "pdf-to-excel" | "pdf-to-powerpoint" | "office-to-pdf",
@@ -75,7 +75,7 @@ export async function fetchConversionCapabilities(
 ): Promise<ConversionCapabilities> {
   let response: Response;
   try {
-    response = await fetch(localApiUrl("/api/convert/capabilities"), {
+    response = await fetch(serviceApiUrl("/api/convert/capabilities"), {
       signal,
       cache: "no-store",
     });
@@ -132,7 +132,7 @@ export async function convertOnLocalService(
   onProgress?.({
     phase: "preparing",
     percent: 2,
-    message: "Preparing the upload to the local APOS service…",
+    message: "Preparing the upload to the APOS online conversion service…",
   });
 
   return new Promise<LocalServiceResult>((resolve, reject) => {
@@ -156,7 +156,7 @@ export async function convertOnLocalService(
       resolve(result);
     };
 
-    xhr.open("POST", localApiUrl(ENDPOINTS[target]), true);
+    xhr.open("POST", serviceApiUrl(ENDPOINTS[target]), true);
     xhr.timeout = (CONVERSION_LIMITS.localServiceTimeoutSeconds + 60) * 1000;
     xhr.setRequestHeader("Accept", "application/json");
 
@@ -166,14 +166,14 @@ export async function convertOnLocalService(
       onProgress?.({
         phase: "uploading",
         percent: Math.min(60, percent),
-        message: "Sending the file to the local APOS service on this computer…",
+        message: "Sending the file to the APOS online conversion service…",
       });
     };
     xhr.upload.onload = () => {
       onProgress?.({
         phase: "processing",
         percent: 65,
-        message: "The local APOS service is converting the document…",
+        message: "The APOS online conversion service is converting the document…",
       });
     };
 
@@ -233,7 +233,7 @@ export async function convertOnLocalService(
         message: "Downloading the converted file from the local service…",
       });
 
-      fetch(localApiUrl(payload.downloadUrl), { signal, cache: "no-store" })
+      fetch(serviceApiUrl(payload.downloadUrl), { signal, cache: "no-store" })
         .then(async (response) => {
           if (!response.ok) {
             let body: unknown = null;
