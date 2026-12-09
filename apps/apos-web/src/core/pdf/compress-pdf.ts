@@ -38,9 +38,9 @@ export const COMPRESSION_MODES: Record<
   }
 > = {
   low: {
-    label: "Low compression / high quality",
+    label: "Less compression",
     description:
-      "Structural rewrite plus duplicate-image removal only. Every image keeps its original encoding and pixels, so quality is untouched.",
+      "High quality, less compression. Structural cleanup and duplicate-image removal only — image quality stays untouched.",
     quality: 0.95,
     maxDimension: 3000,
     minBytes: Number.POSITIVE_INFINITY,
@@ -50,7 +50,7 @@ export const COMPRESSION_MODES: Record<
   balanced: {
     label: "Recommended compression",
     description:
-      "Re-encodes sizeable JPEG and lossless image data at quality 0.82, downscales only photos wider or taller than 2200 px, and removes duplicate images. Text, fonts, forms and annotations are never rasterized.",
+      "Good quality, good compression. Sizeable JPEG and lossless images are re-encoded at quality 0.82; photos above 2200 px are downscaled. Text, fonts and forms are never touched.",
     quality: 0.82,
     maxDimension: 2200,
     minBytes: 64 * 1024,
@@ -58,9 +58,9 @@ export const COMPRESSION_MODES: Record<
     optimizeImages: true,
   },
   high: {
-    label: "High compression / smaller file",
+    label: "Extreme compression",
     description:
-      "Stronger re-encoding at quality 0.65 for images above 24 KB, downscales above 1500 px, and removes duplicate images. Text and vector content stay intact; tiny icons and already-optimized images are skipped.",
+      "Less quality, high compression. Images above 24 KB are re-encoded at quality 0.65 and downscaled above 1500 px. Text and vector content stay intact.",
     quality: 0.65,
     maxDimension: 1500,
     minBytes: 24 * 1024,

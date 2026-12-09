@@ -1,16 +1,15 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
 import { buttonClasses } from "@/components/ui/Button";
-import { ToolShell, ToolStep } from "@/components/processing/ToolShell";
+import { ToolShell } from "@/components/processing/ToolShell";
 import { PdfDropzone } from "@/components/files/PdfDropzone";
 import { PdfThumbnailGrid } from "@/components/pdf-preview/PdfThumbnailGrid";
 import { DownloadPanel } from "@/components/downloads/DownloadPanel";
 import { ProcessingProgressPanel } from "@/components/processing/ProcessingProgressPanel";
 import { ToolErrorPanel } from "@/components/processing/ToolErrorPanel";
 import { ConversionErrorPanel } from "@/components/conversion/ConversionError";
-import { ConversionPrivacyDisclosure } from "@/components/conversion/ConversionPrivacyDisclosure";
 import { usePdfJob } from "@/core/engine/usePdfJob";
 import { toConversionError } from "@/core/conversion/conversion-errors";
 import { PROCESSING_LIMITS, formatBytes } from "@/core/engine/processing-limits";
@@ -19,8 +18,6 @@ import {
   COMPRESSION_MODES,
   type CompressionMode,
 } from "@/core/pdf/compress-pdf";
-
-const MODE_ORDER: CompressionMode[] = ["low", "balanced", "high"];
 
 export function CompressPdfTool() {
   const [selected, setSelected] = useState<SelectedPdf | null>(null);
@@ -40,14 +37,6 @@ export function CompressPdfTool() {
   const imagesOptimized = Number(summary?.imagesOptimized ?? 0);
   const imagesSkipped = Number(summary?.imagesSkipped ?? 0);
   const imagesDeduplicated = Number(summary?.imagesDeduplicated ?? 0);
-
-  const selectedDimensions = useMemo(() => {
-    if (!selected || selected.dimensions.length === 0) return "—";
-    const first = selected.dimensions[0];
-    return selected.dimensions.length === 1
-      ? first
-      : `${first} + ${selected.dimensions.length - 1} more`;
-  }, [selected]);
 
   const addFile = async (files: File[]) => {
     const file = files[0];
@@ -82,43 +71,27 @@ export function CompressPdfTool() {
     }
   };
 
+  const modeCards: Array<{
+    id: CompressionMode;
+    title: string;
+    subtitle: string;
+  }> = [
+    { id: "high", title: "Extreme compression", subtitle: "Less quality, high compression" },
+    { id: "balanced", title: "Recommended compression", subtitle: "Good quality, good compression" },
+    { id: "low", title: "Less compression", subtitle: "High quality, less compression" },
+  ];
+
   return (
     <ToolShell
       title="Compress PDF"
-      description="Reduce PDF size with a structural rewrite and conservative JPEG downsampling. The result is measured honestly, including when the output grows."
+      description="Reduce PDF size while keeping text, fonts and forms intact. The result is measured honestly, including when the output grows."
       icon="Minimize2"
       mode="browser"
       limits={
         <>
           Up to {formatBytes(PROCESSING_LIMITS.maxFileBytes)} and{" "}
           {PROCESSING_LIMITS.maxPagesPerFile} pages. Images are re-encoded only
-          when safely supported; text, fonts, forms and annotations are not
-          rasterized.
-        </>
-      }
-      aside={
-        <>
-          <ConversionPrivacyDisclosure mode="browser" />
-          <Card>
-            <h2 className="text-[14px] font-semibold text-text">What can change</h2>
-            <ul className="mt-1.5 space-y-1 text-[12.5px] leading-relaxed text-muted">
-              <li>Structural object streams are rewritten.</li>
-              <li>Identical duplicate images are removed; every page still shows them.</li>
-              <li>Large JPEG photos may be downsampled and re-encoded.</li>
-              <li>Lossless Flate images may be converted to JPEG.</li>
-              <li>CMYK, masked, indexed and unsupported images are skipped.</li>
-              <li>Text, fonts, page size, forms, links and annotations are preserved.</li>
-              <li>Existing digital signatures are invalidated by compression.</li>
-              <li>Output size is measured; no reduction is guaranteed.</li>
-            </ul>
-          </Card>
-          <Card className="border-warning/30 bg-warning-soft/40">
-            <h2 className="text-[14px] font-semibold text-text">Honest result</h2>
-            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
-              Already-compressed or small PDFs can grow after a rewrite. APOS
-              reports the real bytes and warns you instead of claiming success.
-            </p>
-          </Card>
+          when the result is at least 5% smaller; nothing is rasterized.
         </>
       }
     >
@@ -187,122 +160,117 @@ export function CompressPdfTool() {
             title="Compressed PDF is ready"
           />
         </div>
-      ) : null}
-      {fileError ? <ConversionErrorPanel error={fileError} /> : null}
-      {error ? <ToolErrorPanel error={error} /> : null}
-      {running && progress ? (
-        <ProcessingProgressPanel progress={progress} onCancel={cancel} />
-      ) : null}
-
-      {!selected ? (
-        <ToolStep
-          step={1}
-          title="Choose a PDF to compress"
-          description="The file is read locally. No upload is required."
-        >
-          <PdfDropzone
-            onFiles={(files) => void addFile(files)}
-            disabled={loadingFile || running}
-            title="Drop a PDF to compress"
-            hint="Choose a PDF from your device"
-          />
-          {loadingFile ? <p className="mt-2 text-[12.5px] text-muted">Reading PDF.</p> : null}
-        </ToolStep>
       ) : (
-        <>
-          <Card>
-            <div className="flex flex-wrap items-start gap-3">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-[8px] border border-border bg-surface-2 text-muted">
-                <Icon name="FileText" className="size-4" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-[14px] font-medium text-text">{selected.name}</p>
-                <p className="mt-0.5 text-[12.5px] text-muted">
-                  {formatBytes(selected.size)} · {selected.pageCount} pages · {selectedDimensions} · PDF {selected.pdfVersion}
-                </p>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+          {/* Left: soft preview zone with the file card */}
+          <div className="flex min-h-[380px] items-center justify-center rounded-[14px] border border-accent/15 bg-accent-soft/40 p-5 sm:min-h-[460px]">
+            {!selected ? (
+              <div className="w-full max-w-md">
+                <PdfDropzone
+                  onFiles={(files) => void addFile(files)}
+                  disabled={loadingFile || running}
+                  title="Drop a PDF to compress"
+                  hint="Choose a PDF from your device"
+                />
+                {loadingFile ? (
+                  <p className="mt-2 text-center text-[12.5px] text-muted">Reading PDF.</p>
+                ) : null}
               </div>
-              <button
-                type="button"
-                onClick={clearAll}
-                disabled={running}
-                className={buttonClasses("ghost", "sm", "h-8 px-2 text-[12.5px]")}
-              >
-                Replace file
-              </button>
-            </div>
-          </Card>
-          <Card>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="text-[14px] font-semibold text-text">Compression mode</h2>
-                <p className="mt-0.5 text-[12.5px] text-muted">
-                  An image is replaced only when the re-encoded copy is at least 5% smaller; otherwise the original pixels stay.
+            ) : (
+              <div className="flex flex-col items-center">
+                <div className="w-52 overflow-hidden rounded-[10px] border border-border bg-surface shadow-[var(--shadow-sm)]">
+                  <PdfThumbnailGrid
+                    file={selected.file}
+                    maxPages={1}
+                    compact
+                    label="First page preview"
+                  />
+                </div>
+                <p className="mt-2.5 max-w-[240px] truncate text-[13px] font-medium text-text">
+                  {selected.name}
                 </p>
+                <p className="text-[12px] text-faint">
+                  {formatBytes(selected.size)} · {selected.pageCount} page
+                  {selected.pageCount === 1 ? "" : "s"}
+                </p>
+                <button
+                  type="button"
+                  onClick={clearAll}
+                  disabled={running}
+                  className={buttonClasses("ghost", "sm", "mt-2")}
+                >
+                  Replace file
+                </button>
               </div>
-              <Badge tone="neutral">{mode === "balanced" ? "Recommended" : mode === "high" ? "Smaller file" : "High quality"}</Badge>
-            </div>
-            <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-              {MODE_ORDER.map((item) => {
-                const definition = COMPRESSION_MODES[item];
-                const active = mode === item;
+            )}
+          </div>
+
+          {/* Right: settings + big action button */}
+          <div className="flex flex-col">
+            <h2 className="text-[16px] font-semibold text-text">Compression level</h2>
+            <div className="mt-3 space-y-2.5">
+              {modeCards.map((card) => {
+                const active = mode === card.id;
                 return (
                   <label
-                    key={item}
+                    key={card.id}
                     className={
-                      "cursor-pointer rounded-[8px] border px-3 py-2.5 " +
-                      (active ? "border-accent bg-accent-soft/40" : "border-border bg-surface-2")
+                      "flex cursor-pointer items-start gap-3 rounded-[10px] border px-3.5 py-3 transition-colors " +
+                      (active
+                        ? "border-accent bg-accent-soft/30"
+                        : "border-border bg-surface hover:border-border-strong")
                     }
                   >
-                    <span className="flex items-center gap-2">
-                      <input
-                        type="radio"
-                        name="compression-mode"
-                        value={item}
-                        checked={active}
-                        disabled={running}
-                        onChange={() => setMode(item)}
-                        className="size-4 accent-[var(--color-accent)]"
-                      />
-                      <span className="text-[13px] font-medium text-text">{definition.label}</span>
-                    </span>
-                    <span className="mt-1 block text-[11.5px] leading-relaxed text-muted">
-                      {definition.description}
+                    <input
+                      type="radio"
+                      name="compression-mode"
+                      value={card.id}
+                      checked={active}
+                      disabled={running}
+                      onChange={() => setMode(card.id)}
+                      className="mt-0.5 size-4 shrink-0 accent-[var(--color-accent)]"
+                    />
+                    <span className="min-w-0">
+                      <span className="block text-[14px] font-semibold text-text">
+                        {card.title}
+                      </span>
+                      <span className="mt-0.5 block text-[12.5px] leading-relaxed text-muted">
+                        {card.subtitle}
+                      </span>
                     </span>
                   </label>
                 );
               })}
             </div>
-          </Card>
-          <Card>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-[14px] font-semibold text-text">File preview</h2>
-              <span className="text-[12px] text-faint">First pages, rendered locally</span>
-            </div>
-            <div className="mt-2 max-w-xl">
-              <PdfThumbnailGrid
-                file={selected.file}
-                maxPages={6}
-                compact
-                label="First pages"
-              />
-            </div>
-          </Card>
-          <div className="flex flex-wrap items-center gap-2">
+            <p className="mt-2.5 text-[12px] leading-relaxed text-faint">
+              {COMPRESSION_MODES[mode].description}
+            </p>
+
             <button
               type="button"
               onClick={() => void compress()}
-              disabled={running}
-              className={buttonClasses("primary", "lg", "min-w-[220px]")}
+              disabled={running || !selected}
+              className={buttonClasses(
+                "primary",
+                "lg",
+                "mt-auto flex h-14 w-full justify-center rounded-[10px] text-[17px] font-semibold",
+              )}
             >
-              <Icon name="Minimize2" className="size-4" />
+              <Icon name="Minimize2" className="size-5" />
               Compress PDF
+              <Icon name="ArrowRight" className="size-4 opacity-90" />
             </button>
-            <span className="text-[12px] text-faint">
-              Compression runs locally; the source file is never changed.
-            </span>
+            <p className="mt-2 text-center text-[11.5px] text-faint">
+              Runs in this browser tab; the source file is never uploaded or changed.
+            </p>
           </div>
-        </>
+        </div>
       )}
+      {fileError ? <ConversionErrorPanel error={fileError} /> : null}
+      {error ? <ToolErrorPanel error={error} /> : null}
+      {running && progress ? (
+        <ProcessingProgressPanel progress={progress} onCancel={cancel} />
+      ) : null}
     </ToolShell>
   );
 }
