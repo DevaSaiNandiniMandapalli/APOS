@@ -1,0 +1,1839 @@
+{
+  "generatedAt": "2026-11-23T06:26:32.634Z",
+  "total": 305,
+  "passed": 304,
+  "failed": 0,
+  "skipped": 1,
+  "results": [
+    {
+      "group": "Repositories",
+      "name": "OffPDF: clone exists",
+      "status": "pass",
+      "detail": "acquisitions/offpdf"
+    },
+    {
+      "group": "Repositories",
+      "name": "OffPDF: Git history preserved",
+      "status": "pass",
+      "detail": ".git directory present"
+    },
+    {
+      "group": "Repositories",
+      "name": "OffPDF: origin URL",
+      "status": "pass",
+      "detail": "https://github.com/McanKul/offpdf.git"
+    },
+    {
+      "group": "Repositories",
+      "name": "OffPDF: HEAD recorded",
+      "status": "pass",
+      "detail": "51cb4c4 2026-10-25 Merge Windows release test-link fix into main"
+    },
+    {
+      "group": "Repositories",
+      "name": "OffPDF: LICENSE preserved",
+      "status": "pass",
+      "detail": "LICENSE"
+    },
+    {
+      "group": "Repositories",
+      "name": "OffPDF: README preserved",
+      "status": "pass",
+      "detail": "README.md"
+    },
+    {
+      "group": "Repositories",
+      "name": "OffPDF: tracked source unchanged",
+      "status": "pass",
+      "detail": "no content diff against HEAD"
+    },
+    {
+      "group": "Repositories",
+      "name": "OffPDF: dependencies installed",
+      "status": "pass",
+      "detail": "node_modules"
+    },
+    {
+      "group": "Repositories",
+      "name": "S-PDF: clone exists",
+      "status": "pass",
+      "detail": "acquisitions/s-pdf"
+    },
+    {
+      "group": "Repositories",
+      "name": "S-PDF: Git history preserved",
+      "status": "pass",
+      "detail": ".git directory present"
+    },
+    {
+      "group": "Repositories",
+      "name": "S-PDF: origin URL",
+      "status": "pass",
+      "detail": "https://github.com/KibouAkari/S-PDF.git"
+    },
+    {
+      "group": "Repositories",
+      "name": "S-PDF: HEAD recorded",
+      "status": "pass",
+      "detail": "30624b5 2026-11-11 Merge pull request #27 from KibouAkari/fix/vercel-converter-reliability-2026-11"
+    },
+    {
+      "group": "Repositories",
+      "name": "S-PDF: LICENSE preserved",
+      "status": "pass",
+      "detail": "LICENSE"
+    },
+    {
+      "group": "Repositories",
+      "name": "S-PDF: README preserved",
+      "status": "pass",
+      "detail": "README.md"
+    },
+    {
+      "group": "Repositories",
+      "name": "S-PDF: tracked source unchanged",
+      "status": "pass",
+      "detail": "no content diff against HEAD"
+    },
+    {
+      "group": "Repositories",
+      "name": "S-PDF: dependencies installed",
+      "status": "pass",
+      "detail": "node_modules"
+    },
+    {
+      "group": "Repositories",
+      "name": "PDF Master: clone exists",
+      "status": "pass",
+      "detail": "acquisitions/pdf-master"
+    },
+    {
+      "group": "Repositories",
+      "name": "PDF Master: Git history preserved",
+      "status": "pass",
+      "detail": ".git directory present"
+    },
+    {
+      "group": "Repositories",
+      "name": "PDF Master: origin URL",
+      "status": "pass",
+      "detail": "https://github.com/theamir29/pdf-master.git"
+    },
+    {
+      "group": "Repositories",
+      "name": "PDF Master: HEAD recorded",
+      "status": "pass",
+      "detail": "2f30324 2026-08-29 Remove the offline badge from the sidebar"
+    },
+    {
+      "group": "Repositories",
+      "name": "PDF Master: LICENSE preserved",
+      "status": "pass",
+      "detail": "LICENSE"
+    },
+    {
+      "group": "Repositories",
+      "name": "PDF Master: README preserved",
+      "status": "pass",
+      "detail": "README.md"
+    },
+    {
+      "group": "Repositories",
+      "name": "PDF Master: tracked source unchanged",
+      "status": "pass",
+      "detail": "no content diff against HEAD"
+    },
+    {
+      "group": "Repositories",
+      "name": "PDF Master: dependencies installed",
+      "status": "pass",
+      "detail": ".venv"
+    },
+    {
+      "group": "Repositories",
+      "name": "Parchment: clone exists",
+      "status": "pass",
+      "detail": "acquisitions/parchment"
+    },
+    {
+      "group": "Repositories",
+      "name": "Parchment: Git history preserved",
+      "status": "pass",
+      "detail": ".git directory present"
+    },
+    {
+      "group": "Repositories",
+      "name": "Parchment: origin URL",
+      "status": "pass",
+      "detail": "https://github.com/dannycranmer/parchment.git"
+    },
+    {
+      "group": "Repositories",
+      "name": "Parchment: HEAD recorded",
+      "status": "pass",
+      "detail": "ef3f023 2026-03-26 seo: add 4 AI tool pages to sitemap (ai-summarize, ai-ocr, ai-translate, ai-redact) — 19→23 URLs"
+    },
+    {
+      "group": "Repositories",
+      "name": "Parchment: LICENSE preserved",
+      "status": "pass",
+      "detail": "LICENSE"
+    },
+    {
+      "group": "Repositories",
+      "name": "Parchment: README preserved",
+      "status": "pass",
+      "detail": "README.md"
+    },
+    {
+      "group": "Repositories",
+      "name": "Parchment: tracked source unchanged",
+      "status": "pass",
+      "detail": "no content diff against HEAD"
+    },
+    {
+      "group": "Repositories",
+      "name": "Parchment: dependencies installed",
+      "status": "skip",
+      "detail": "no package manager; static files only"
+    },
+    {
+      "group": "Repositories",
+      "name": "PDF Toolkit: clone exists",
+      "status": "pass",
+      "detail": "acquisitions/pdf-toolkit"
+    },
+    {
+      "group": "Repositories",
+      "name": "PDF Toolkit: Git history preserved",
+      "status": "pass",
+      "detail": ".git directory present"
+    },
+    {
+      "group": "Repositories",
+      "name": "PDF Toolkit: origin URL",
+      "status": "pass",
+      "detail": "https://github.com/DavidMarsanic/pdf-toolkit.git"
+    },
+    {
+      "group": "Repositories",
+      "name": "PDF Toolkit: HEAD recorded",
+      "status": "pass",
+      "detail": "b21aee4 2026-08-22 Rename securexe.json to brightencode.json"
+    },
+    {
+      "group": "Repositories",
+      "name": "PDF Toolkit: LICENSE preserved",
+      "status": "pass",
+      "detail": "LICENSE"
+    },
+    {
+      "group": "Repositories",
+      "name": "PDF Toolkit: README preserved",
+      "status": "pass",
+      "detail": "README.md"
+    },
+    {
+      "group": "Repositories",
+      "name": "PDF Toolkit: tracked source unchanged",
+      "status": "pass",
+      "detail": "no content diff against HEAD"
+    },
+    {
+      "group": "Repositories",
+      "name": "PDF Toolkit: dependencies installed",
+      "status": "pass",
+      "detail": "bin/pdf-toolkit.exe"
+    },
+    {
+      "group": "Live services",
+      "name": "APOS web: HTTP reachable",
+      "status": "pass",
+      "detail": "200 in 218 ms"
+    },
+    {
+      "group": "Live services",
+      "name": "APOS API: HTTP reachable",
+      "status": "pass",
+      "detail": "200 in 5 ms"
+    },
+    {
+      "group": "Live services",
+      "name": "S-PDF web: HTTP reachable",
+      "status": "pass",
+      "detail": "200 in 4 ms"
+    },
+    {
+      "group": "Live services",
+      "name": "S-PDF API: HTTP reachable",
+      "status": "pass",
+      "detail": "200 in 5 ms"
+    },
+    {
+      "group": "Live services",
+      "name": "S-PDF converter: HTTP reachable",
+      "status": "pass",
+      "detail": "200 in 15 ms"
+    },
+    {
+      "group": "Live services",
+      "name": "Parchment: HTTP reachable",
+      "status": "pass",
+      "detail": "200 in 8 ms"
+    },
+    {
+      "group": "Live services",
+      "name": "PDF Master: HTTP reachable",
+      "status": "pass",
+      "detail": "200 in 18 ms"
+    },
+    {
+      "group": "Live services",
+      "name": "PDF Toolkit: HTTP reachable",
+      "status": "pass",
+      "detail": "200 in 2 ms"
+    },
+    {
+      "group": "Live services",
+      "name": "OffPDF frontend: HTTP reachable",
+      "status": "pass",
+      "detail": "200 in 16 ms"
+    },
+    {
+      "group": "APOS API and status",
+      "name": "APOS API health",
+      "status": "pass",
+      "detail": "{\"status\":\"ok\",\"service\":\"apos-api\",\"version\":\"0.3.0\"}"
+    },
+    {
+      "group": "APOS API and status",
+      "name": "APOS status registry found",
+      "status": "pass",
+      "detail": "generatedAt 2026-11-23T06:26:30.063Z"
+    },
+    {
+      "group": "APOS API and status",
+      "name": "APOS launcher heartbeat",
+      "status": "pass",
+      "detail": "true"
+    },
+    {
+      "group": "APOS API and status",
+      "name": "APOS status has 9 processes",
+      "status": "pass",
+      "detail": "9 process(es)"
+    },
+    {
+      "group": "APOS API and status",
+      "name": "APOS status reports all processes running",
+      "status": "pass",
+      "detail": "9/9"
+    },
+    {
+      "group": "APOS product baseline",
+      "name": "43 APOS tools in directory",
+      "status": "pass",
+      "detail": "43 tool entries"
+    },
+    {
+      "group": "APOS product baseline",
+      "name": "15 APOS studios in directory",
+      "status": "pass",
+      "detail": "15 studio entries"
+    },
+    {
+      "group": "APOS product baseline",
+      "name": "Forty tested APOS tools are available",
+      "status": "pass",
+      "detail": "40 available / 1 conditional / 2 planned"
+    },
+    {
+      "group": "APOS product baseline",
+      "name": "Office to PDF remains conditional",
+      "status": "pass",
+      "detail": "LibreOffice is absent; the tool is not marked available"
+    },
+    {
+      "group": "APOS product baseline",
+      "name": "Tool availability total is consistent",
+      "status": "pass",
+      "detail": "40 available + 1 conditional + 2 planned"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_1_ACQUISITION_REPORT.md",
+      "status": "pass",
+      "detail": "8501 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "REPOSITORY_INVENTORY.md",
+      "status": "pass",
+      "detail": "4700 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "LICENSE_AUDIT.md",
+      "status": "pass",
+      "detail": "7873 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "DEPENDENCY_AUDIT.md",
+      "status": "pass",
+      "detail": "8029 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "LOCAL_SETUP_GUIDE.md",
+      "status": "pass",
+      "detail": "6737 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "DEVELOPMENT_COMMANDS.md",
+      "status": "pass",
+      "detail": "5809 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "ARCHITECTURE_OVERVIEW.md",
+      "status": "pass",
+      "detail": "9812 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "RESPONSIVE_TEST_REPORT.md",
+      "status": "pass",
+      "detail": "5049 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_FUNCTIONALITY_TEST_REPORT.md",
+      "status": "pass",
+      "detail": "6070 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_1_COMPLETION_REPORT.md",
+      "status": "pass",
+      "detail": "7690 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_2_TOOL_INTELLIGENCE_REPORT.md",
+      "status": "pass",
+      "detail": "15601 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "APOS_43_TOOL_SOURCE_MAPPING.md",
+      "status": "pass",
+      "detail": "24811 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_TOOLKIT_ENGINE_ANALYSIS.md",
+      "status": "pass",
+      "detail": "8552 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PARCHMENT_BROWSER_ENGINE_ANALYSIS.md",
+      "status": "pass",
+      "detail": "9024 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "OFFPDF_RUST_ENGINE_ANALYSIS.md",
+      "status": "pass",
+      "detail": "8307 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "AGPL_DEPENDENCY_IMPACT_REPORT.md",
+      "status": "pass",
+      "detail": "7556 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "LICENSE_COMPATIBILITY_MATRIX.md",
+      "status": "pass",
+      "detail": "8364 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PROCESSING_ENGINE_COMPARISON.md",
+      "status": "pass",
+      "detail": "7291 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "APOS_NATIVE_ARCHITECTURE_PROPOSAL.md",
+      "status": "pass",
+      "detail": "9714 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "APOS_INTEGRATION_ROADMAP.md",
+      "status": "pass",
+      "detail": "7388 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_2_COMPLETION_REPORT.md",
+      "status": "pass",
+      "detail": "7733 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_3_IMPLEMENTATION_REPORT.md",
+      "status": "pass",
+      "detail": "5211 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "APOS_NATIVE_ENGINE_DOCUMENTATION.md",
+      "status": "pass",
+      "detail": "7730 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "APOS_ENGINE_ADAPTER_REFERENCE.md",
+      "status": "pass",
+      "detail": "4655 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "APOS_FIRST_SIX_TOOLS_REPORT.md",
+      "status": "pass",
+      "detail": "6188 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "APOS_PDF_SECURITY_REPORT.md",
+      "status": "pass",
+      "detail": "5289 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "APOS_PERFORMANCE_REPORT.md",
+      "status": "pass",
+      "detail": "4154 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "APOS_PHASE_3_TEST_REPORT.md",
+      "status": "pass",
+      "detail": "6023 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "APOS_RESPONSIVE_VERIFICATION.md",
+      "status": "pass",
+      "detail": "3499 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_3_COMPLETION_REPORT.md",
+      "status": "pass",
+      "detail": "5047 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_4_IMPLEMENTATION_REPORT.md",
+      "status": "pass",
+      "detail": "11424 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_TO_WORD_ENGINE.md",
+      "status": "pass",
+      "detail": "5940 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_TO_EXCEL_ENGINE.md",
+      "status": "pass",
+      "detail": "4254 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_TO_POWERPOINT_ENGINE.md",
+      "status": "pass",
+      "detail": "4897 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_IMAGE_CONVERSION_ENGINE.md",
+      "status": "pass",
+      "detail": "4740 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "OFFICE_TO_PDF_ENGINE.md",
+      "status": "pass",
+      "detail": "5030 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "MARKDOWN_TO_PDF_ENGINE.md",
+      "status": "pass",
+      "detail": "4887 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "CONVERSION_LICENSE_AUDIT.md",
+      "status": "pass",
+      "detail": "5863 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "CONVERSION_SECURITY_REPORT.md",
+      "status": "pass",
+      "detail": "8703 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "CONVERSION_TEST_REPORT.md",
+      "status": "pass",
+      "detail": "8820 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "CONVERSION_RESPONSIVE_REPORT.md",
+      "status": "pass",
+      "detail": "3976 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_4_COMPLETION_REPORT.md",
+      "status": "pass",
+      "detail": "7344 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_5_IMPLEMENTATION_REPORT.md",
+      "status": "pass",
+      "detail": "9760 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_TEXT_EDITOR_ENGINE.md",
+      "status": "pass",
+      "detail": "7164 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_WATERMARK_ENGINE.md",
+      "status": "pass",
+      "detail": "5015 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_PAGE_NUMBERING_ENGINE.md",
+      "status": "pass",
+      "detail": "4586 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_PAGE_REORDER_ENGINE.md",
+      "status": "pass",
+      "detail": "4335 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_NUP_LAYOUT_ENGINE.md",
+      "status": "pass",
+      "detail": "4304 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_CROP_ENGINE.md",
+      "status": "pass",
+      "detail": "4452 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_EDITOR_SECURITY_REPORT.md",
+      "status": "pass",
+      "detail": "5479 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_EDITOR_PERFORMANCE_REPORT.md",
+      "status": "pass",
+      "detail": "4722 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_5_TEST_REPORT.md",
+      "status": "pass",
+      "detail": "7105 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_5_RESPONSIVE_REPORT.md",
+      "status": "pass",
+      "detail": "3900 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_5_COMPLETION_REPORT.md",
+      "status": "pass",
+      "detail": "6721 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_6_IMPLEMENTATION_REPORT.md",
+      "status": "pass",
+      "detail": "7486 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_PROTECTION_ENGINE.md",
+      "status": "pass",
+      "detail": "4164 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_UNLOCK_ENGINE.md",
+      "status": "pass",
+      "detail": "3568 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_DIGITAL_SIGNATURE_ENGINE.md",
+      "status": "pass",
+      "detail": "5765 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_REPAIR_ENGINE.md",
+      "status": "pass",
+      "detail": "3225 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_OPTIMIZATION_ENGINE.md",
+      "status": "pass",
+      "detail": "3202 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PDF_FLATTEN_ENGINE.md",
+      "status": "pass",
+      "detail": "3262 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "OCR_ENGINE_ARCHITECTURE.md",
+      "status": "pass",
+      "detail": "5115 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "OCR_LANGUAGE_AND_LICENSE_AUDIT.md",
+      "status": "pass",
+      "detail": "3030 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_6_SECURITY_REPORT.md",
+      "status": "pass",
+      "detail": "7500 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_6_PERFORMANCE_REPORT.md",
+      "status": "pass",
+      "detail": "3779 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_6_TEST_REPORT.md",
+      "status": "pass",
+      "detail": "5978 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_6_RESPONSIVE_REPORT.md",
+      "status": "pass",
+      "detail": "2446 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_6_COMPLETION_REPORT.md",
+      "status": "pass",
+      "detail": "8370 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_7_PRE_IMPLEMENTATION_AUDIT.md",
+      "status": "pass",
+      "detail": "8965 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_7_TOOL_INVENTORY.md",
+      "status": "pass",
+      "detail": "7684 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "IMAGE_STUDIO_IMPLEMENTATION_REPORT.md",
+      "status": "pass",
+      "detail": "4186 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "DOCUMENT_STUDIO_IMPLEMENTATION_REPORT.md",
+      "status": "pass",
+      "detail": "4639 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "SPREADSHEET_STUDIO_IMPLEMENTATION_REPORT.md",
+      "status": "pass",
+      "detail": "4377 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PRESENTATION_STUDIO_IMPLEMENTATION_REPORT.md",
+      "status": "pass",
+      "detail": "3816 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_7_DEPENDENCY_AND_LICENSE_AUDIT.md",
+      "status": "pass",
+      "detail": "3691 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_7_SECURITY_REPORT.md",
+      "status": "pass",
+      "detail": "5026 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_7_PERFORMANCE_REPORT.md",
+      "status": "pass",
+      "detail": "3473 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_7_TEST_REPORT.md",
+      "status": "pass",
+      "detail": "6325 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_7_RESPONSIVE_REPORT.md",
+      "status": "pass",
+      "detail": "2139 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_7_COMPLETION_REPORT.md",
+      "status": "pass",
+      "detail": "9237 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_8_PRE_IMPLEMENTATION_AUDIT.md",
+      "status": "pass",
+      "detail": "8525 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_8_TOOL_INVENTORY.md",
+      "status": "pass",
+      "detail": "7299 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "AI_STUDIO_IMPLEMENTATION_REPORT.md",
+      "status": "pass",
+      "detail": "3370 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "AUTOMATION_STUDIO_IMPLEMENTATION_REPORT.md",
+      "status": "pass",
+      "detail": "4313 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "UTILITY_STUDIO_IMPLEMENTATION_REPORT.md",
+      "status": "pass",
+      "detail": "2610 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "DEVELOPER_STUDIO_IMPLEMENTATION_REPORT.md",
+      "status": "pass",
+      "detail": "3780 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_8_DEPENDENCY_AND_LICENSE_AUDIT.md",
+      "status": "pass",
+      "detail": "2330 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_8_PRIVACY_AND_SECURITY_REPORT.md",
+      "status": "pass",
+      "detail": "5061 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_8_PERFORMANCE_REPORT.md",
+      "status": "pass",
+      "detail": "2709 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_8_TEST_REPORT.md",
+      "status": "pass",
+      "detail": "5345 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_8_RESPONSIVE_REPORT.md",
+      "status": "pass",
+      "detail": "1779 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_8_COMPLETION_REPORT.md",
+      "status": "pass",
+      "detail": "8273 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_9_PRE_AUDIT_INVENTORY.md",
+      "status": "pass",
+      "detail": "10075 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_9_TOOL_BY_TOOL_QA_REPORT.md",
+      "status": "pass",
+      "detail": "14531 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_9_SECURITY_AUDIT_REPORT.md",
+      "status": "pass",
+      "detail": "12153 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_9_PRIVACY_AND_NETWORK_AUDIT.md",
+      "status": "pass",
+      "detail": "7573 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_9_DEPENDENCY_AND_LICENSE_AUDIT.md",
+      "status": "pass",
+      "detail": "7161 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_9_PERFORMANCE_AND_STRESS_REPORT.md",
+      "status": "pass",
+      "detail": "6393 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_9_RESPONSIVE_AND_ACCESSIBILITY_REPORT.md",
+      "status": "pass",
+      "detail": "6368 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_9_DATA_INTEGRITY_REPORT.md",
+      "status": "pass",
+      "detail": "6796 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_9_BUG_REMEDIATION_LOG.md",
+      "status": "pass",
+      "detail": "10650 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_9_SKIPPED_TEST_REGISTER.md",
+      "status": "pass",
+      "detail": "3714 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_9_PRODUCTION_READINESS_GAP_ANALYSIS.md",
+      "status": "pass",
+      "detail": "11440 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_9_TEST_REPORT.md",
+      "status": "pass",
+      "detail": "6491 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_9_COMPLETION_REPORT.md",
+      "status": "pass",
+      "detail": "12999 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_10_PRE_DEPLOYMENT_AUDIT.md",
+      "status": "pass",
+      "detail": "6946 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_10_PRODUCTION_ARCHITECTURE.md",
+      "status": "pass",
+      "detail": "6236 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_10_INFRASTRUCTURE_CONFIGURATION.md",
+      "status": "pass",
+      "detail": "5761 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_10_TLS_AND_SECURITY_HEADERS.md",
+      "status": "pass",
+      "detail": "5346 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_10_API_AND_BACKEND_HARDENING.md",
+      "status": "pass",
+      "detail": "5635 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_10_STORAGE_AND_RETENTION_POLICY.md",
+      "status": "pass",
+      "detail": "5955 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_10_BACKUP_AND_RECOVERY.md",
+      "status": "pass",
+      "detail": "4438 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_10_DEPLOYMENT_RUNBOOK.md",
+      "status": "pass",
+      "detail": "5307 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_10_ROLLBACK_RUNBOOK.md",
+      "status": "pass",
+      "detail": "3338 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_10_PRODUCTION_TEST_REPORT.md",
+      "status": "pass",
+      "detail": "6161 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_10_MONITORING_AND_OPERATIONS.md",
+      "status": "pass",
+      "detail": "5170 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "PHASE_10_COMPLETION_REPORT.md",
+      "status": "pass",
+      "detail": "8448 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/REPOSITORY_INVENTORY.md",
+      "status": "pass",
+      "detail": "4700 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/licenses/parchment-vendored.md",
+      "status": "pass",
+      "detail": "3415 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/licenses/pdf-toolkit-go.md",
+      "status": "pass",
+      "detail": "2805 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/licenses/offpdf-rust.md",
+      "status": "pass",
+      "detail": "3243 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/licenses/offpdf-rust-crates.json",
+      "status": "pass",
+      "detail": "196466 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/licenses/offpdf-rust-crates.md",
+      "status": "pass",
+      "detail": "34744 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/verification/upstream-mobile-results.json",
+      "status": "pass",
+      "detail": "9905 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/verification/phase3-tools-results.json",
+      "status": "pass",
+      "detail": "28801 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/verification/phase3-security-results.json",
+      "status": "pass",
+      "detail": "747 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/verification/phase3-performance.json",
+      "status": "pass",
+      "detail": "802 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/verification/phase4-tools-results.json",
+      "status": "pass",
+      "detail": "29798 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/verification/phase4-security-results.json",
+      "status": "pass",
+      "detail": "2109 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/verification/phase5-tools-results.json",
+      "status": "pass",
+      "detail": "24906 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/verification/phase5-security-results.json",
+      "status": "pass",
+      "detail": "3522 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/verification/phase6-tools-results.json",
+      "status": "pass",
+      "detail": "17306 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/verification/phase6-performance.json",
+      "status": "pass",
+      "detail": "1843 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/verification/phase7-tools-results.json",
+      "status": "pass",
+      "detail": "20338 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/verification/phase7-performance.json",
+      "status": "pass",
+      "detail": "1636 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/verification/phase8-tools-results.json",
+      "status": "pass",
+      "detail": "17975 bytes"
+    },
+    {
+      "group": "Reports",
+      "name": "docs/verification/phase8-performance.json",
+      "status": "pass",
+      "detail": "1229 bytes"
+    },
+    {
+      "group": "Phase 2 source intelligence",
+      "name": "43 APOS tools mapped to sources",
+      "status": "pass",
+      "detail": "43 mapping rows"
+    },
+    {
+      "group": "Phase 2 source intelligence",
+      "name": "OffPDF Cargo.lock audit covers 596 entries",
+      "status": "pass",
+      "detail": "596 entries"
+    },
+    {
+      "group": "Phase 2 source intelligence",
+      "name": "OffPDF Cargo audit has no unresolved licences",
+      "status": "pass",
+      "detail": "0 unresolved"
+    },
+    {
+      "group": "Phase 2 source intelligence",
+      "name": "Phase 8 availability totals forty tools",
+      "status": "pass",
+      "detail": "2 tools remain planned and Office to PDF is conditional"
+    },
+    {
+      "group": "Phase 3 implementation evidence",
+      "name": "Phase 3 end-to-end suite has no failures",
+      "status": "pass",
+      "detail": "138/138 passed"
+    },
+    {
+      "group": "Phase 3 implementation evidence",
+      "name": "Phase 3 security checks have no failures",
+      "status": "pass",
+      "detail": "3/3 passed"
+    },
+    {
+      "group": "Phase 3 implementation evidence",
+      "name": "Phase 3 performance measurements recorded",
+      "status": "pass",
+      "detail": "5 operations"
+    },
+    {
+      "group": "Phase 3 implementation evidence",
+      "name": "Browser engine registered",
+      "status": "pass",
+      "detail": "APOS Browser PDF Engine present"
+    },
+    {
+      "group": "Phase 3 implementation evidence",
+      "name": "No server engine enabled by default",
+      "status": "pass",
+      "detail": "Phase 3 remains browser-local"
+    },
+    {
+      "group": "Phase 4 conversion evidence",
+      "name": "Phase 4 end-to-end suite has no failures",
+      "status": "pass",
+      "detail": "175/175 passed"
+    },
+    {
+      "group": "Phase 4 conversion evidence",
+      "name": "Phase 4 browser security checks have no failures",
+      "status": "pass",
+      "detail": "13/13 passed"
+    },
+    {
+      "group": "Phase 4 conversion evidence",
+      "name": "Conversion engine registered: pdf-to-word",
+      "status": "pass",
+      "detail": "manifest present"
+    },
+    {
+      "group": "Phase 4 conversion evidence",
+      "name": "Conversion engine registered: pdf-to-excel",
+      "status": "pass",
+      "detail": "manifest present"
+    },
+    {
+      "group": "Phase 4 conversion evidence",
+      "name": "Conversion engine registered: pdf-to-powerpoint",
+      "status": "pass",
+      "detail": "manifest present"
+    },
+    {
+      "group": "Phase 4 conversion evidence",
+      "name": "Conversion engine registered: pdf-to-images",
+      "status": "pass",
+      "detail": "manifest present"
+    },
+    {
+      "group": "Phase 4 conversion evidence",
+      "name": "Conversion engine registered: images-to-pdf",
+      "status": "pass",
+      "detail": "manifest present"
+    },
+    {
+      "group": "Phase 4 conversion evidence",
+      "name": "Conversion engine registered: office-to-pdf",
+      "status": "pass",
+      "detail": "manifest present"
+    },
+    {
+      "group": "Phase 4 conversion evidence",
+      "name": "Conversion engine registered: markdown-to-pdf",
+      "status": "pass",
+      "detail": "manifest present"
+    },
+    {
+      "group": "Phase 4 conversion evidence",
+      "name": "Approved Python dependency: pypdf==",
+      "status": "pass",
+      "detail": "pinned in requirements.txt"
+    },
+    {
+      "group": "Phase 4 conversion evidence",
+      "name": "Approved Python dependency: pdfplumber==",
+      "status": "pass",
+      "detail": "pinned in requirements.txt"
+    },
+    {
+      "group": "Phase 4 conversion evidence",
+      "name": "Approved Python dependency: python-docx==",
+      "status": "pass",
+      "detail": "pinned in requirements.txt"
+    },
+    {
+      "group": "Phase 4 conversion evidence",
+      "name": "Approved Python dependency: openpyxl==",
+      "status": "pass",
+      "detail": "pinned in requirements.txt"
+    },
+    {
+      "group": "Phase 4 conversion evidence",
+      "name": "Approved Python dependency: python-pptx==",
+      "status": "pass",
+      "detail": "pinned in requirements.txt"
+    },
+    {
+      "group": "Phase 4 conversion evidence",
+      "name": "Approved Python dependency: Pillow==",
+      "status": "pass",
+      "detail": "pinned in requirements.txt"
+    },
+    {
+      "group": "Phase 4 conversion evidence",
+      "name": "No prohibited PDF engine in API requirements",
+      "status": "pass",
+      "detail": "PyMuPDF/MuPDF/pdf2docx/Ghostscript/Poppler absent from pinned requirements"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Phase 5 end-to-end suite has no failures",
+      "status": "pass",
+      "detail": "152/152 passed"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Phase 5 browser security checks have no failures",
+      "status": "pass",
+      "detail": "24/24 passed"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Phase 5 tool available: edit-pdf-text",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Phase 5 tool available: watermark-pdf",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Phase 5 tool available: page-numbers",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Phase 5 tool available: reorder-pages",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Phase 5 tool available: nup-layout",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Phase 5 tool available: crop-pdf",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Editor processor implemented: addTextOverlays",
+      "status": "pass",
+      "detail": "pdf-lib implementation present"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Editor processor implemented: addWatermark",
+      "status": "pass",
+      "detail": "pdf-lib implementation present"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Editor processor implemented: addPageNumbers",
+      "status": "pass",
+      "detail": "pdf-lib implementation present"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Editor processor implemented: reorderPdfPages",
+      "status": "pass",
+      "detail": "pdf-lib implementation present"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Editor processor implemented: nupPdf",
+      "status": "pass",
+      "detail": "pdf-lib implementation present"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Editor processor implemented: cropPdf",
+      "status": "pass",
+      "detail": "pdf-lib implementation present"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Worker operation registered: text-overlay",
+      "status": "pass",
+      "detail": "worker dispatch present"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Worker operation registered: watermark",
+      "status": "pass",
+      "detail": "worker dispatch present"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Worker operation registered: add-page-numbers",
+      "status": "pass",
+      "detail": "worker dispatch present"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Worker operation registered: reorder",
+      "status": "pass",
+      "detail": "worker dispatch present"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Worker operation registered: nup",
+      "status": "pass",
+      "detail": "worker dispatch present"
+    },
+    {
+      "group": "Phase 5 editor evidence",
+      "name": "Worker operation registered: crop",
+      "status": "pass",
+      "detail": "worker dispatch present"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Phase 6 end-to-end suite has no failures",
+      "status": "pass",
+      "detail": "121/121 passed"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Phase 6 tool available: protect-pdf",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Phase 6 tool available: unlock-pdf",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Phase 6 tool available: sign-pdf",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Phase 6 tool available: repair-pdf",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Phase 6 tool available: optimize-pdf",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Phase 6 tool available: flatten-pdf",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Phase 6 tool available: ocr-pdf",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Security engine implemented: protect_pdf",
+      "status": "pass",
+      "detail": "pypdf implementation present"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Security engine implemented: unlock_pdf",
+      "status": "pass",
+      "detail": "pypdf implementation present"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Security engine implemented: repair_pdf",
+      "status": "pass",
+      "detail": "pypdf implementation present"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Security engine implemented: optimize_pdf",
+      "status": "pass",
+      "detail": "pypdf implementation present"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Security engine implemented: flatten_pdf_forms",
+      "status": "pass",
+      "detail": "pypdf implementation present"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Signing engine implemented: inspect_pkcs12",
+      "status": "pass",
+      "detail": "pyHanko implementation present"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Signing engine implemented: sign_pdf",
+      "status": "pass",
+      "detail": "pyHanko implementation present"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Signing engine implemented: verify_signatures",
+      "status": "pass",
+      "detail": "pyHanko implementation present"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "OCR engine marker: TESSERACT_WORKER",
+      "status": "pass",
+      "detail": "local OCR pipeline present"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "OCR engine marker: TESSERACT_CORE",
+      "status": "pass",
+      "detail": "local OCR pipeline present"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "OCR engine marker: TESSERACT_LANG_PATH",
+      "status": "pass",
+      "detail": "local OCR pipeline present"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "OCR engine marker: addPageToSearchablePdf",
+      "status": "pass",
+      "detail": "local OCR pipeline present"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Bundled OCR asset: worker.min.js",
+      "status": "pass",
+      "detail": "111307 bytes"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Bundled OCR asset: core.js",
+      "status": "pass",
+      "detail": "3899472 bytes"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "Bundled OCR asset: eng.traineddata.gz",
+      "status": "pass",
+      "detail": "2952873 bytes"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "pyHanko and cryptography pinned",
+      "status": "pass",
+      "detail": "approved signing dependencies"
+    },
+    {
+      "group": "Phase 6 security, repair, optimization and OCR evidence",
+      "name": "No prohibited engine added in Phase 6",
+      "status": "pass",
+      "detail": "PyMuPDF/MuPDF/pdf2docx/Ghostscript/Poppler absent from pinned requirements"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "Phase 7 end-to-end suite has no failures",
+      "status": "pass",
+      "detail": "139/139 passed"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "Phase 7 tool available: image-convert",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "Phase 7 tool available: image-compress",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "Phase 7 tool available: image-resize",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "Phase 7 tool available: word-to-pdf",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "Phase 7 tool available: extract-text",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "Phase 7 tool available: excel-to-pdf",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "Phase 7 tool available: csv-to-pdf",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "Phase 7 tool available: powerpoint-to-pdf",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "Image engine: inspectImage",
+      "status": "pass",
+      "detail": "implementation present"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "Image engine: processImage",
+      "status": "pass",
+      "detail": "implementation present"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "Extract text engine: extractPdfText",
+      "status": "pass",
+      "detail": "implementation present"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "CSV parser: parseCsv",
+      "status": "pass",
+      "detail": "implementation present"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "CSV renderer: renderCsvToPdf",
+      "status": "pass",
+      "detail": "implementation present"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "Word renderer: convert_word_to_pdf",
+      "status": "pass",
+      "detail": "implementation present"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "Excel renderer: convert_excel_to_pdf",
+      "status": "pass",
+      "detail": "implementation present"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "PowerPoint renderer: convert_powerpoint_to_pdf",
+      "status": "pass",
+      "detail": "implementation present"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "ReportLab pinned for Phase 7 renderers",
+      "status": "pass",
+      "detail": "approved BSD-3-Clause PDF renderer"
+    },
+    {
+      "group": "Phase 7 Image, Document, Spreadsheet and Presentation evidence",
+      "name": "No prohibited engine added in Phase 7",
+      "status": "pass",
+      "detail": "PyMuPDF/MuPDF/pdf2docx/Ghostscript/Poppler absent from pinned requirements"
+    },
+    {
+      "group": "Phase 8 AI, Automation, Utility and Developer evidence",
+      "name": "Phase 8 end-to-end suite has no failures",
+      "status": "pass",
+      "detail": "123/123 passed"
+    },
+    {
+      "group": "Phase 8 AI, Automation, Utility and Developer evidence",
+      "name": "Phase 8 tool available: summarize-document",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 8 AI, Automation, Utility and Developer evidence",
+      "name": "Phase 8 tool available: batch-convert",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 8 AI, Automation, Utility and Developer evidence",
+      "name": "Phase 8 tool available: workflow-builder",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 8 AI, Automation, Utility and Developer evidence",
+      "name": "Phase 8 tool available: verify-compare",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 8 AI, Automation, Utility and Developer evidence",
+      "name": "Phase 8 tool available: pdf-to-json",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 8 AI, Automation, Utility and Developer evidence",
+      "name": "Phase 8 tool available: pdf-inspector",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 8 AI, Automation, Utility and Developer evidence",
+      "name": "Phase 8 tool available: api-playground",
+      "status": "pass",
+      "detail": "registry status"
+    },
+    {
+      "group": "Phase 8 AI, Automation, Utility and Developer evidence",
+      "name": "Local summarizer implementation",
+      "status": "pass",
+      "detail": "implementation present"
+    },
+    {
+      "group": "Phase 8 AI, Automation, Utility and Developer evidence",
+      "name": "Batch engine implementation",
+      "status": "pass",
+      "detail": "implementation present"
+    },
+    {
+      "group": "Phase 8 AI, Automation, Utility and Developer evidence",
+      "name": "Workflow engine implementation",
+      "status": "pass",
+      "detail": "implementation present"
+    },
+    {
+      "group": "Phase 8 AI, Automation, Utility and Developer evidence",
+      "name": "PDF comparison implementation",
+      "status": "pass",
+      "detail": "implementation present"
+    },
+    {
+      "group": "Phase 8 AI, Automation, Utility and Developer evidence",
+      "name": "PDF JSON export implementation",
+      "status": "pass",
+      "detail": "implementation present"
+    },
+    {
+      "group": "Phase 8 AI, Automation, Utility and Developer evidence",
+      "name": "PDF Inspector implementation",
+      "status": "pass",
+      "detail": "implementation present"
+    },
+    {
+      "group": "Phase 8 AI, Automation, Utility and Developer evidence",
+      "name": "API Playground implementation",
+      "status": "pass",
+      "detail": "implementation present"
+    },
+    {
+      "group": "Phase 8 AI, Automation, Utility and Developer evidence",
+      "name": "PDF Inspector endpoint registered",
+      "status": "pass",
+      "detail": "router included"
+    },
+    {
+      "group": "Phase 8 AI, Automation, Utility and Developer evidence",
+      "name": "Bounded dev echo registered",
+      "status": "pass",
+      "detail": "echo route present"
+    },
+    {
+      "group": "Phase 8 AI, Automation, Utility and Developer evidence",
+      "name": "No external AI provider SDK added",
+      "status": "pass",
+      "detail": "local-only AI implementation"
+    },
+    {
+      "group": "Security checks",
+      "name": "No unexpected .env files",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "group": "Security checks",
+      "name": "Development servers bound to loopback",
+      "status": "pass",
+      "detail": "all registered URLs use 127.0.0.1"
+    }
+  ]
+}

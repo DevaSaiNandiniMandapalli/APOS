@@ -1,0 +1,10 @@
+# Optional direct-VPS TLS overlay. This opens host ports 80 and 443.
+# Use only after DNS, firewall and certificate approval.
+services:
+  web:
+    ports:
+      - "80:8080"
+      - "443:8443"
+    volumes:
+      - ../docker/nginx/conf.d/apos-tls.conf:/etc/nginx/conf.d/default.conf:ro
+      - ../certs:/etc/nginx/certs:ro

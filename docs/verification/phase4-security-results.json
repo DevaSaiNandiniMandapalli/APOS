@@ -1,0 +1,73 @@
+{
+  "generatedAt": "2026-11-25T18:04:20.077Z",
+  "total": 13,
+  "passed": 13,
+  "failed": 0,
+  "results": [
+    {
+      "name": "PDF to Images is browser-local",
+      "status": "pass",
+      "detail": "no /api/convert request during rendering and ZIP download"
+    },
+    {
+      "name": "PDF to Images contacts no external origin",
+      "status": "pass",
+      "detail": "29 request(s), 0 external"
+    },
+    {
+      "name": "PDF to Images executes no scripts from content",
+      "status": "pass",
+      "detail": "no dialog/script execution observed"
+    },
+    {
+      "name": "Images to PDF is browser-local",
+      "status": "pass",
+      "detail": "no /api/convert request while decoding images and writing the PDF"
+    },
+    {
+      "name": "Images to PDF contacts no external origin",
+      "status": "pass",
+      "detail": "21 request(s), 0 external"
+    },
+    {
+      "name": "Images to PDF executes no embedded scripts",
+      "status": "pass",
+      "detail": "no dialog/script execution observed"
+    },
+    {
+      "name": "Markdown to PDF is browser-local",
+      "status": "pass",
+      "detail": "no /api/convert request during Markdown rendering"
+    },
+    {
+      "name": "Markdown does not fetch remote images",
+      "status": "pass",
+      "detail": "18 request(s), 0 external"
+    },
+    {
+      "name": "Markdown raw HTML does not execute",
+      "status": "pass",
+      "detail": "no alert/dialog from embedded script"
+    },
+    {
+      "name": "PDF to Word discloses local service",
+      "status": "pass",
+      "detail": "mode badge and disclosure are visible before upload"
+    },
+    {
+      "name": "PDF to Word uses only local conversion endpoints",
+      "status": "pass",
+      "detail": "1 upload, 1 download endpoint request(s)"
+    },
+    {
+      "name": "PDF to Word contacts no external origin",
+      "status": "pass",
+      "detail": "28 request(s), 0 external"
+    },
+    {
+      "name": "PDF to Word download token is path-scoped",
+      "status": "pass",
+      "detail": "download uses a job UUID and unguessable token, not a filesystem path"
+    }
+  ]
+}

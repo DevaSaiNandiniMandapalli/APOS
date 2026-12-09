@@ -1,0 +1,392 @@
+{
+  "generatedAt": "2026-11-22T09:00:11.153Z",
+  "browser": "msedge",
+  "total": 38,
+  "passed": 29,
+  "failed": 3,
+  "skipped": 6,
+  "results": [
+    {
+      "name": "S-PDF 360x800 no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 360/360px",
+      "app": "s-pdf",
+      "viewport": "360x800",
+      "metrics": {
+        "innerWidth": 360,
+        "docScrollWidth": 360,
+        "bodyScrollWidth": 360
+      }
+    },
+    {
+      "name": "S-PDF 360x800 file input present",
+      "status": "skip",
+      "detail": "home page has no file input (tool pages may)",
+      "app": "s-pdf",
+      "viewport": "360x800"
+    },
+    {
+      "name": "S-PDF 390x844 no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 390/390px",
+      "app": "s-pdf",
+      "viewport": "390x844",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "S-PDF 390x844 file input present",
+      "status": "skip",
+      "detail": "home page has no file input (tool pages may)",
+      "app": "s-pdf",
+      "viewport": "390x844"
+    },
+    {
+      "name": "Parchment 360x800 no horizontal overflow",
+      "status": "fail",
+      "detail": "63px overflow",
+      "app": "parchment",
+      "viewport": "360x800",
+      "metrics": {
+        "innerWidth": 360,
+        "docScrollWidth": 360,
+        "bodyScrollWidth": 423
+      }
+    },
+    {
+      "name": "Parchment 360x800 file input present",
+      "status": "skip",
+      "detail": "home page has no file input (tool pages may)",
+      "app": "parchment",
+      "viewport": "360x800"
+    },
+    {
+      "name": "Parchment 390x844 no horizontal overflow",
+      "status": "fail",
+      "detail": "33px overflow",
+      "app": "parchment",
+      "viewport": "390x844",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 423
+      }
+    },
+    {
+      "name": "Parchment 390x844 file input present",
+      "status": "skip",
+      "detail": "home page has no file input (tool pages may)",
+      "app": "parchment",
+      "viewport": "390x844"
+    },
+    {
+      "name": "PDF Master 360x800 no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 360/360px",
+      "app": "pdf-master",
+      "viewport": "360x800",
+      "metrics": {
+        "innerWidth": 360,
+        "docScrollWidth": 360,
+        "bodyScrollWidth": 360
+      }
+    },
+    {
+      "name": "PDF Master 360x800 file input present",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "app": "pdf-master",
+      "viewport": "360x800"
+    },
+    {
+      "name": "PDF Master 390x844 no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 390/390px",
+      "app": "pdf-master",
+      "viewport": "390x844",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "PDF Master 390x844 file input present",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "app": "pdf-master",
+      "viewport": "390x844"
+    },
+    {
+      "name": "PDF Toolkit 360x800 no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 360/360px",
+      "app": "pdf-toolkit",
+      "viewport": "360x800",
+      "metrics": {
+        "innerWidth": 360,
+        "docScrollWidth": 360,
+        "bodyScrollWidth": 360
+      }
+    },
+    {
+      "name": "PDF Toolkit 360x800 file input present",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "app": "pdf-toolkit",
+      "viewport": "360x800"
+    },
+    {
+      "name": "PDF Toolkit 390x844 no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 390/390px",
+      "app": "pdf-toolkit",
+      "viewport": "390x844",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "PDF Toolkit 390x844 file input present",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "app": "pdf-toolkit",
+      "viewport": "390x844"
+    },
+    {
+      "name": "OffPDF 360x800 no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 360/360px",
+      "app": "offpdf",
+      "viewport": "360x800",
+      "metrics": {
+        "innerWidth": 360,
+        "docScrollWidth": 360,
+        "bodyScrollWidth": 360
+      }
+    },
+    {
+      "name": "OffPDF 360x800 file input present",
+      "status": "skip",
+      "detail": "home page has no file input (tool pages may)",
+      "app": "offpdf",
+      "viewport": "360x800"
+    },
+    {
+      "name": "OffPDF 390x844 no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 390/390px",
+      "app": "offpdf",
+      "viewport": "390x844",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "OffPDF 390x844 file input present",
+      "status": "skip",
+      "detail": "home page has no file input (tool pages may)",
+      "app": "offpdf",
+      "viewport": "390x844"
+    },
+    {
+      "name": "Parchment index.html 390px no overflow",
+      "status": "fail",
+      "detail": "33px overflow",
+      "page": "index.html",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 423
+      }
+    },
+    {
+      "name": "Parchment merge.html 390px no overflow",
+      "status": "pass",
+      "detail": "fits 390px",
+      "page": "merge.html",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "Parchment split.html 390px no overflow",
+      "status": "pass",
+      "detail": "fits 390px",
+      "page": "split.html",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "Parchment compress.html 390px no overflow",
+      "status": "pass",
+      "detail": "fits 390px",
+      "page": "compress.html",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "Parchment rotate.html 390px no overflow",
+      "status": "pass",
+      "detail": "fits 390px",
+      "page": "rotate.html",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "Parchment reorder.html 390px no overflow",
+      "status": "pass",
+      "detail": "fits 390px",
+      "page": "reorder.html",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "Parchment extract.html 390px no overflow",
+      "status": "pass",
+      "detail": "fits 390px",
+      "page": "extract.html",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "Parchment flatten.html 390px no overflow",
+      "status": "pass",
+      "detail": "fits 390px",
+      "page": "flatten.html",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "Parchment image-to-pdf.html 390px no overflow",
+      "status": "pass",
+      "detail": "fits 390px",
+      "page": "image-to-pdf.html",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "Parchment pdf-to-image.html 390px no overflow",
+      "status": "pass",
+      "detail": "fits 390px",
+      "page": "pdf-to-image.html",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "Parchment pdf-to-text.html 390px no overflow",
+      "status": "pass",
+      "detail": "fits 390px",
+      "page": "pdf-to-text.html",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "Parchment page-numbers.html 390px no overflow",
+      "status": "pass",
+      "detail": "fits 390px",
+      "page": "page-numbers.html",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "Parchment watermark.html 390px no overflow",
+      "status": "pass",
+      "detail": "fits 390px",
+      "page": "watermark.html",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "Parchment protect.html 390px no overflow",
+      "status": "pass",
+      "detail": "fits 390px",
+      "page": "protect.html",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "Parchment unlock.html 390px no overflow",
+      "status": "pass",
+      "detail": "fits 390px",
+      "page": "unlock.html",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "Parchment sign.html 390px no overflow",
+      "status": "pass",
+      "detail": "fits 390px",
+      "page": "sign.html",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "Parchment overlay.html 390px no overflow",
+      "status": "pass",
+      "detail": "fits 390px",
+      "page": "overlay.html",
+      "metrics": {
+        "innerWidth": 390,
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "Parchment mobile merge",
+      "status": "pass",
+      "detail": "downloaded 2261 bytes at 390px"
+    }
+  ]
+}

@@ -1,0 +1,506 @@
+{
+  "python": "3.12.10",
+  "totalPackages": 74,
+  "counts": {
+    "permissive": 66,
+    "unknown": 3,
+    "weak-copyleft": 4,
+    "strong-copyleft": 1
+  },
+  "flagged": [
+    {
+      "name": "clr_loader",
+      "version": "0.3.1",
+      "license": null,
+      "classification": "unknown"
+    },
+    {
+      "name": "fpdf2",
+      "version": "2.9.0",
+      "license": "LGPL-3.0-only",
+      "classification": "weak-copyleft"
+    },
+    {
+      "name": "img2pdf",
+      "version": "0.6.3",
+      "license": "GNU Lesser General Public License v3 (LGPLv3)",
+      "classification": "weak-copyleft"
+    },
+    {
+      "name": "ocrmypdf",
+      "version": "17.14.2",
+      "license": "MPL-2.0",
+      "classification": "weak-copyleft"
+    },
+    {
+      "name": "pikepdf",
+      "version": "10.18.2",
+      "license": "MPL-2.0",
+      "classification": "weak-copyleft"
+    },
+    {
+      "name": "pymupdf",
+      "version": "2.1",
+      "license": "Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License",
+      "classification": "strong-copyleft"
+    },
+    {
+      "name": "pymupdf4llm",
+      "version": "2.1",
+      "license": null,
+      "classification": "unknown"
+    },
+    {
+      "name": "pymupdf_layout",
+      "version": "2.1",
+      "license": null,
+      "classification": "unknown"
+    }
+  ],
+  "packages": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "bottle",
+      "version": "0.13.4",
+      "license": "MIT License",
+      "classification": "permissive"
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "license": "MIT-0",
+      "classification": "permissive"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.2",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "license": "BSD-3-Clause",
+      "classification": "permissive"
+    },
+    {
+      "name": "clr_loader",
+      "version": "0.3.1",
+      "license": null,
+      "classification": "unknown"
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.2",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "classification": "permissive"
+    },
+    {
+      "name": "et_xmlfile",
+      "version": "2.0.0",
+      "license": "MIT License",
+      "classification": "permissive"
+    },
+    {
+      "name": "fastapi",
+      "version": "0.165.0",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "fire",
+      "version": "0.7.1",
+      "license": "Apache-2.0",
+      "classification": "permissive"
+    },
+    {
+      "name": "flatbuffers",
+      "version": "25.12.19",
+      "license": "Apache Software License",
+      "classification": "permissive"
+    },
+    {
+      "name": "fonttools",
+      "version": "4.68.0",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "fpdf2",
+      "version": "2.9.0",
+      "license": "LGPL-3.0-only",
+      "classification": "weak-copyleft"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "license": "MIT License",
+      "classification": "permissive"
+    },
+    {
+      "name": "httptools",
+      "version": "0.9.0",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "license": "BSD-3-Clause",
+      "classification": "permissive"
+    },
+    {
+      "name": "img2pdf",
+      "version": "0.6.3",
+      "license": "GNU Lesser General Public License v3 (LGPLv3)",
+      "classification": "weak-copyleft"
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "lxml",
+      "version": "6.1.3",
+      "license": "BSD-3-Clause",
+      "classification": "permissive"
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "license": "MIT License",
+      "classification": "permissive"
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "license": "MIT License",
+      "classification": "permissive"
+    },
+    {
+      "name": "networkx",
+      "version": "3.7",
+      "license": "BSD-3-Clause",
+      "classification": "permissive"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "classification": "permissive"
+    },
+    {
+      "name": "ocrmypdf",
+      "version": "17.14.2",
+      "license": "MPL-2.0",
+      "classification": "weak-copyleft"
+    },
+    {
+      "name": "onnxruntime",
+      "version": "1.32.0",
+      "license": "MIT License",
+      "classification": "permissive"
+    },
+    {
+      "name": "opencv-python-headless",
+      "version": "5.1.0.95",
+      "license": "Apache Software License",
+      "classification": "permissive"
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "license": "MIT License",
+      "classification": "permissive"
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.2",
+      "license": "Apache-2.0",
+      "classification": "permissive"
+    },
+    {
+      "name": "packaging",
+      "version": "26.3",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "classification": "permissive"
+    },
+    {
+      "name": "pdf2docx",
+      "version": "0.5.13",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "pdfminer.six",
+      "version": "20260107",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "pdfplumber",
+      "version": "0.11.11",
+      "license": "MIT License",
+      "classification": "permissive"
+    },
+    {
+      "name": "pikepdf",
+      "version": "10.18.2",
+      "license": "MPL-2.0",
+      "classification": "weak-copyleft"
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "license": "MIT-CMU",
+      "classification": "permissive"
+    },
+    {
+      "name": "pillow_heif",
+      "version": "1.8.1",
+      "license": "BSD-3-Clause",
+      "classification": "permissive"
+    },
+    {
+      "name": "pip",
+      "version": "26.3",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "license": "MIT License",
+      "classification": "permissive"
+    },
+    {
+      "name": "protobuf",
+      "version": "7.36.2",
+      "license": "3-Clause BSD License",
+      "classification": "permissive"
+    },
+    {
+      "name": "proxy_tools",
+      "version": "0.1.0",
+      "license": "MIT License",
+      "classification": "permissive"
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "license": "BSD-3-Clause",
+      "classification": "permissive"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "license": "BSD-3-Clause",
+      "classification": "permissive"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "Pygments",
+      "version": "2.21.0",
+      "license": "BSD-2-Clause",
+      "classification": "permissive"
+    },
+    {
+      "name": "pymupdf",
+      "version": "2.1",
+      "license": "Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License",
+      "classification": "strong-copyleft"
+    },
+    {
+      "name": "pymupdf4llm",
+      "version": "2.1",
+      "license": null,
+      "classification": "unknown"
+    },
+    {
+      "name": "pymupdf_layout",
+      "version": "2.1",
+      "license": null,
+      "classification": "unknown"
+    },
+    {
+      "name": "pypdf",
+      "version": "7.1.1",
+      "license": "BSD-3-Clause",
+      "classification": "permissive"
+    },
+    {
+      "name": "pypdfium2",
+      "version": "5.15.2",
+      "license": "BSD-3-Clause, Apache-2.0, dependency licenses",
+      "classification": "permissive"
+    },
+    {
+      "name": "python-docx",
+      "version": "1.2.0",
+      "license": "MIT License",
+      "classification": "permissive"
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "license": "BSD-3-Clause",
+      "classification": "permissive"
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "license": "Apache-2.0",
+      "classification": "permissive"
+    },
+    {
+      "name": "python-pptx",
+      "version": "1.0.2",
+      "license": "MIT License",
+      "classification": "permissive"
+    },
+    {
+      "name": "pythonnet",
+      "version": "3.2.1",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "pywebview",
+      "version": "6.2.1",
+      "license": "BSD License",
+      "classification": "permissive"
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.4",
+      "license": "MIT License",
+      "classification": "permissive"
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "reportlab",
+      "version": "5.1.0",
+      "license": "BSD License",
+      "classification": "permissive"
+    },
+    {
+      "name": "rich",
+      "version": "15.0.0",
+      "license": "MIT License",
+      "classification": "permissive"
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "license": "BSD-3-Clause",
+      "classification": "permissive"
+    },
+    {
+      "name": "tabulate",
+      "version": "0.10.0",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "termcolor",
+      "version": "3.3.0",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "license": "MIT",
+      "classification": "permissive"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "license": "PSF-2.0",
+      "classification": "permissive"
+    },
+    {
+      "name": "uharfbuzz",
+      "version": "0.57.0",
+      "license": "Apache License 2.0",
+      "classification": "permissive"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.54.0",
+      "license": "BSD-3-Clause",
+      "classification": "permissive"
+    },
+    {
+      "name": "watchfiles",
+      "version": "1.3.0",
+      "license": "MIT License",
+      "classification": "permissive"
+    },
+    {
+      "name": "websockets",
+      "version": "17.4",
+      "license": "BSD-3-Clause",
+      "classification": "permissive"
+    },
+    {
+      "name": "xlsxwriter",
+      "version": "3.3.3",
+      "license": "BSD-2-Clause",
+      "classification": "permissive"
+    }
+  ]
+}

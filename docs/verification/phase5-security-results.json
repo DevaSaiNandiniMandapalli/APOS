@@ -1,0 +1,128 @@
+{
+  "generatedAt": "2026-11-25T14:53:52.741Z",
+  "total": 24,
+  "passed": 24,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Text editor discloses browser-local processing",
+      "status": "pass",
+      "detail": "mode badge and privacy disclosure visible"
+    },
+    {
+      "name": "Text editor makes no document upload",
+      "status": "pass",
+      "detail": "no /api/convert request"
+    },
+    {
+      "name": "Text editor contacts no external origin",
+      "status": "pass",
+      "detail": "25 request(s), 0 external"
+    },
+    {
+      "name": "Text editor executes no content scripts",
+      "status": "pass",
+      "detail": "no dialog/script execution observed"
+    },
+    {
+      "name": "Watermark discloses browser-local processing",
+      "status": "pass",
+      "detail": "mode badge and privacy disclosure visible"
+    },
+    {
+      "name": "Watermark makes no document upload",
+      "status": "pass",
+      "detail": "no /api/convert request"
+    },
+    {
+      "name": "Watermark contacts no external origin",
+      "status": "pass",
+      "detail": "31 request(s), 0 external"
+    },
+    {
+      "name": "Watermark executes no content scripts",
+      "status": "pass",
+      "detail": "no dialog/script execution observed"
+    },
+    {
+      "name": "Page numbers discloses browser-local processing",
+      "status": "pass",
+      "detail": "mode badge and privacy disclosure visible"
+    },
+    {
+      "name": "Page numbers makes no document upload",
+      "status": "pass",
+      "detail": "no /api/convert request"
+    },
+    {
+      "name": "Page numbers contacts no external origin",
+      "status": "pass",
+      "detail": "27 request(s), 0 external"
+    },
+    {
+      "name": "Page numbers executes no content scripts",
+      "status": "pass",
+      "detail": "no dialog/script execution observed"
+    },
+    {
+      "name": "Reorder discloses browser-local processing",
+      "status": "pass",
+      "detail": "mode badge and privacy disclosure visible"
+    },
+    {
+      "name": "Reorder makes no document upload",
+      "status": "pass",
+      "detail": "no /api/convert request"
+    },
+    {
+      "name": "Reorder contacts no external origin",
+      "status": "pass",
+      "detail": "24 request(s), 0 external"
+    },
+    {
+      "name": "Reorder executes no content scripts",
+      "status": "pass",
+      "detail": "no dialog/script execution observed"
+    },
+    {
+      "name": "N-up discloses browser-local processing",
+      "status": "pass",
+      "detail": "mode badge and privacy disclosure visible"
+    },
+    {
+      "name": "N-up makes no document upload",
+      "status": "pass",
+      "detail": "no /api/convert request"
+    },
+    {
+      "name": "N-up contacts no external origin",
+      "status": "pass",
+      "detail": "23 request(s), 0 external"
+    },
+    {
+      "name": "N-up executes no content scripts",
+      "status": "pass",
+      "detail": "no dialog/script execution observed"
+    },
+    {
+      "name": "Crop discloses browser-local processing",
+      "status": "pass",
+      "detail": "mode badge and privacy disclosure visible"
+    },
+    {
+      "name": "Crop makes no document upload",
+      "status": "pass",
+      "detail": "no /api/convert request"
+    },
+    {
+      "name": "Crop contacts no external origin",
+      "status": "pass",
+      "detail": "26 request(s), 0 external"
+    },
+    {
+      "name": "Crop executes no content scripts",
+      "status": "pass",
+      "detail": "no dialog/script execution observed"
+    }
+  ]
+}

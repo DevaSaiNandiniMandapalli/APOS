@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-25T18:04:32.785Z",
+  "base": "http://127.0.0.1:8080",
+  "totals": {
+    "checks": 27,
+    "passed": 27,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "production home HTTP 200",
+      "status": "pass",
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "production security headers",
+      "status": "pass",
+      "detail": "CSP=true nosniff=nosniff frame=DENY"
+    },
+    {
+      "id": "production page has h1",
+      "status": "pass",
+      "detail": "visible heading"
+    },
+    {
+      "id": "production overview copy accurate",
+      "status": "pass",
+      "detail": "50-tool status and no stale Phase 5 claim"
+    },
+    {
+      "id": "production page no dev API request",
+      "status": "pass",
+      "detail": "no /api/dev request on overview"
+    },
+    {
+      "id": "production page no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "id": "production page no external requests",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "id": "SPA route fallback",
+      "status": "pass",
+      "detail": "tools/merge-pdf rendered"
+    },
+    {
+      "id": "dev endpoint blocked",
+      "status": "pass",
+      "detail": "HTTP 404"
+    },
+    {
+      "id": "API docs blocked",
+      "status": "pass",
+      "detail": "HTTP 404"
+    },
+    {
+      "id": "OpenAPI blocked",
+      "status": "pass",
+      "detail": "HTTP 404"
+    },
+    {
+      "id": "API readiness",
+      "status": "pass",
+      "detail": "{\"temporaryStorage\":\"ok\",\"diskFreeMb\":955651,\"diskSpace\":\"ok\",\"coreEngines\":\"ok\",\"officeToPdf\":\"conditional\"}"
+    },
+    {
+      "id": "readiness hides paths",
+      "status": "pass",
+      "detail": "no filesystem paths"
+    },
+    {
+      "id": "API Playground production allowlist",
+      "status": "pass",
+      "detail": "GET /api/health — Health | GET /api/convert/capabilities — Conversion capabilities | GET /api/security/capabilities — Security capabilities"
+    },
+    {
+      "id": "API Playground health request",
+      "status": "pass",
+      "detail": "health returned ok"
+    },
+    {
+      "id": "API Playground no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "id": "production merge output",
+      "status": "pass",
+      "detail": "4 pages, 2711 bytes"
+    },
+    {
+      "id": "production merge no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "id": "production merge no external requests",
+      "status": "pass",
+      "detail": "browser-local only"
+    },
+    {
+      "id": "production PDF to Word output",
+      "status": "pass",
+      "detail": "39799-byte DOCX; document.xml present"
+    },
+    {
+      "id": "production local-service API path",
+      "status": "pass",
+      "detail": "local endpoint contacted"
+    },
+    {
+      "id": "production local-service no external requests",
+      "status": "pass",
+      "detail": "no external host"
+    },
+    {
+      "id": "production local-service no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "id": "production OCR output",
+      "status": "pass",
+      "detail": "35735-byte PDF"
+    },
+    {
+      "id": "production OCR no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "id": "production OCR no external requests",
+      "status": "pass",
+      "detail": "local Tesseract assets only"
+    },
+    {
+      "id": "production spoofed Host rejected",
+      "status": "pass",
+      "detail": "HTTP 400"
+    }
+  ]
+}

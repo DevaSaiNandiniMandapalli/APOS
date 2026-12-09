@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-22T14:46:33.498Z",
+  "environment": {
+    "platform": "win32",
+    "node": "v24.21.0",
+    "browser": "Microsoft Edge (Playwright)"
+  },
+  "results": [
+    {
+      "id": "protect-3page",
+      "mode": "local-service",
+      "inputBytes": 8981,
+      "outputBytes": 12095,
+      "durationMs": 226,
+      "serverDurationMs": 100,
+      "pages": 3,
+      "warnings": 1
+    },
+    {
+      "id": "unlock-3page",
+      "mode": "local-service",
+      "inputBytes": 12095,
+      "outputBytes": 11319,
+      "durationMs": 81,
+      "serverDurationMs": 42,
+      "pages": 3,
+      "warnings": 0
+    },
+    {
+      "id": "repair-damaged",
+      "mode": "local-service",
+      "inputBytes": 8983,
+      "outputBytes": 11241,
+      "durationMs": 64,
+      "serverDurationMs": 29,
+      "pages": 3,
+      "warnings": 2
+    },
+    {
+      "id": "optimize-3page",
+      "mode": "local-service",
+      "inputBytes": 8981,
+      "outputBytes": 11291,
+      "durationMs": 61,
+      "serverDurationMs": 27,
+      "pages": 3,
+      "warnings": 2
+    },
+    {
+      "id": "flatten-form",
+      "mode": "local-service",
+      "inputBytes": 3043,
+      "outputBytes": 4423,
+      "durationMs": 47,
+      "serverDurationMs": 27,
+      "pages": 1,
+      "warnings": 1
+    },
+    {
+      "id": "sign-3page",
+      "mode": "local-service",
+      "inputBytes": 8981,
+      "outputBytes": 17164,
+      "durationMs": 431,
+      "serverDurationMs": 393,
+      "pages": 3,
+      "warnings": 3
+    },
+    {
+      "id": "ocr-image-1page",
+      "mode": "browser-local",
+      "inputBytes": 37540,
+      "outputBytes": 35735,
+      "durationMs": 1495,
+      "pages": null
+    },
+    {
+      "id": "ocr-pdf-2page",
+      "mode": "browser-local",
+      "inputBytes": 79702,
+      "outputBytes": 286414,
+      "durationMs": 3468,
+      "pages": null
+    }
+  ]
+}

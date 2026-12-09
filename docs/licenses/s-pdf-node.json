@@ -1,0 +1,2715 @@
+{
+  "project": "s-pdf",
+  "generatedAt": "2026-11-22T07:25:06.896Z",
+  "totalPackages": 382,
+  "counts": {
+    "permissive": 378,
+    "weak-copyleft": 4
+  },
+  "flagged": [
+    {
+      "name": "lightningcss",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "classification": "weak-copyleft",
+      "repository": "https://github.com/parcel-bundler/lightningcss.git"
+    },
+    {
+      "name": "lightningcss",
+      "version": "1.32.0",
+      "license": "MPL-2.0",
+      "classification": "weak-copyleft",
+      "repository": "https://github.com/parcel-bundler/lightningcss.git"
+    },
+    {
+      "name": "lightningcss-win32-x64-msvc",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "classification": "weak-copyleft",
+      "repository": "https://github.com/parcel-bundler/lightningcss.git"
+    },
+    {
+      "name": "lightningcss-win32-x64-msvc",
+      "version": "1.32.0",
+      "license": "MPL-2.0",
+      "classification": "weak-copyleft",
+      "repository": "https://github.com/parcel-bundler/lightningcss.git"
+    }
+  ],
+  "packages": [
+    {
+      "name": "@asamuzakjp/css-color",
+      "version": "3.2.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/asamuzaK/cssColor.git"
+    },
+    {
+      "name": "@csstools/color-helpers",
+      "version": "5.1.0",
+      "license": "MIT-0",
+      "classification": "permissive",
+      "repository": "git+https://github.com/csstools/postcss-plugins.git"
+    },
+    {
+      "name": "@csstools/css-calc",
+      "version": "2.1.4",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/csstools/postcss-plugins.git"
+    },
+    {
+      "name": "@csstools/css-color-parser",
+      "version": "3.1.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/csstools/postcss-plugins.git"
+    },
+    {
+      "name": "@csstools/css-parser-algorithms",
+      "version": "3.0.5",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/csstools/postcss-plugins.git"
+    },
+    {
+      "name": "@csstools/css-tokenizer",
+      "version": "3.0.4",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/csstools/postcss-plugins.git"
+    },
+    {
+      "name": "@dnd-kit/accessibility",
+      "version": "3.1.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/clauderic/dnd-kit.git"
+    },
+    {
+      "name": "@dnd-kit/core",
+      "version": "6.3.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/clauderic/dnd-kit.git"
+    },
+    {
+      "name": "@dnd-kit/sortable",
+      "version": "10.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/clauderic/dnd-kit.git"
+    },
+    {
+      "name": "@dnd-kit/utilities",
+      "version": "3.2.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/clauderic/dnd-kit.git"
+    },
+    {
+      "name": "@esbuild/win32-x64",
+      "version": "0.28.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/evanw/esbuild.git"
+    },
+    {
+      "name": "@isaacs/cliui",
+      "version": "8.0.2",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "yargs/cliui"
+    },
+    {
+      "name": "@jridgewell/gen-mapping",
+      "version": "0.3.13",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/jridgewell/sourcemaps.git"
+    },
+    {
+      "name": "@jridgewell/remapping",
+      "version": "2.3.5",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/jridgewell/sourcemaps.git"
+    },
+    {
+      "name": "@jridgewell/resolve-uri",
+      "version": "3.1.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/jridgewell/resolve-uri"
+    },
+    {
+      "name": "@jridgewell/sourcemap-codec",
+      "version": "1.6.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/jridgewell/sourcemaps.git"
+    },
+    {
+      "name": "@jridgewell/trace-mapping",
+      "version": "0.3.31",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/jridgewell/sourcemaps.git"
+    },
+    {
+      "name": "@napi-rs/canvas",
+      "version": "1.0.13",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/Brooooooklyn/canvas.git"
+    },
+    {
+      "name": "@napi-rs/canvas-win32-x64-msvc",
+      "version": "1.0.13",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/Brooooooklyn/canvas.git"
+    },
+    {
+      "name": "@oxc-project/types",
+      "version": "0.149.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/oxc-project/oxc.git"
+    },
+    {
+      "name": "@oxlint/binding-win32-x64-msvc",
+      "version": "1.82.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/oxc-project/oxc"
+    },
+    {
+      "name": "@pdf-lib/standard-fonts",
+      "version": "1.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/Hopding/standard-fonts.git"
+    },
+    {
+      "name": "@pdf-lib/upng",
+      "version": "1.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/Hopding/upng"
+    },
+    {
+      "name": "@pkgjs/parseargs",
+      "version": "0.11.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git@github.com:pkgjs/parseargs.git"
+    },
+    {
+      "name": "@rolldown/binding-win32-x64-msvc",
+      "version": "1.2.8",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/rolldown/rolldown.git"
+    },
+    {
+      "name": "@rolldown/pluginutils",
+      "version": "1.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/rolldown/plugins.git"
+    },
+    {
+      "name": "@tailwindcss/node",
+      "version": "4.3.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/tailwindlabs/tailwindcss.git"
+    },
+    {
+      "name": "@tailwindcss/oxide",
+      "version": "4.3.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/tailwindlabs/tailwindcss.git"
+    },
+    {
+      "name": "@tailwindcss/oxide-win32-x64-msvc",
+      "version": "4.3.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/tailwindlabs/tailwindcss.git"
+    },
+    {
+      "name": "@tailwindcss/vite",
+      "version": "4.3.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/tailwindlabs/tailwindcss.git"
+    },
+    {
+      "name": "@types/archiver",
+      "version": "6.0.4",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+    },
+    {
+      "name": "@types/body-parser",
+      "version": "1.19.6",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+    },
+    {
+      "name": "@types/connect",
+      "version": "3.4.38",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+    },
+    {
+      "name": "@types/cors",
+      "version": "2.8.19",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+    },
+    {
+      "name": "@types/express",
+      "version": "5.0.6",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+    },
+    {
+      "name": "@types/express-serve-static-core",
+      "version": "5.1.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+    },
+    {
+      "name": "@types/http-errors",
+      "version": "2.0.5",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+    },
+    {
+      "name": "@types/morgan",
+      "version": "1.9.10",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+    },
+    {
+      "name": "@types/multer",
+      "version": "2.3.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+    },
+    {
+      "name": "@types/node",
+      "version": "26.6.6",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+    },
+    {
+      "name": "@types/qs",
+      "version": "6.15.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+    },
+    {
+      "name": "@types/range-parser",
+      "version": "1.2.7",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+    },
+    {
+      "name": "@types/react",
+      "version": "19.3.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+    },
+    {
+      "name": "@types/react-dom",
+      "version": "19.3.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+    },
+    {
+      "name": "@types/readdir-glob",
+      "version": "1.1.5",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+    },
+    {
+      "name": "@types/send",
+      "version": "1.2.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+    },
+    {
+      "name": "@types/serve-static",
+      "version": "2.2.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+    },
+    {
+      "name": "@typescript/typescript-win32-x64",
+      "version": "7.0.2",
+      "license": "Apache-2.0",
+      "classification": "permissive",
+      "repository": "https://github.com/microsoft/TypeScript.git"
+    },
+    {
+      "name": "@vitejs/plugin-react",
+      "version": "6.1.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/vitejs/vite-plugin-react.git"
+    },
+    {
+      "name": "abort-controller",
+      "version": "3.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/mysticatea/abort-controller.git"
+    },
+    {
+      "name": "accepts",
+      "version": "2.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/accepts"
+    },
+    {
+      "name": "agent-base",
+      "version": "6.0.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/TooTallNate/node-agent-base.git"
+    },
+    {
+      "name": "agent-base",
+      "version": "7.1.4",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/TooTallNate/proxy-agents.git"
+    },
+    {
+      "name": "agent-base",
+      "version": "7.1.4",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/TooTallNate/proxy-agents.git"
+    },
+    {
+      "name": "ansi-regex",
+      "version": "6.3.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "chalk/ansi-regex"
+    },
+    {
+      "name": "ansi-regex",
+      "version": "5.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "chalk/ansi-regex"
+    },
+    {
+      "name": "ansi-regex",
+      "version": "5.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "chalk/ansi-regex"
+    },
+    {
+      "name": "ansi-regex",
+      "version": "5.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "chalk/ansi-regex"
+    },
+    {
+      "name": "ansi-styles",
+      "version": "4.3.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "chalk/ansi-styles"
+    },
+    {
+      "name": "ansi-styles",
+      "version": "6.2.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "chalk/ansi-styles"
+    },
+    {
+      "name": "ansi-styles",
+      "version": "6.2.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "chalk/ansi-styles"
+    },
+    {
+      "name": "append-field",
+      "version": "1.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "http://github.com/LinusU/node-append-field.git"
+    },
+    {
+      "name": "archiver",
+      "version": "7.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/archiverjs/node-archiver.git"
+    },
+    {
+      "name": "archiver-utils",
+      "version": "5.0.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/archiverjs/archiver-utils.git"
+    },
+    {
+      "name": "async",
+      "version": "3.2.6",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/caolan/async.git"
+    },
+    {
+      "name": "asynckit",
+      "version": "0.4.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/alexindigo/asynckit.git"
+    },
+    {
+      "name": "axios",
+      "version": "1.20.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/axios/axios.git"
+    },
+    {
+      "name": "b4a",
+      "version": "1.8.1",
+      "license": "Apache-2.0",
+      "classification": "permissive",
+      "repository": "git+https://github.com/holepunchto/b4a.git"
+    },
+    {
+      "name": "balanced-match",
+      "version": "1.0.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/juliangruber/balanced-match.git"
+    },
+    {
+      "name": "bare-events",
+      "version": "2.9.2",
+      "license": "Apache-2.0",
+      "classification": "permissive",
+      "repository": "git+https://github.com/holepunchto/bare-events.git"
+    },
+    {
+      "name": "bare-fs",
+      "version": "4.8.1",
+      "license": "Apache-2.0",
+      "classification": "permissive",
+      "repository": "git+https://github.com/holepunchto/bare-fs.git"
+    },
+    {
+      "name": "bare-path",
+      "version": "3.1.2",
+      "license": "Apache-2.0",
+      "classification": "permissive",
+      "repository": "git+https://github.com/holepunchto/bare-path.git"
+    },
+    {
+      "name": "bare-stream",
+      "version": "2.13.4",
+      "license": "Apache-2.0",
+      "classification": "permissive",
+      "repository": "git+https://github.com/holepunchto/bare-stream.git"
+    },
+    {
+      "name": "bare-url",
+      "version": "2.5.4",
+      "license": "Apache-2.0",
+      "classification": "permissive",
+      "repository": "git+https://github.com/holepunchto/bare-url.git"
+    },
+    {
+      "name": "base64-js",
+      "version": "1.5.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/beatgammit/base64-js.git"
+    },
+    {
+      "name": "basic-auth",
+      "version": "2.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/basic-auth"
+    },
+    {
+      "name": "bl",
+      "version": "4.1.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/rvagg/bl.git"
+    },
+    {
+      "name": "body-parser",
+      "version": "2.3.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "expressjs/body-parser"
+    },
+    {
+      "name": "brace-expansion",
+      "version": "2.1.4",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/juliangruber/brace-expansion.git"
+    },
+    {
+      "name": "buffer",
+      "version": "6.0.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/feross/buffer.git"
+    },
+    {
+      "name": "buffer",
+      "version": "5.7.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/feross/buffer.git"
+    },
+    {
+      "name": "buffer-crc32",
+      "version": "1.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/brianloveswords/buffer-crc32.git"
+    },
+    {
+      "name": "busboy",
+      "version": "1.6.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "http://github.com/mscdex/busboy.git"
+    },
+    {
+      "name": "bytes",
+      "version": "3.1.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "visionmedia/bytes.js"
+    },
+    {
+      "name": "call-bind-apply-helpers",
+      "version": "1.0.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/ljharb/call-bind-apply-helpers.git"
+    },
+    {
+      "name": "call-bound",
+      "version": "1.0.4",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/ljharb/call-bound.git"
+    },
+    {
+      "name": "canvas",
+      "version": "3.2.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/Automattic/node-canvas.git"
+    },
+    {
+      "name": "chalk",
+      "version": "5.6.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "chalk/chalk"
+    },
+    {
+      "name": "chownr",
+      "version": "1.1.4",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "git://github.com/isaacs/chownr.git"
+    },
+    {
+      "name": "class-variance-authority",
+      "version": "0.7.1",
+      "license": "Apache-2.0",
+      "classification": "permissive",
+      "repository": "https://github.com/joe-bell/cva.git"
+    },
+    {
+      "name": "cliui",
+      "version": "9.0.1",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "yargs/cliui"
+    },
+    {
+      "name": "clsx",
+      "version": "2.1.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "lukeed/clsx"
+    },
+    {
+      "name": "color-convert",
+      "version": "2.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "Qix-/color-convert"
+    },
+    {
+      "name": "color-name",
+      "version": "1.1.4",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git@github.com:colorjs/color-name.git"
+    },
+    {
+      "name": "combined-stream",
+      "version": "1.0.8",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/felixge/node-combined-stream.git"
+    },
+    {
+      "name": "compress-commons",
+      "version": "6.0.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/archiverjs/node-compress-commons.git"
+    },
+    {
+      "name": "concurrently",
+      "version": "10.0.6",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/open-cli-tools/concurrently.git"
+    },
+    {
+      "name": "content-disposition",
+      "version": "1.1.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/content-disposition"
+    },
+    {
+      "name": "content-type",
+      "version": "1.0.5",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/content-type"
+    },
+    {
+      "name": "content-type",
+      "version": "2.1.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/content-type"
+    },
+    {
+      "name": "content-type",
+      "version": "2.1.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/content-type"
+    },
+    {
+      "name": "content-type",
+      "version": "2.1.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/content-type"
+    },
+    {
+      "name": "cookie",
+      "version": "0.7.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/cookie"
+    },
+    {
+      "name": "cookie",
+      "version": "1.1.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/cookie"
+    },
+    {
+      "name": "cookie-signature",
+      "version": "1.2.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/visionmedia/node-cookie-signature.git"
+    },
+    {
+      "name": "core-util-is",
+      "version": "1.0.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/isaacs/core-util-is"
+    },
+    {
+      "name": "cors",
+      "version": "2.8.6",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "expressjs/cors"
+    },
+    {
+      "name": "crc-32",
+      "version": "1.2.2",
+      "license": "Apache-2.0",
+      "classification": "permissive",
+      "repository": "git://github.com/SheetJS/js-crc32.git"
+    },
+    {
+      "name": "crc32-stream",
+      "version": "6.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/archiverjs/node-crc32-stream.git"
+    },
+    {
+      "name": "cross-spawn",
+      "version": "7.0.6",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git@github.com:moxystudio/node-cross-spawn.git"
+    },
+    {
+      "name": "cssstyle",
+      "version": "4.6.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jsdom/cssstyle"
+    },
+    {
+      "name": "csstype",
+      "version": "3.2.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/frenic/csstype"
+    },
+    {
+      "name": "data-uri-to-buffer",
+      "version": "4.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/TooTallNate/node-data-uri-to-buffer.git"
+    },
+    {
+      "name": "data-urls",
+      "version": "5.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jsdom/data-urls"
+    },
+    {
+      "name": "debug",
+      "version": "2.6.9",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/visionmedia/debug.git"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/debug-js/debug.git"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/debug-js/debug.git"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/debug-js/debug.git"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/debug-js/debug.git"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/debug-js/debug.git"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/debug-js/debug.git"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/debug-js/debug.git"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/debug-js/debug.git"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/debug-js/debug.git"
+    },
+    {
+      "name": "decimal.js",
+      "version": "10.6.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/MikeMcl/decimal.js.git"
+    },
+    {
+      "name": "decompress-response",
+      "version": "6.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "sindresorhus/decompress-response"
+    },
+    {
+      "name": "deep-extend",
+      "version": "0.6.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/unclechu/node-deep-extend.git"
+    },
+    {
+      "name": "delayed-stream",
+      "version": "1.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/felixge/node-delayed-stream.git"
+    },
+    {
+      "name": "depd",
+      "version": "2.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "dougwilson/nodejs-depd"
+    },
+    {
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "license": "Apache-2.0",
+      "classification": "permissive",
+      "repository": "git://github.com/lovell/detect-libc.git"
+    },
+    {
+      "name": "dotenv",
+      "version": "18.0.9",
+      "license": "BSD-2-Clause",
+      "classification": "permissive",
+      "repository": "git://github.com/motdotla/dotenv.git"
+    },
+    {
+      "name": "dunder-proto",
+      "version": "1.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/es-shims/dunder-proto.git"
+    },
+    {
+      "name": "eastasianwidth",
+      "version": "0.2.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/komagata/eastasianwidth.git"
+    },
+    {
+      "name": "ee-first",
+      "version": "1.1.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jonathanong/ee-first"
+    },
+    {
+      "name": "emoji-regex",
+      "version": "9.2.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/mathiasbynens/emoji-regex.git"
+    },
+    {
+      "name": "emoji-regex",
+      "version": "10.6.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/mathiasbynens/emoji-regex.git"
+    },
+    {
+      "name": "emoji-regex",
+      "version": "8.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/mathiasbynens/emoji-regex.git"
+    },
+    {
+      "name": "emoji-regex",
+      "version": "8.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/mathiasbynens/emoji-regex.git"
+    },
+    {
+      "name": "emoji-regex",
+      "version": "10.6.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/mathiasbynens/emoji-regex.git"
+    },
+    {
+      "name": "encodeurl",
+      "version": "2.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "pillarjs/encodeurl"
+    },
+    {
+      "name": "end-of-stream",
+      "version": "1.4.5",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/mafintosh/end-of-stream.git"
+    },
+    {
+      "name": "enhanced-resolve",
+      "version": "5.25.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/webpack/enhanced-resolve.git"
+    },
+    {
+      "name": "entities",
+      "version": "6.0.1",
+      "license": "BSD-2-Clause",
+      "classification": "permissive",
+      "repository": "git://github.com/fb55/entities.git"
+    },
+    {
+      "name": "es-define-property",
+      "version": "1.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/ljharb/es-define-property.git"
+    },
+    {
+      "name": "es-errors",
+      "version": "1.3.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/ljharb/es-errors.git"
+    },
+    {
+      "name": "es-object-atoms",
+      "version": "1.1.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/ljharb/es-object-atoms.git"
+    },
+    {
+      "name": "es-set-tostringtag",
+      "version": "2.1.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/es-shims/es-set-tostringtag.git"
+    },
+    {
+      "name": "esbuild",
+      "version": "0.28.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/evanw/esbuild.git"
+    },
+    {
+      "name": "escalade",
+      "version": "3.2.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "lukeed/escalade"
+    },
+    {
+      "name": "escape-html",
+      "version": "1.0.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "component/escape-html"
+    },
+    {
+      "name": "etag",
+      "version": "1.8.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/etag"
+    },
+    {
+      "name": "event-target-shim",
+      "version": "5.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/mysticatea/event-target-shim.git"
+    },
+    {
+      "name": "events",
+      "version": "3.3.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/Gozala/events.git"
+    },
+    {
+      "name": "events-universal",
+      "version": "1.0.1",
+      "license": "Apache-2.0",
+      "classification": "permissive",
+      "repository": "git+https://github.com/holepunchto/events-universal.git"
+    },
+    {
+      "name": "expand-template",
+      "version": "2.0.3",
+      "license": "(MIT OR WTFPL)",
+      "classification": "permissive",
+      "repository": "https://github.com/ralphtheninja/expand-template.git"
+    },
+    {
+      "name": "express",
+      "version": "5.2.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "expressjs/express"
+    },
+    {
+      "name": "fabric",
+      "version": "7.4.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/fabricjs/fabric.js.git"
+    },
+    {
+      "name": "fast-fifo",
+      "version": "1.3.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/mafintosh/fast-fifo.git"
+    },
+    {
+      "name": "fdir",
+      "version": "6.5.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/thecodrr/fdir.git"
+    },
+    {
+      "name": "fetch-blob",
+      "version": "3.2.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/node-fetch/fetch-blob.git"
+    },
+    {
+      "name": "finalhandler",
+      "version": "2.1.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "pillarjs/finalhandler"
+    },
+    {
+      "name": "follow-redirects",
+      "version": "1.16.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+ssh://git@github.com/follow-redirects/follow-redirects.git"
+    },
+    {
+      "name": "foreground-child",
+      "version": "3.3.1",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "git+https://github.com/tapjs/foreground-child.git"
+    },
+    {
+      "name": "form-data",
+      "version": "4.0.6",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/form-data/form-data.git"
+    },
+    {
+      "name": "formdata-polyfill",
+      "version": "4.0.10",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://jimmywarting@github.com/jimmywarting/FormData.git"
+    },
+    {
+      "name": "forwarded",
+      "version": "0.2.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/forwarded"
+    },
+    {
+      "name": "fresh",
+      "version": "2.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/fresh"
+    },
+    {
+      "name": "fs-constants",
+      "version": "1.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/mafintosh/fs-constants.git"
+    },
+    {
+      "name": "function-bind",
+      "version": "1.1.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/Raynos/function-bind.git"
+    },
+    {
+      "name": "get-caller-file",
+      "version": "2.0.5",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "git+https://github.com/stefanpenner/get-caller-file.git"
+    },
+    {
+      "name": "get-east-asian-width",
+      "version": "1.7.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "sindresorhus/get-east-asian-width"
+    },
+    {
+      "name": "get-intrinsic",
+      "version": "1.3.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/ljharb/get-intrinsic.git"
+    },
+    {
+      "name": "get-proto",
+      "version": "1.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/ljharb/get-proto.git"
+    },
+    {
+      "name": "github-from-package",
+      "version": "0.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/substack/github-from-package.git"
+    },
+    {
+      "name": "glob",
+      "version": "10.5.0",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "git://github.com/isaacs/node-glob.git"
+    },
+    {
+      "name": "gopd",
+      "version": "1.2.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/ljharb/gopd.git"
+    },
+    {
+      "name": "graceful-fs",
+      "version": "4.2.11",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "https://github.com/isaacs/node-graceful-fs"
+    },
+    {
+      "name": "has-symbols",
+      "version": "1.1.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/inspect-js/has-symbols.git"
+    },
+    {
+      "name": "has-tostringtag",
+      "version": "1.0.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/inspect-js/has-tostringtag.git"
+    },
+    {
+      "name": "hasown",
+      "version": "2.0.4",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/inspect-js/hasOwn.git"
+    },
+    {
+      "name": "html-encoding-sniffer",
+      "version": "4.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jsdom/html-encoding-sniffer"
+    },
+    {
+      "name": "http-errors",
+      "version": "2.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/http-errors"
+    },
+    {
+      "name": "http-proxy-agent",
+      "version": "7.0.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/TooTallNate/proxy-agents.git"
+    },
+    {
+      "name": "https-proxy-agent",
+      "version": "5.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/TooTallNate/node-https-proxy-agent.git"
+    },
+    {
+      "name": "https-proxy-agent",
+      "version": "7.0.6",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/TooTallNate/proxy-agents.git"
+    },
+    {
+      "name": "iconv-lite",
+      "version": "0.7.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/pillarjs/iconv-lite.git"
+    },
+    {
+      "name": "iconv-lite",
+      "version": "0.6.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/ashtuchkin/iconv-lite.git"
+    },
+    {
+      "name": "ieee754",
+      "version": "1.2.1",
+      "license": "BSD-3-Clause",
+      "classification": "permissive",
+      "repository": "git://github.com/feross/ieee754.git"
+    },
+    {
+      "name": "inherits",
+      "version": "2.0.4",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "git://github.com/isaacs/inherits"
+    },
+    {
+      "name": "ini",
+      "version": "1.3.8",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "git://github.com/isaacs/ini.git"
+    },
+    {
+      "name": "ipaddr.js",
+      "version": "1.9.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/whitequark/ipaddr.js"
+    },
+    {
+      "name": "is-fullwidth-code-point",
+      "version": "3.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "sindresorhus/is-fullwidth-code-point"
+    },
+    {
+      "name": "is-potential-custom-element-name",
+      "version": "1.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/mathiasbynens/is-potential-custom-element-name.git"
+    },
+    {
+      "name": "is-promise",
+      "version": "4.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/then/is-promise.git"
+    },
+    {
+      "name": "is-stream",
+      "version": "2.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "sindresorhus/is-stream"
+    },
+    {
+      "name": "isarray",
+      "version": "1.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/juliangruber/isarray.git"
+    },
+    {
+      "name": "isexe",
+      "version": "2.0.0",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "git+https://github.com/isaacs/isexe.git"
+    },
+    {
+      "name": "jackspeak",
+      "version": "3.4.3",
+      "license": "BlueOak-1.0.0",
+      "classification": "permissive",
+      "repository": "git+https://github.com/isaacs/jackspeak.git"
+    },
+    {
+      "name": "jiti",
+      "version": "2.7.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "unjs/jiti"
+    },
+    {
+      "name": "jsdom",
+      "version": "26.1.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/jsdom/jsdom.git"
+    },
+    {
+      "name": "lazystream",
+      "version": "1.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/jpommerening/node-lazystream.git"
+    },
+    {
+      "name": "lightningcss",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "classification": "weak-copyleft",
+      "repository": "https://github.com/parcel-bundler/lightningcss.git"
+    },
+    {
+      "name": "lightningcss",
+      "version": "1.32.0",
+      "license": "MPL-2.0",
+      "classification": "weak-copyleft",
+      "repository": "https://github.com/parcel-bundler/lightningcss.git"
+    },
+    {
+      "name": "lightningcss-win32-x64-msvc",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "classification": "weak-copyleft",
+      "repository": "https://github.com/parcel-bundler/lightningcss.git"
+    },
+    {
+      "name": "lightningcss-win32-x64-msvc",
+      "version": "1.32.0",
+      "license": "MPL-2.0",
+      "classification": "weak-copyleft",
+      "repository": "https://github.com/parcel-bundler/lightningcss.git"
+    },
+    {
+      "name": "lodash",
+      "version": "4.18.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "lodash/lodash"
+    },
+    {
+      "name": "lru-cache",
+      "version": "10.4.3",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "git://github.com/isaacs/node-lru-cache.git"
+    },
+    {
+      "name": "lucide-react",
+      "version": "1.45.0",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "https://github.com/lucide-icons/lucide.git"
+    },
+    {
+      "name": "magic-string",
+      "version": "0.30.21",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/Rich-Harris/magic-string.git"
+    },
+    {
+      "name": "math-intrinsics",
+      "version": "1.1.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/es-shims/math-intrinsics.git"
+    },
+    {
+      "name": "media-typer",
+      "version": "0.3.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/media-typer"
+    },
+    {
+      "name": "media-typer",
+      "version": "1.1.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/media-typer"
+    },
+    {
+      "name": "media-typer",
+      "version": "1.1.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/media-typer"
+    },
+    {
+      "name": "merge-descriptors",
+      "version": "2.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "sindresorhus/merge-descriptors"
+    },
+    {
+      "name": "mime-db",
+      "version": "1.52.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/mime-db"
+    },
+    {
+      "name": "mime-db",
+      "version": "1.54.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/mime-db"
+    },
+    {
+      "name": "mime-db",
+      "version": "1.54.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/mime-db"
+    },
+    {
+      "name": "mime-db",
+      "version": "1.54.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/mime-db"
+    },
+    {
+      "name": "mime-db",
+      "version": "1.54.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/mime-db"
+    },
+    {
+      "name": "mime-types",
+      "version": "2.1.35",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/mime-types"
+    },
+    {
+      "name": "mime-types",
+      "version": "3.0.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/mime-types"
+    },
+    {
+      "name": "mime-types",
+      "version": "3.0.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/mime-types"
+    },
+    {
+      "name": "mime-types",
+      "version": "3.0.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/mime-types"
+    },
+    {
+      "name": "mime-types",
+      "version": "3.0.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/mime-types"
+    },
+    {
+      "name": "mimic-response",
+      "version": "3.1.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "sindresorhus/mimic-response"
+    },
+    {
+      "name": "minimatch",
+      "version": "9.0.9",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "git://github.com/isaacs/minimatch.git"
+    },
+    {
+      "name": "minimatch",
+      "version": "5.1.9",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "git://github.com/isaacs/minimatch.git"
+    },
+    {
+      "name": "minimist",
+      "version": "1.2.8",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/minimistjs/minimist.git"
+    },
+    {
+      "name": "minipass",
+      "version": "7.1.3",
+      "license": "BlueOak-1.0.0",
+      "classification": "permissive",
+      "repository": "https://github.com/isaacs/minipass"
+    },
+    {
+      "name": "mkdirp-classic",
+      "version": "0.5.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/mafintosh/mkdirp-classic.git"
+    },
+    {
+      "name": "morgan",
+      "version": "1.12.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "expressjs/morgan"
+    },
+    {
+      "name": "ms",
+      "version": "2.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "zeit/ms"
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "vercel/ms"
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "vercel/ms"
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "vercel/ms"
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "vercel/ms"
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "vercel/ms"
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "vercel/ms"
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "vercel/ms"
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "vercel/ms"
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "vercel/ms"
+    },
+    {
+      "name": "multer",
+      "version": "2.5.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/expressjs/multer.git"
+    },
+    {
+      "name": "nanoid",
+      "version": "3.3.19",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "ai/nanoid"
+    },
+    {
+      "name": "napi-build-utils",
+      "version": "2.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/inspiredware/napi-build-utils.git"
+    },
+    {
+      "name": "negotiator",
+      "version": "1.1.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/negotiator"
+    },
+    {
+      "name": "node-abi",
+      "version": "3.96.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/electron/node-abi.git"
+    },
+    {
+      "name": "node-addon-api",
+      "version": "7.1.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/nodejs/node-addon-api.git"
+    },
+    {
+      "name": "node-domexception",
+      "version": "1.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/jimmywarting/node-domexception.git"
+    },
+    {
+      "name": "node-fetch",
+      "version": "3.3.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/node-fetch/node-fetch.git"
+    },
+    {
+      "name": "normalize-path",
+      "version": "3.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jonschlinkert/normalize-path"
+    },
+    {
+      "name": "nwsapi",
+      "version": "2.2.27",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/dperini/nwsapi.git"
+    },
+    {
+      "name": "object-assign",
+      "version": "4.1.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "sindresorhus/object-assign"
+    },
+    {
+      "name": "object-inspect",
+      "version": "1.13.4",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/inspect-js/object-inspect.git"
+    },
+    {
+      "name": "on-finished",
+      "version": "2.4.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/on-finished"
+    },
+    {
+      "name": "on-headers",
+      "version": "1.1.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/on-headers"
+    },
+    {
+      "name": "once",
+      "version": "1.4.0",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "git://github.com/isaacs/once"
+    },
+    {
+      "name": "oxlint",
+      "version": "1.82.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/oxc-project/oxc"
+    },
+    {
+      "name": "package-json-from-dist",
+      "version": "1.0.1",
+      "license": "BlueOak-1.0.0",
+      "classification": "permissive",
+      "repository": "git+https://github.com/isaacs/package-json-from-dist.git"
+    },
+    {
+      "name": "pako",
+      "version": "1.0.11",
+      "license": "(MIT AND Zlib)",
+      "classification": "permissive",
+      "repository": "nodeca/pako"
+    },
+    {
+      "name": "parse5",
+      "version": "7.3.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/inikulin/parse5.git"
+    },
+    {
+      "name": "parseurl",
+      "version": "1.3.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "pillarjs/parseurl"
+    },
+    {
+      "name": "path-key",
+      "version": "3.1.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "sindresorhus/path-key"
+    },
+    {
+      "name": "path-scurry",
+      "version": "1.11.1",
+      "license": "BlueOak-1.0.0",
+      "classification": "permissive",
+      "repository": "git+https://github.com/isaacs/path-scurry"
+    },
+    {
+      "name": "path-to-regexp",
+      "version": "8.4.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/pillarjs/path-to-regexp.git"
+    },
+    {
+      "name": "pdf-lib",
+      "version": "1.17.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/Hopding/pdf-lib.git"
+    },
+    {
+      "name": "pdfjs-dist",
+      "version": "6.4.299",
+      "license": "Apache-2.0",
+      "classification": "permissive",
+      "repository": "git+https://github.com/mozilla/pdf.js.git"
+    },
+    {
+      "name": "picocolors",
+      "version": "1.1.1",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "alexeyraspopov/picocolors"
+    },
+    {
+      "name": "picomatch",
+      "version": "4.0.7",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "micromatch/picomatch"
+    },
+    {
+      "name": "postcss",
+      "version": "8.5.28",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "postcss/postcss"
+    },
+    {
+      "name": "prebuild-install",
+      "version": "7.1.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/prebuild/prebuild-install.git"
+    },
+    {
+      "name": "process",
+      "version": "0.11.10",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/shtylman/node-process.git"
+    },
+    {
+      "name": "process-nextick-args",
+      "version": "2.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/calvinmetcalf/process-nextick-args.git"
+    },
+    {
+      "name": "proxy-addr",
+      "version": "2.0.7",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/proxy-addr"
+    },
+    {
+      "name": "proxy-from-env",
+      "version": "2.1.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/Rob--W/proxy-from-env.git"
+    },
+    {
+      "name": "pump",
+      "version": "3.0.4",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/mafintosh/pump.git"
+    },
+    {
+      "name": "punycode",
+      "version": "2.3.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/mathiasbynens/punycode.js.git"
+    },
+    {
+      "name": "qs",
+      "version": "6.15.3",
+      "license": "BSD-3-Clause",
+      "classification": "permissive",
+      "repository": "https://github.com/ljharb/qs.git"
+    },
+    {
+      "name": "range-parser",
+      "version": "1.3.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/range-parser"
+    },
+    {
+      "name": "raw-body",
+      "version": "3.0.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "stream-utils/raw-body"
+    },
+    {
+      "name": "rc",
+      "version": "1.2.8",
+      "license": "(BSD-2-Clause OR MIT OR Apache-2.0)",
+      "classification": "permissive",
+      "repository": "https://github.com/dominictarr/rc.git"
+    },
+    {
+      "name": "react",
+      "version": "19.3.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/react/react.git"
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/react/react.git"
+    },
+    {
+      "name": "react-router",
+      "version": "7.18.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/remix-run/react-router"
+    },
+    {
+      "name": "react-router-dom",
+      "version": "7.18.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/remix-run/react-router"
+    },
+    {
+      "name": "readable-stream",
+      "version": "4.7.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/nodejs/readable-stream"
+    },
+    {
+      "name": "readable-stream",
+      "version": "3.6.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/nodejs/readable-stream"
+    },
+    {
+      "name": "readable-stream",
+      "version": "2.3.8",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/nodejs/readable-stream"
+    },
+    {
+      "name": "readable-stream",
+      "version": "3.6.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/nodejs/readable-stream"
+    },
+    {
+      "name": "readdir-glob",
+      "version": "1.1.3",
+      "license": "Apache-2.0",
+      "classification": "permissive",
+      "repository": "git://github.com/Yqnn/node-readdir-glob.git"
+    },
+    {
+      "name": "rolldown",
+      "version": "1.2.8",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/rolldown/rolldown.git"
+    },
+    {
+      "name": "router",
+      "version": "2.2.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "pillarjs/router"
+    },
+    {
+      "name": "rrweb-cssom",
+      "version": "0.8.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "rrweb-io/CSSOM"
+    },
+    {
+      "name": "rxjs",
+      "version": "7.8.2",
+      "license": "Apache-2.0",
+      "classification": "permissive",
+      "repository": "https://github.com/reactivex/rxjs.git"
+    },
+    {
+      "name": "safe-buffer",
+      "version": "5.2.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/feross/safe-buffer.git"
+    },
+    {
+      "name": "safe-buffer",
+      "version": "5.1.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/feross/safe-buffer.git"
+    },
+    {
+      "name": "safe-buffer",
+      "version": "5.1.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/feross/safe-buffer.git"
+    },
+    {
+      "name": "safer-buffer",
+      "version": "2.1.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/ChALkeR/safer-buffer.git"
+    },
+    {
+      "name": "saxes",
+      "version": "6.0.0",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "https://github.com/lddubeau/saxes.git"
+    },
+    {
+      "name": "scheduler",
+      "version": "0.28.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/react/react.git"
+    },
+    {
+      "name": "semver",
+      "version": "7.8.5",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "git+https://github.com/npm/node-semver.git"
+    },
+    {
+      "name": "send",
+      "version": "1.2.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "pillarjs/send"
+    },
+    {
+      "name": "serve-static",
+      "version": "2.2.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "expressjs/serve-static"
+    },
+    {
+      "name": "set-cookie-parser",
+      "version": "2.7.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "nfriedly/set-cookie-parser"
+    },
+    {
+      "name": "setprototypeof",
+      "version": "1.2.0",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "https://github.com/wesleytodd/setprototypeof.git"
+    },
+    {
+      "name": "shebang-command",
+      "version": "2.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "kevva/shebang-command"
+    },
+    {
+      "name": "shebang-regex",
+      "version": "3.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "sindresorhus/shebang-regex"
+    },
+    {
+      "name": "shell-quote",
+      "version": "1.12.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "http://github.com/ljharb/shell-quote.git"
+    },
+    {
+      "name": "side-channel",
+      "version": "1.1.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/ljharb/side-channel.git"
+    },
+    {
+      "name": "side-channel-list",
+      "version": "1.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/ljharb/side-channel-list.git"
+    },
+    {
+      "name": "side-channel-map",
+      "version": "1.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/ljharb/side-channel-map.git"
+    },
+    {
+      "name": "side-channel-weakmap",
+      "version": "1.0.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/ljharb/side-channel-weakmap.git"
+    },
+    {
+      "name": "signal-exit",
+      "version": "4.1.0",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "https://github.com/tapjs/signal-exit.git"
+    },
+    {
+      "name": "simple-concat",
+      "version": "1.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/feross/simple-concat.git"
+    },
+    {
+      "name": "simple-get",
+      "version": "4.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/feross/simple-get.git"
+    },
+    {
+      "name": "source-map-js",
+      "version": "1.2.1",
+      "license": "BSD-3-Clause",
+      "classification": "permissive",
+      "repository": "7rulnik/source-map-js"
+    },
+    {
+      "name": "statuses",
+      "version": "2.0.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/statuses"
+    },
+    {
+      "name": "streamsearch",
+      "version": "1.1.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "http://github.com/mscdex/streamsearch.git"
+    },
+    {
+      "name": "streamx",
+      "version": "2.28.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/mafintosh/streamx.git"
+    },
+    {
+      "name": "string_decoder",
+      "version": "1.3.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/nodejs/string_decoder.git"
+    },
+    {
+      "name": "string_decoder",
+      "version": "1.1.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/nodejs/string_decoder.git"
+    },
+    {
+      "name": "string-width",
+      "version": "5.1.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "sindresorhus/string-width"
+    },
+    {
+      "name": "string-width",
+      "version": "4.2.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "sindresorhus/string-width"
+    },
+    {
+      "name": "string-width",
+      "version": "7.2.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "sindresorhus/string-width"
+    },
+    {
+      "name": "string-width",
+      "version": "4.2.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "sindresorhus/string-width"
+    },
+    {
+      "name": "string-width",
+      "version": "7.2.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "sindresorhus/string-width"
+    },
+    {
+      "name": "strip-ansi",
+      "version": "7.2.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "chalk/strip-ansi"
+    },
+    {
+      "name": "strip-ansi",
+      "version": "6.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "chalk/strip-ansi"
+    },
+    {
+      "name": "strip-ansi",
+      "version": "6.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "chalk/strip-ansi"
+    },
+    {
+      "name": "strip-ansi",
+      "version": "6.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "chalk/strip-ansi"
+    },
+    {
+      "name": "strip-json-comments",
+      "version": "2.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "sindresorhus/strip-json-comments"
+    },
+    {
+      "name": "supports-color",
+      "version": "10.2.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "chalk/supports-color"
+    },
+    {
+      "name": "symbol-tree",
+      "version": "3.2.4",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/jsdom/js-symbol-tree.git"
+    },
+    {
+      "name": "tailwind-merge",
+      "version": "3.7.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/dcastil/tailwind-merge.git"
+    },
+    {
+      "name": "tailwindcss",
+      "version": "4.3.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/tailwindlabs/tailwindcss.git"
+    },
+    {
+      "name": "tapable",
+      "version": "2.3.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "http://github.com/webpack/tapable.git"
+    },
+    {
+      "name": "tar-fs",
+      "version": "2.1.5",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/mafintosh/tar-fs.git"
+    },
+    {
+      "name": "tar-stream",
+      "version": "3.2.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/mafintosh/tar-stream.git"
+    },
+    {
+      "name": "tar-stream",
+      "version": "2.2.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/mafintosh/tar-stream.git"
+    },
+    {
+      "name": "teex",
+      "version": "1.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/mafintosh/teex.git"
+    },
+    {
+      "name": "text-decoder",
+      "version": "1.2.7",
+      "license": "Apache-2.0",
+      "classification": "permissive",
+      "repository": "git+https://github.com/holepunchto/text-decoder.git"
+    },
+    {
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/SuperchupuDev/tinyglobby.git"
+    },
+    {
+      "name": "tldts",
+      "version": "6.1.86",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+ssh://git@github.com/remusao/tldts.git"
+    },
+    {
+      "name": "tldts-core",
+      "version": "6.1.86",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+ssh://git@github.com/remusao/tldts.git"
+    },
+    {
+      "name": "toidentifier",
+      "version": "1.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "component/toidentifier"
+    },
+    {
+      "name": "tough-cookie",
+      "version": "5.1.2",
+      "license": "BSD-3-Clause",
+      "classification": "permissive",
+      "repository": "git://github.com/salesforce/tough-cookie.git"
+    },
+    {
+      "name": "tr46",
+      "version": "5.1.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/jsdom/tr46"
+    },
+    {
+      "name": "tree-kill",
+      "version": "1.2.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/pkrumins/node-tree-kill.git"
+    },
+    {
+      "name": "tslib",
+      "version": "1.14.1",
+      "license": "0BSD",
+      "classification": "permissive",
+      "repository": "https://github.com/Microsoft/tslib.git"
+    },
+    {
+      "name": "tslib",
+      "version": "2.8.1",
+      "license": "0BSD",
+      "classification": "permissive",
+      "repository": "https://github.com/Microsoft/tslib.git"
+    },
+    {
+      "name": "tslib",
+      "version": "2.8.1",
+      "license": "0BSD",
+      "classification": "permissive",
+      "repository": "https://github.com/Microsoft/tslib.git"
+    },
+    {
+      "name": "tslib",
+      "version": "2.8.1",
+      "license": "0BSD",
+      "classification": "permissive",
+      "repository": "https://github.com/Microsoft/tslib.git"
+    },
+    {
+      "name": "tslib",
+      "version": "2.8.1",
+      "license": "0BSD",
+      "classification": "permissive",
+      "repository": "https://github.com/Microsoft/tslib.git"
+    },
+    {
+      "name": "tslib",
+      "version": "2.8.1",
+      "license": "0BSD",
+      "classification": "permissive",
+      "repository": "https://github.com/Microsoft/tslib.git"
+    },
+    {
+      "name": "tsx",
+      "version": "4.23.15",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "privatenumber/tsx"
+    },
+    {
+      "name": "tunnel-agent",
+      "version": "0.6.0",
+      "license": "Apache-2.0",
+      "classification": "permissive",
+      "repository": "https://github.com/mikeal/tunnel-agent"
+    },
+    {
+      "name": "type-is",
+      "version": "1.6.18",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/type-is"
+    },
+    {
+      "name": "type-is",
+      "version": "2.1.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/type-is"
+    },
+    {
+      "name": "type-is",
+      "version": "2.1.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/type-is"
+    },
+    {
+      "name": "typescript",
+      "version": "7.0.2",
+      "license": "Apache-2.0",
+      "classification": "permissive",
+      "repository": "https://github.com/microsoft/TypeScript.git"
+    },
+    {
+      "name": "undici-types",
+      "version": "8.9.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/nodejs/undici.git"
+    },
+    {
+      "name": "unpipe",
+      "version": "1.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "stream-utils/unpipe"
+    },
+    {
+      "name": "util-deprecate",
+      "version": "1.0.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git://github.com/TooTallNate/util-deprecate.git"
+    },
+    {
+      "name": "vary",
+      "version": "1.1.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jshttp/vary"
+    },
+    {
+      "name": "vite",
+      "version": "8.3.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/vitejs/vite.git"
+    },
+    {
+      "name": "w3c-xmlserializer",
+      "version": "5.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jsdom/w3c-xmlserializer"
+    },
+    {
+      "name": "web-streams-polyfill",
+      "version": "3.3.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/MattiasBuelens/web-streams-polyfill.git"
+    },
+    {
+      "name": "webidl-conversions",
+      "version": "7.0.0",
+      "license": "BSD-2-Clause",
+      "classification": "permissive",
+      "repository": "jsdom/webidl-conversions"
+    },
+    {
+      "name": "whatwg-encoding",
+      "version": "3.1.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jsdom/whatwg-encoding"
+    },
+    {
+      "name": "whatwg-mimetype",
+      "version": "4.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jsdom/whatwg-mimetype"
+    },
+    {
+      "name": "whatwg-url",
+      "version": "14.2.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "jsdom/whatwg-url"
+    },
+    {
+      "name": "which",
+      "version": "2.0.2",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "git://github.com/isaacs/node-which.git"
+    },
+    {
+      "name": "wrap-ansi",
+      "version": "8.1.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "chalk/wrap-ansi"
+    },
+    {
+      "name": "wrap-ansi",
+      "version": "7.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "chalk/wrap-ansi"
+    },
+    {
+      "name": "wrap-ansi",
+      "version": "9.0.2",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "chalk/wrap-ansi"
+    },
+    {
+      "name": "wrappy",
+      "version": "1.0.2",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "https://github.com/npm/wrappy"
+    },
+    {
+      "name": "ws",
+      "version": "8.21.3",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "git+https://github.com/websockets/ws.git"
+    },
+    {
+      "name": "xml-name-validator",
+      "version": "5.0.0",
+      "license": "Apache-2.0",
+      "classification": "permissive",
+      "repository": "jsdom/xml-name-validator"
+    },
+    {
+      "name": "xmlchars",
+      "version": "2.2.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/lddubeau/xmlchars.git"
+    },
+    {
+      "name": "y18n",
+      "version": "5.0.8",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "yargs/y18n"
+    },
+    {
+      "name": "yargs",
+      "version": "18.0.0",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/yargs/yargs.git"
+    },
+    {
+      "name": "yargs-parser",
+      "version": "22.0.0",
+      "license": "ISC",
+      "classification": "permissive",
+      "repository": "https://github.com/yargs/yargs-parser.git"
+    },
+    {
+      "name": "zip-stream",
+      "version": "6.0.1",
+      "license": "MIT",
+      "classification": "permissive",
+      "repository": "https://github.com/archiverjs/node-zip-stream.git"
+    }
+  ]
+}

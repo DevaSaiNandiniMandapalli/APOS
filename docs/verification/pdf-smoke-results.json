@@ -1,0 +1,250 @@
+{
+  "generatedAt": "2026-11-22T07:27:32.408Z",
+  "total": 40,
+  "passed": 38,
+  "failed": 0,
+  "skipped": 0,
+  "blocked": 2,
+  "results": [
+    {
+      "project": "S-PDF",
+      "operation": "PDF info",
+      "status": "pass",
+      "detail": "3 pages reported in 111 ms"
+    },
+    {
+      "project": "S-PDF",
+      "operation": "Organize / extract",
+      "status": "pass",
+      "detail": "2-page PDF, 1345 bytes, 39 ms"
+    },
+    {
+      "project": "S-PDF",
+      "operation": "Split",
+      "status": "pass",
+      "detail": "ZIP archive, 2204 bytes, 73 ms"
+    },
+    {
+      "project": "S-PDF",
+      "operation": "Watermark",
+      "status": "pass",
+      "detail": "2648 bytes, 57 ms"
+    },
+    {
+      "project": "S-PDF",
+      "operation": "Page numbers",
+      "status": "pass",
+      "detail": "2386 bytes, 34 ms"
+    },
+    {
+      "project": "S-PDF",
+      "operation": "Images to PDF",
+      "status": "pass",
+      "detail": "6341 bytes, 113 ms"
+    },
+    {
+      "project": "S-PDF",
+      "operation": "Read page content",
+      "status": "pass",
+      "detail": "3 object(s), 339 ms"
+    },
+    {
+      "project": "S-PDF",
+      "operation": "Edit / annotate",
+      "status": "pass",
+      "detail": "2033 bytes, 9 ms"
+    },
+    {
+      "project": "S-PDF",
+      "operation": "PDF to Word (converter)",
+      "status": "pass",
+      "detail": "DOCX, 37122 bytes, 357 ms"
+    },
+    {
+      "project": "S-PDF",
+      "operation": "PDF to images (converter)",
+      "status": "pass",
+      "detail": "ZIP, 30721 bytes, 182 ms"
+    },
+    {
+      "project": "S-PDF",
+      "operation": "Compress (converter)",
+      "status": "pass",
+      "detail": "1625 bytes, 64 ms"
+    },
+    {
+      "project": "S-PDF",
+      "operation": "Word to PDF (converter)",
+      "status": "blocked",
+      "detail": "requires LibreOffice"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "Upload",
+      "status": "pass",
+      "detail": "2 files registered"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "Merge",
+      "status": "pass",
+      "detail": "1 output(s) [объединено (4).pdf], 171 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "Split",
+      "status": "pass",
+      "detail": "3 output(s) [sample-3page_стр_1 (4).pdf, sample-3page_стр_2 (4).pdf, sample-3page_стр_3 (4).pdf], 124 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "Remove pages",
+      "status": "pass",
+      "detail": "1 output(s) [sample-3page_без_страниц (2).pdf], 72 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "Organize pages",
+      "status": "pass",
+      "detail": "1 output(s) [sample-3page_упорядочено (2).pdf], 61 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "Rotate",
+      "status": "pass",
+      "detail": "1 output(s) [sample-3page_повёрнуто (4).pdf], 58 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "Compress",
+      "status": "blocked",
+      "detail": "requires Ghostscript"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "Repair",
+      "status": "pass",
+      "detail": "1 output(s) [sample-3page_восстановлено (2).pdf], 92 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "PDF to images",
+      "status": "pass",
+      "detail": "1 output(s) [sample-3page_jpg (2).zip], 240 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "PDF to text",
+      "status": "pass",
+      "detail": "1 output(s) [sample-3page (2).txt], 42 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "PDF to Markdown",
+      "status": "pass",
+      "detail": "1 output(s) [sample-3page (2).md], 7847 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "PDF to Word",
+      "status": "pass",
+      "detail": "1 output(s) [sample-3page (2).docx], 900 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "PDF to Excel",
+      "status": "pass",
+      "detail": "1 output(s) [sample-3page (2).xlsx], 1289 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "PDF to PowerPoint",
+      "status": "pass",
+      "detail": "1 output(s) [sample-3page (2).pptx], 794 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "Page numbers",
+      "status": "pass",
+      "detail": "1 output(s) [sample-3page_нумерация (2).pdf], 304 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "Watermark",
+      "status": "pass",
+      "detail": "1 output(s) [sample-3page_водяной_знак (2).pdf], 221 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "Metadata",
+      "status": "pass",
+      "detail": "1 output(s) [sample-3page_метаданные (2).pdf], 79 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "Flatten",
+      "status": "pass",
+      "detail": "1 output(s) [sample-3page_сведено (2).pdf], 78 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "Compare",
+      "status": "pass",
+      "detail": "1 output(s) [сравнение_sample-3page_и_sample-2page (2).pdf], 1061 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "Protect",
+      "status": "pass",
+      "detail": "1 output(s) [sample-3page_защищено (4).pdf], 316 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "Images to PDF",
+      "status": "pass",
+      "detail": "1 output(s), 142 ms"
+    },
+    {
+      "project": "PDF Master",
+      "operation": "Unlock",
+      "status": "pass",
+      "detail": "1 output(s), 356 ms"
+    },
+    {
+      "project": "PDF Toolkit",
+      "operation": "Merge",
+      "status": "pass",
+      "detail": "merged (5).pdf, 127 ms"
+    },
+    {
+      "project": "PDF Toolkit",
+      "operation": "Split",
+      "status": "pass",
+      "detail": "sample-3page-split (5).zip, 54 ms"
+    },
+    {
+      "project": "PDF Toolkit",
+      "operation": "Compress",
+      "status": "pass",
+      "detail": "sample-3page-compressed (5).pdf, 27 ms"
+    },
+    {
+      "project": "PDF Toolkit",
+      "operation": "Protect",
+      "status": "pass",
+      "detail": "sample-3page-protected (5).pdf, 15 ms"
+    },
+    {
+      "project": "PDF Toolkit",
+      "operation": "Unprotect",
+      "status": "pass",
+      "detail": "sample-protected-unlocked (5).pdf, 58 ms"
+    },
+    {
+      "project": "PDF Toolkit",
+      "operation": "Rotate / reorder",
+      "status": "pass",
+      "detail": "sample-3page-edited (3).pdf, 44 ms"
+    }
+  ]
+}

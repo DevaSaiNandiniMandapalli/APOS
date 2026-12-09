@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-11-25T14:53:29.267Z",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "requestCount": 119,
+  "failedRequests": [
+    {
+      "url": "http://127.0.0.1:5173/api/dev/status",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "results": [
+    {
+      "name": "No external document/network request",
+      "status": "pass",
+      "detail": "119 request(s), all loopback",
+      "external": []
+    },
+    {
+      "name": "No local engine/server fallback",
+      "status": "pass",
+      "detail": "no request to pdfcpu/S-PDF/PDF Master ports",
+      "enginePorts": []
+    },
+    {
+      "name": "Expected local dev status request only",
+      "status": "pass",
+      "detail": "all requests are APOS dev-origin assets/API"
+    }
+  ]
+}

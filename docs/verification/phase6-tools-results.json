@@ -1,0 +1,613 @@
+{
+  "date": "2026-12-09T10:52:02.894Z",
+  "browser": "msedge",
+  "passed": 121,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Protect discloses AES-256",
+      "status": "pass",
+      "detail": "AES-256 appears in the workspace and result"
+    },
+    {
+      "name": "Protect clears password fields",
+      "status": "pass",
+      "detail": "user and owner password values are empty after processing"
+    },
+    {
+      "name": "Protect output is genuinely encrypted",
+      "status": "pass",
+      "detail": "encrypted=true V=5 R=6 CFM=/AESV3"
+    },
+    {
+      "name": "Protect blank/wrong passwords rejected",
+      "status": "pass",
+      "detail": "blank password decrypt result=0"
+    },
+    {
+      "name": "Protect user password opens 3 pages",
+      "status": "pass",
+      "detail": "pages=3 result=1"
+    },
+    {
+      "name": "Protect leaves source unchanged",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Protect does not store or URL-encode passwords",
+      "status": "pass",
+      "detail": "passwords absent from browser storage and request URLs"
+    },
+    {
+      "name": "Protect makes no external requests",
+      "status": "pass",
+      "detail": "0 external request(s)"
+    },
+    {
+      "name": "Protect has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "Unlock removes encryption",
+      "status": "pass",
+      "detail": "encrypted=false pages=3"
+    },
+    {
+      "name": "Unlock preserves page text",
+      "status": "pass",
+      "detail": "report heading extracted from the decrypted output"
+    },
+    {
+      "name": "Unlock makes no external requests",
+      "status": "pass",
+      "detail": "0 external request(s)"
+    },
+    {
+      "name": "Unlock has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "Sign inspects certificate identity",
+      "status": "pass",
+      "detail": "subject and self-signed status shown"
+    },
+    {
+      "name": "Sign creates a cryptographically intact signature",
+      "status": "pass",
+      "detail": "signatures=1 valid=true"
+    },
+    {
+      "name": "Sign reports self-signed trust honestly",
+      "status": "pass",
+      "detail": "trusted=false selfSigned=true"
+    },
+    {
+      "name": "Sign output contains a signature field",
+      "status": "pass",
+      "detail": "signature fields=1"
+    },
+    {
+      "name": "Sign does not store certificate password",
+      "status": "pass",
+      "detail": "certificate password absent from storage and request URLs"
+    },
+    {
+      "name": "Sign UI verifies the downloaded signature",
+      "status": "pass",
+      "detail": "UI reports intact signature for the exported file"
+    },
+    {
+      "name": "Sign makes no external requests",
+      "status": "pass",
+      "detail": "0 external request(s)"
+    },
+    {
+      "name": "Sign has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "Repair reports source and output page counts",
+      "status": "pass",
+      "detail": "3 source pages and 3 repaired pages reported"
+    },
+    {
+      "name": "Repair output reopens with the same page count",
+      "status": "pass",
+      "detail": "pages=3"
+    },
+    {
+      "name": "Repair makes no external requests",
+      "status": "pass",
+      "detail": "0 external request(s)"
+    },
+    {
+      "name": "Repair has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "Optimize output preserves 3 pages",
+      "status": "pass",
+      "detail": "pages=3"
+    },
+    {
+      "name": "Optimize measures actual output bytes",
+      "status": "pass",
+      "detail": "download=11353 bytes"
+    },
+    {
+      "name": "Optimize reports a real size outcome",
+      "status": "pass",
+      "detail": "report shows measured bytes and percentage"
+    },
+    {
+      "name": "Optimize makes no external requests",
+      "status": "pass",
+      "detail": "0 external request(s)"
+    },
+    {
+      "name": "Optimize has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "Flatten removes AcroForm fields",
+      "status": "pass",
+      "detail": "fields=0"
+    },
+    {
+      "name": "Flatten preserves visible field text",
+      "status": "pass",
+      "detail": "flattened text extraction contains the field value"
+    },
+    {
+      "name": "Flatten makes no external requests",
+      "status": "pass",
+      "detail": "0 external request(s)"
+    },
+    {
+      "name": "Flatten has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "OCR reports rasterized searchable output",
+      "status": "pass",
+      "detail": "rasterized output and text layer disclosed"
+    },
+    {
+      "name": "OCR output has one page",
+      "status": "pass",
+      "detail": "pages=1"
+    },
+    {
+      "name": "OCR output has an extractable text layer",
+      "status": "pass",
+      "detail": "extracted=\"APOS OCR TEST 2026\\nSearchable local document\\nReference line three\""
+    },
+    {
+      "name": "OCR uses only local assets",
+      "status": "pass",
+      "detail": "0 external request(s)"
+    },
+    {
+      "name": "OCR makes no security or conversion API request",
+      "status": "pass",
+      "detail": "no document upload endpoint contacted during local OCR"
+    },
+    {
+      "name": "OCR has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "OCR PDF preserves multi-page order",
+      "status": "pass",
+      "detail": "pages=2"
+    },
+    {
+      "name": "OCR PDF embeds searchable text for both pages",
+      "status": "pass",
+      "detail": "extracted=\"APOS OCR TEST 2026\\nSearchable local document\\nReference line three\\nAPOS OCR PAGE TWO\\n\""
+    },
+    {
+      "name": "OCR PDF uses only local assets",
+      "status": "pass",
+      "detail": "0 external request(s)"
+    },
+    {
+      "name": "OCR PDF has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "light theme protect-pdf",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme unlock-pdf",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme sign-pdf",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme repair-pdf",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme optimize-pdf",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme flatten-pdf",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme ocr-pdf",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "dark theme protect-pdf",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme unlock-pdf",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme sign-pdf",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme repair-pdf",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme optimize-pdf",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme flatten-pdf",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme ocr-pdf",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "protect-pdf responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "protect-pdf responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "protect-pdf responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "protect-pdf responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "protect-pdf responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "protect-pdf responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "protect-pdf responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "protect-pdf responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "protect-pdf responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "unlock-pdf responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "unlock-pdf responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "unlock-pdf responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "unlock-pdf responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "unlock-pdf responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "unlock-pdf responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "unlock-pdf responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "unlock-pdf responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "unlock-pdf responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "sign-pdf responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "sign-pdf responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "sign-pdf responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "sign-pdf responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "sign-pdf responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "sign-pdf responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "sign-pdf responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "sign-pdf responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "sign-pdf responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "repair-pdf responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "repair-pdf responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "repair-pdf responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "repair-pdf responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "repair-pdf responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "repair-pdf responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "repair-pdf responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "repair-pdf responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "repair-pdf responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "optimize-pdf responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "optimize-pdf responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "optimize-pdf responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "optimize-pdf responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "optimize-pdf responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "optimize-pdf responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "optimize-pdf responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "optimize-pdf responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "optimize-pdf responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "flatten-pdf responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "flatten-pdf responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "flatten-pdf responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "flatten-pdf responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "flatten-pdf responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "flatten-pdf responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "flatten-pdf responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "flatten-pdf responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "flatten-pdf responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "ocr-pdf responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "ocr-pdf responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "ocr-pdf responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "ocr-pdf responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "ocr-pdf responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "ocr-pdf responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "ocr-pdf responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "ocr-pdf responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "ocr-pdf responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Keep Docker builds focused on application sources and deployment files.
+node_modules/
+**/node_modules/
+apps/apos-web/dist/
+apps/apos-api/.venv/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+.apos/
+acquisitions/
+tools/
+backups/
+docs/
+.git/
+deploy/certs/
+deploy/.state/
+deploy/env/.env.production
+*.tsbuildinfo
+.DS_Store

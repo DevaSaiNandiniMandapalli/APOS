@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local runtime state (process ids, logs, generated status)
+.apos/
+tools/
+
+# Acquired upstream repositories are reference material with their own git
+# history and licenses. They stay local-only; APOS records their tool
+# lineage by name in the catalogue instead of embedding their code.
+acquisitions/
+
+# Environment files - never commit secrets
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Backups are local-only
+backups/*
+!backups/README.md
+
+# Phase 10 deployment secrets and local release state
+deploy/env/.env.production
+deploy/certs/
+deploy/.state/

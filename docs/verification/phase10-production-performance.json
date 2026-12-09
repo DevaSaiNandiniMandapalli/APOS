@@ -1,0 +1,131 @@
+{
+  "date": "2026-11-25T14:54:19.572Z",
+  "base": "http://127.0.0.1:8080",
+  "frontend": {
+    "status": 200,
+    "htmlBytes": 820,
+    "firstByteMs": 131,
+    "asset": {
+      "path": "/assets/index-BtCx5x5A.js",
+      "status": 200,
+      "bytes": 446292,
+      "durationMs": 41
+    }
+  },
+  "health": {
+    "count": 50,
+    "statuses": [
+      200
+    ],
+    "minMs": 4,
+    "p50Ms": 5,
+    "p95Ms": 6,
+    "maxMs": 7
+  },
+  "sequentialConversions": [
+    {
+      "status": 200,
+      "durationMs": 254,
+      "outputBytes": 65859,
+      "valid": true,
+      "code": null
+    },
+    {
+      "status": 200,
+      "durationMs": 125,
+      "outputBytes": 65859,
+      "valid": true,
+      "code": null
+    },
+    {
+      "status": 200,
+      "durationMs": 110,
+      "outputBytes": 65859,
+      "valid": true,
+      "code": null
+    }
+  ],
+  "concurrentConversions": [
+    {
+      "status": 200,
+      "durationMs": 264,
+      "outputBytes": 65859,
+      "valid": true,
+      "code": null
+    },
+    {
+      "status": 200,
+      "durationMs": 584,
+      "outputBytes": 65859,
+      "valid": true,
+      "code": null
+    },
+    {
+      "status": 200,
+      "durationMs": 583,
+      "outputBytes": 65859,
+      "valid": true,
+      "code": null
+    },
+    {
+      "status": 200,
+      "durationMs": 779,
+      "outputBytes": 65859,
+      "valid": true,
+      "code": null
+    }
+  ],
+  "concurrentWallMs": 782,
+  "readiness": {
+    "status": "ready",
+    "service": "apos-api",
+    "version": "0.6.0",
+    "components": {
+      "temporaryStorage": "ok",
+      "diskFreeMb": 955673,
+      "diskSpace": "ok",
+      "coreEngines": "ok",
+      "officeToPdf": "conditional"
+    }
+  },
+  "containerStats": [
+    {
+      "name": "apos-api-1",
+      "memory": "190.4MiB / 2GiB",
+      "cpu": "0.19%"
+    },
+    {
+      "name": "apos-web-1",
+      "memory": "13.5MiB / 256MiB",
+      "cpu": "0.00%"
+    }
+  ],
+  "tempOutputDirs": {
+    "before": 0,
+    "after": 0
+  },
+  "memoryBefore": [
+    {
+      "name": "apos-api-1",
+      "memory": "181.7MiB / 2GiB",
+      "cpu": "0.22%"
+    },
+    {
+      "name": "apos-web-1",
+      "memory": "13.19MiB / 256MiB",
+      "cpu": "0.00%"
+    }
+  ],
+  "summary": {
+    "frontendFirstByteMs": 131,
+    "healthP50Ms": 5,
+    "healthP95Ms": 6,
+    "sequentialConversionMs": [
+      254,
+      125,
+      110
+    ],
+    "concurrentWallMs": 782,
+    "allConversionsValid": true
+  }
+}

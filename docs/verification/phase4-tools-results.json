@@ -1,0 +1,1169 @@
+{
+  "generatedAt": "2026-12-09T10:48:22.351Z",
+  "total": 175,
+  "passed": 175,
+  "failed": 0,
+  "results": [
+    {
+      "name": "PDF to Images PNG",
+      "status": "pass",
+      "detail": "3 PNG files; first 1240x1753",
+      "names": [
+        "phase4-report-page-001.png",
+        "phase4-report-page-002.png",
+        "phase4-report-page-003.png"
+      ]
+    },
+    {
+      "name": "PDF to Images JPEG",
+      "status": "pass",
+      "detail": "phase4-mixed-page-001.jpg; 533x800"
+    },
+    {
+      "name": "PDF to Images source untouched",
+      "status": "pass",
+      "detail": "source fixture hash unchanged"
+    },
+    {
+      "name": "PDF to Images no console errors",
+      "status": "pass",
+      "detail": "no console/page errors"
+    },
+    {
+      "name": "Images to PDF",
+      "status": "pass",
+      "detail": "3 pages; sizes 792x612, 792x612, 792x612; images 1,1,1"
+    },
+    {
+      "name": "Images to PDF source untouched",
+      "status": "pass",
+      "detail": "PNG/JPEG/WebP fixture hashes unchanged"
+    },
+    {
+      "name": "Images to PDF no console errors",
+      "status": "pass",
+      "detail": "no console/page errors"
+    },
+    {
+      "name": "Markdown file upload",
+      "status": "pass",
+      "detail": "Markdown source loaded into the editor"
+    },
+    {
+      "name": "Markdown to PDF",
+      "status": "pass",
+      "detail": "1 page(s); text/tables/code/footer checked",
+      "missing": []
+    },
+    {
+      "name": "Markdown to PDF no console errors",
+      "status": "pass",
+      "detail": "no console/page errors"
+    },
+    {
+      "name": "PDF to Word disclosure gate",
+      "status": "pass",
+      "detail": "convert button is disabled before acknowledging the local service"
+    },
+    {
+      "name": "PDF to Word editable DOCX",
+      "status": "pass",
+      "detail": "15 paragraphs, 2 tables, 1 images"
+    },
+    {
+      "name": "PDF to Word source untouched",
+      "status": "pass",
+      "detail": "source fixture hash unchanged"
+    },
+    {
+      "name": "PDF to Word no console errors",
+      "status": "pass",
+      "detail": "no console/page errors"
+    },
+    {
+      "name": "PDF to Excel editable XLSX",
+      "status": "pass",
+      "detail": "sheets Summary, P1 T1, P2 T1; row [\"North\",120,1240.5,0.185,\"00123\"]"
+    },
+    {
+      "name": "PDF to Excel no-tables handling",
+      "status": "pass",
+      "detail": "reported no tables instead of producing a misleading workbook"
+    },
+    {
+      "name": "PDF to Excel no console errors",
+      "status": "pass",
+      "detail": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+    },
+    {
+      "name": "PDF to PowerPoint editable PPTX",
+      "status": "pass",
+      "detail": "3 slides, 12 text shapes, 1 pictures"
+    },
+    {
+      "name": "PDF to PowerPoint no console errors",
+      "status": "pass",
+      "detail": "no console/page errors"
+    },
+    {
+      "name": "Office to PDF conditional state",
+      "status": "pass",
+      "detail": "tool reports the missing LibreOffice prerequisite"
+    },
+    {
+      "name": "Office to PDF no fake conversion",
+      "status": "pass",
+      "detail": "convert control remains disabled with LibreOffice absent"
+    },
+    {
+      "name": "Office to PDF no console errors",
+      "status": "pass",
+      "detail": "no console/page errors"
+    },
+    {
+      "name": "Images to PDF rejects unsupported input",
+      "status": "pass",
+      "detail": "PDF selected in the image tool produced a clear error"
+    },
+    {
+      "name": "Malformed PDF rejected in UI",
+      "status": "pass",
+      "detail": "malformed PDF blocked before local-service upload"
+    },
+    {
+      "name": "light theme pdf-to-word",
+      "status": "pass",
+      "detail": "html.dark=false",
+      "theme": "light",
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "light theme pdf-to-excel",
+      "status": "pass",
+      "detail": "html.dark=false",
+      "theme": "light",
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "light theme pdf-to-powerpoint",
+      "status": "pass",
+      "detail": "html.dark=false",
+      "theme": "light",
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "light theme pdf-to-images",
+      "status": "pass",
+      "detail": "html.dark=false",
+      "theme": "light",
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "light theme images-to-pdf",
+      "status": "pass",
+      "detail": "html.dark=false",
+      "theme": "light",
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "light theme office-to-pdf",
+      "status": "pass",
+      "detail": "html.dark=false",
+      "theme": "light",
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "light theme markdown-to-pdf",
+      "status": "pass",
+      "detail": "html.dark=false",
+      "theme": "light",
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "dark theme pdf-to-word",
+      "status": "pass",
+      "detail": "html.dark=true",
+      "theme": "dark",
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "dark theme pdf-to-excel",
+      "status": "pass",
+      "detail": "html.dark=true",
+      "theme": "dark",
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "dark theme pdf-to-powerpoint",
+      "status": "pass",
+      "detail": "html.dark=true",
+      "theme": "dark",
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "dark theme pdf-to-images",
+      "status": "pass",
+      "detail": "html.dark=true",
+      "theme": "dark",
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "dark theme images-to-pdf",
+      "status": "pass",
+      "detail": "html.dark=true",
+      "theme": "dark",
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "dark theme office-to-pdf",
+      "status": "pass",
+      "detail": "html.dark=true",
+      "theme": "dark",
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "dark theme markdown-to-pdf",
+      "status": "pass",
+      "detail": "html.dark=true",
+      "theme": "dark",
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "Mobile Markdown to PDF 390px",
+      "status": "pass",
+      "detail": "1 page(s) generated and downloaded on a mobile viewport"
+    },
+    {
+      "name": "Responsive pdf-to-word 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "File picker pdf-to-word 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "Responsive pdf-to-excel 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "File picker pdf-to-excel 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "Responsive pdf-to-powerpoint 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "File picker pdf-to-powerpoint 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "Responsive pdf-to-images 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "File picker pdf-to-images 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "Responsive images-to-pdf 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "File picker images-to-pdf 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "Responsive office-to-pdf 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "File picker office-to-pdf 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "Responsive markdown-to-pdf 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "File picker markdown-to-pdf 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "Responsive pdf-to-word 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "File picker pdf-to-word 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "Responsive pdf-to-excel 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "File picker pdf-to-excel 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "Responsive pdf-to-powerpoint 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "File picker pdf-to-powerpoint 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "Responsive pdf-to-images 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "File picker pdf-to-images 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "Responsive images-to-pdf 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "File picker images-to-pdf 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "Responsive office-to-pdf 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "File picker office-to-pdf 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "Responsive markdown-to-pdf 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "File picker markdown-to-pdf 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "Responsive pdf-to-word 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "File picker pdf-to-word 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "Responsive pdf-to-excel 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "File picker pdf-to-excel 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "Responsive pdf-to-powerpoint 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "File picker pdf-to-powerpoint 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "Responsive pdf-to-images 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "File picker pdf-to-images 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "Responsive images-to-pdf 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "File picker images-to-pdf 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "Responsive office-to-pdf 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "File picker office-to-pdf 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "Responsive markdown-to-pdf 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "File picker markdown-to-pdf 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "Responsive pdf-to-word 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "File picker pdf-to-word 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "Responsive pdf-to-excel 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "File picker pdf-to-excel 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "Responsive pdf-to-powerpoint 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "File picker pdf-to-powerpoint 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "Responsive pdf-to-images 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "File picker pdf-to-images 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "Responsive images-to-pdf 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "File picker images-to-pdf 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "Responsive office-to-pdf 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "File picker office-to-pdf 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "Responsive markdown-to-pdf 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "File picker markdown-to-pdf 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "Responsive pdf-to-word 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "File picker pdf-to-word 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "Responsive pdf-to-excel 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "File picker pdf-to-excel 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "Responsive pdf-to-powerpoint 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "File picker pdf-to-powerpoint 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "Responsive pdf-to-images 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "File picker pdf-to-images 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "Responsive images-to-pdf 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "File picker images-to-pdf 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "Responsive office-to-pdf 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "File picker office-to-pdf 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "Responsive markdown-to-pdf 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "File picker markdown-to-pdf 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "Responsive pdf-to-word 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "File picker pdf-to-word 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "Responsive pdf-to-excel 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "File picker pdf-to-excel 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "Responsive pdf-to-powerpoint 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "File picker pdf-to-powerpoint 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "Responsive pdf-to-images 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "File picker pdf-to-images 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "Responsive images-to-pdf 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "File picker images-to-pdf 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "Responsive office-to-pdf 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "File picker office-to-pdf 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "Responsive markdown-to-pdf 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "File picker markdown-to-pdf 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "Responsive pdf-to-word 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "File picker pdf-to-word 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "Responsive pdf-to-excel 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "File picker pdf-to-excel 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "Responsive pdf-to-powerpoint 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "File picker pdf-to-powerpoint 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "Responsive pdf-to-images 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "File picker pdf-to-images 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "Responsive images-to-pdf 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "File picker images-to-pdf 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "Responsive office-to-pdf 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "File picker office-to-pdf 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "Responsive markdown-to-pdf 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "File picker markdown-to-pdf 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "Responsive pdf-to-word 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "File picker pdf-to-word 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "Responsive pdf-to-excel 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "File picker pdf-to-excel 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "Responsive pdf-to-powerpoint 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "File picker pdf-to-powerpoint 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "Responsive pdf-to-images 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "File picker pdf-to-images 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "Responsive images-to-pdf 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "File picker images-to-pdf 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "Responsive office-to-pdf 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "File picker office-to-pdf 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "Responsive markdown-to-pdf 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "File picker markdown-to-pdf 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "Responsive pdf-to-word 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "File picker pdf-to-word 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "pdf-to-word"
+    },
+    {
+      "name": "Responsive pdf-to-excel 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "File picker pdf-to-excel 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "pdf-to-excel"
+    },
+    {
+      "name": "Responsive pdf-to-powerpoint 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "File picker pdf-to-powerpoint 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "pdf-to-powerpoint"
+    },
+    {
+      "name": "Responsive pdf-to-images 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "File picker pdf-to-images 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "pdf-to-images"
+    },
+    {
+      "name": "Responsive images-to-pdf 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "File picker images-to-pdf 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "images-to-pdf"
+    },
+    {
+      "name": "Responsive office-to-pdf 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "File picker office-to-pdf 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "office-to-pdf"
+    },
+    {
+      "name": "Responsive markdown-to-pdf 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "File picker markdown-to-pdf 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "markdown-to-pdf"
+    },
+    {
+      "name": "Fixture unchanged: phase4-report.pdf",
+      "status": "pass",
+      "detail": "SHA-256 before/after all conversions"
+    },
+    {
+      "name": "Fixture unchanged: phase4-table.pdf",
+      "status": "pass",
+      "detail": "SHA-256 before/after all conversions"
+    },
+    {
+      "name": "Fixture unchanged: phase4-unicode.pdf",
+      "status": "pass",
+      "detail": "SHA-256 before/after all conversions"
+    },
+    {
+      "name": "Fixture unchanged: phase4-scanned.pdf",
+      "status": "pass",
+      "detail": "SHA-256 before/after all conversions"
+    },
+    {
+      "name": "Fixture unchanged: phase4-mixed.pdf",
+      "status": "pass",
+      "detail": "SHA-256 before/after all conversions"
+    },
+    {
+      "name": "Fixture unchanged: sample.png",
+      "status": "pass",
+      "detail": "SHA-256 before/after all conversions"
+    },
+    {
+      "name": "Fixture unchanged: sample.jpg",
+      "status": "pass",
+      "detail": "SHA-256 before/after all conversions"
+    },
+    {
+      "name": "Fixture unchanged: sample.webp",
+      "status": "pass",
+      "detail": "SHA-256 before/after all conversions"
+    },
+    {
+      "name": "Fixture unchanged: phase4-markdown.md",
+      "status": "pass",
+      "detail": "SHA-256 before/after all conversions"
+    },
+    {
+      "name": "Fixture unchanged: phase4-office.docx",
+      "status": "pass",
+      "detail": "SHA-256 before/after all conversions"
+    }
+  ]
+}

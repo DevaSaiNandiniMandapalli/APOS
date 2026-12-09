@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-09T09:41:24.663Z",
+  "base": "http://127.0.0.1:5178",
+  "total": 24,
+  "passed": 24,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Image-heavy size reduction",
+      "status": "pass",
+      "detail": "2555765 -> 14547 bytes"
+    },
+    {
+      "name": "Image-heavy page count",
+      "status": "pass",
+      "detail": "1 page (expected 1)"
+    },
+    {
+      "name": "Image-heavy page size",
+      "status": "pass",
+      "detail": "612 x 792"
+    },
+    {
+      "name": "Image-heavy source untouched",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Image-heavy no external requests",
+      "status": "pass",
+      "detail": "no external origins"
+    },
+    {
+      "name": "Image-heavy console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Recommended-mode reduction",
+      "status": "pass",
+      "detail": "2555765 -> 337835 bytes"
+    },
+    {
+      "name": "Recommended-mode page integrity",
+      "status": "pass",
+      "detail": "1 page, 612 x 792"
+    },
+    {
+      "name": "Recommended source untouched",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Recommended no external requests",
+      "status": "pass",
+      "detail": "no external origins"
+    },
+    {
+      "name": "Recommended console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Text-only page count",
+      "status": "pass",
+      "detail": "3 pages (expected 3)"
+    },
+    {
+      "name": "Text-only content preserved",
+      "status": "pass",
+      "detail": "all source page text is present"
+    },
+    {
+      "name": "Text-only source untouched",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Text-only no external requests",
+      "status": "pass",
+      "detail": "no external origins"
+    },
+    {
+      "name": "Text-only console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "No-reduction honesty",
+      "status": "pass",
+      "detail": "575 -> 575 bytes; UI reported no reduction"
+    },
+    {
+      "name": "No-reduction page integrity",
+      "status": "pass",
+      "detail": "1 page, 200 pt wide"
+    },
+    {
+      "name": "No-reduction source untouched",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "No-reduction no external requests",
+      "status": "pass",
+      "detail": "no external origins"
+    },
+    {
+      "name": "No-reduction console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Encrypted PDF rejected",
+      "status": "pass",
+      "detail": "unlock/password guidance shown; no compress result"
+    },
+    {
+      "name": "Encrypted console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Compress mobile",
+      "status": "pass",
+      "detail": "overflow=0px; 0 console errors"
+    }
+  ]
+}

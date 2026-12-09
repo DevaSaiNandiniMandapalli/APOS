@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-09T09:41:05.936Z",
+  "base": "http://127.0.0.1:5178",
+  "total": 23,
+  "passed": 23,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Delete all is disabled",
+      "status": "pass",
+      "detail": "deleting every page is blocked in the UI"
+    },
+    {
+      "name": "Delete page count",
+      "status": "pass",
+      "detail": "2 pages (expected 2)"
+    },
+    {
+      "name": "Delete order and content",
+      "status": "pass",
+      "detail": "page 2 removed; pages 1 and 3 remain in order"
+    },
+    {
+      "name": "Delete source untouched",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Delete no external requests",
+      "status": "pass",
+      "detail": "no external origins"
+    },
+    {
+      "name": "Delete console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Duplicate preview",
+      "status": "pass",
+      "detail": "preview reports 4 output pages"
+    },
+    {
+      "name": "Duplicate page count",
+      "status": "pass",
+      "detail": "4 pages (expected 4)"
+    },
+    {
+      "name": "Duplicate order",
+      "status": "pass",
+      "detail": "order is 1, 2, 3, 2 (copy at end)"
+    },
+    {
+      "name": "Duplicate source untouched",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Duplicate no external requests",
+      "status": "pass",
+      "detail": "no external origins"
+    },
+    {
+      "name": "Duplicate console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Blank preview",
+      "status": "pass",
+      "detail": "5-page result and A4 landscape preview shown"
+    },
+    {
+      "name": "Blank page count",
+      "status": "pass",
+      "detail": "5 pages (expected 5)"
+    },
+    {
+      "name": "Blank page dimensions",
+      "status": "pass",
+      "detail": "842 x 595 pt"
+    },
+    {
+      "name": "Blank pages are empty",
+      "status": "pass",
+      "detail": "first two pages contain no text/content text"
+    },
+    {
+      "name": "Original pages remain",
+      "status": "pass",
+      "detail": "original pages follow the inserted blanks in order"
+    },
+    {
+      "name": "Blank source untouched",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Blank no external requests",
+      "status": "pass",
+      "detail": "no external origins"
+    },
+    {
+      "name": "Blank console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Mobile delete-pages",
+      "status": "pass",
+      "detail": "overflow=0px; 0 console errors"
+    },
+    {
+      "name": "Mobile duplicate-pages",
+      "status": "pass",
+      "detail": "overflow=0px; 0 console errors"
+    },
+    {
+      "name": "Mobile add-blank-pages",
+      "status": "pass",
+      "detail": "overflow=0px; 0 console errors"
+    }
+  ]
+}

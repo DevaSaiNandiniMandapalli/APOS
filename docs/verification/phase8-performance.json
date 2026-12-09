@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-22T16:31:01.595Z",
+  "environment": {
+    "platform": "win32",
+    "node": "v24.21.0",
+    "browser": "Microsoft Edge (Playwright)"
+  },
+  "results": [
+    {
+      "id": "summarize-txt",
+      "mode": "browser-local",
+      "inputBytes": 517,
+      "outputBytes": 794,
+      "durationMs": 344
+    },
+    {
+      "id": "batch-3-files",
+      "mode": "hybrid",
+      "inputBytes": 39775,
+      "outputBytes": 0,
+      "durationMs": 320
+    },
+    {
+      "id": "workflow-3-steps",
+      "mode": "browser-local",
+      "inputBytes": 2465,
+      "outputBytes": 3151,
+      "durationMs": 232
+    },
+    {
+      "id": "compare-2-page",
+      "mode": "browser-local",
+      "inputBytes": 4995,
+      "outputBytes": 14312,
+      "durationMs": 1604
+    },
+    {
+      "id": "pdf-to-json-3-page",
+      "mode": "browser-local",
+      "inputBytes": 8981,
+      "outputBytes": 15705,
+      "durationMs": 1004
+    },
+    {
+      "id": "pdf-inspector",
+      "mode": "local-service",
+      "inputBytes": 3043,
+      "outputBytes": 878,
+      "durationMs": 247
+    },
+    {
+      "id": "api-playground-health",
+      "mode": "local-service",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "durationMs": 80
+    }
+  ]
+}

@@ -1,0 +1,1008 @@
+{
+  "generatedAt": "2026-12-09T10:49:56.480Z",
+  "total": 152,
+  "passed": 152,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Text overlay drag",
+      "status": "pass",
+      "detail": "moved (36, 28) px"
+    },
+    {
+      "name": "Text overlay resize",
+      "status": "pass",
+      "detail": "width 77 → 113 px"
+    },
+    {
+      "name": "Text overlay delete",
+      "status": "pass",
+      "detail": "overlay removed from the page"
+    },
+    {
+      "name": "Text overlay undo",
+      "status": "pass",
+      "detail": "undo restored the overlay"
+    },
+    {
+      "name": "Text overlay redo",
+      "status": "pass",
+      "detail": "redo removed it again"
+    },
+    {
+      "name": "Text editor export",
+      "status": "pass",
+      "detail": "3 pages; overlay text found"
+    },
+    {
+      "name": "Text editor source untouched",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Text editor no console errors",
+      "status": "pass",
+      "detail": "no console/page errors"
+    },
+    {
+      "name": "Watermark text all pages",
+      "status": "pass",
+      "detail": "3 pages; counts 1,1,1"
+    },
+    {
+      "name": "Watermark image first page",
+      "status": "pass",
+      "detail": "image counts 2,0,0"
+    },
+    {
+      "name": "Watermark no console errors",
+      "status": "pass",
+      "detail": "no console/page errors"
+    },
+    {
+      "name": "Page numbers selected start and rotation",
+      "status": "pass",
+      "detail": "last lines Page 10 | Page 11 | Page 12; rotations 90,180,270"
+    },
+    {
+      "name": "Page numbers no console errors",
+      "status": "pass",
+      "detail": "no console/page errors"
+    },
+    {
+      "name": "Page numbers custom format and skip cover",
+      "status": "pass",
+      "detail": "page 1 has no number; pages 2–3 contain P1/3 and P2/3"
+    },
+    {
+      "name": "Reorder move and undo/redo",
+      "status": "pass",
+      "detail": "move down followed by undo and redo"
+    },
+    {
+      "name": "Reorder duplicate and undo",
+      "status": "pass",
+      "detail": "card count 3 → 4 → 3"
+    },
+    {
+      "name": "Reorder delete and undo",
+      "status": "pass",
+      "detail": "delete one page, then undo"
+    },
+    {
+      "name": "Reorder export order and rotation",
+      "status": "pass",
+      "detail": "sizes 700x400,400x600,300x500; first rotation 90"
+    },
+    {
+      "name": "Reorder no console errors",
+      "status": "pass",
+      "detail": "no console/page errors"
+    },
+    {
+      "name": "N-up 4 pages per sheet",
+      "status": "pass",
+      "detail": "5 sheets, 842×595"
+    },
+    {
+      "name": "N-up 16-up partial final sheet",
+      "status": "pass",
+      "detail": "2 sheets; second sheet starts at source page 17"
+    },
+    {
+      "name": "N-up no console errors",
+      "status": "pass",
+      "detail": "no console/page errors"
+    },
+    {
+      "name": "Crop rotated pages and preserve MediaBox",
+      "status": "pass",
+      "detail": "CropBox 352x552,552x352,252x452; MediaBox 400x600,600x400,300x500"
+    },
+    {
+      "name": "Crop source untouched",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Crop no console errors",
+      "status": "pass",
+      "detail": "no console/page errors"
+    },
+    {
+      "name": "light theme edit-pdf-text",
+      "status": "pass",
+      "detail": "html.dark=false",
+      "theme": "light",
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "light theme watermark-pdf",
+      "status": "pass",
+      "detail": "html.dark=false",
+      "theme": "light",
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "light theme page-numbers",
+      "status": "pass",
+      "detail": "html.dark=false",
+      "theme": "light",
+      "tool": "page-numbers"
+    },
+    {
+      "name": "light theme reorder-pages",
+      "status": "pass",
+      "detail": "html.dark=false",
+      "theme": "light",
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "light theme nup-layout",
+      "status": "pass",
+      "detail": "html.dark=false",
+      "theme": "light",
+      "tool": "nup-layout"
+    },
+    {
+      "name": "light theme crop-pdf",
+      "status": "pass",
+      "detail": "html.dark=false",
+      "theme": "light",
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "dark theme edit-pdf-text",
+      "status": "pass",
+      "detail": "html.dark=true",
+      "theme": "dark",
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "dark theme watermark-pdf",
+      "status": "pass",
+      "detail": "html.dark=true",
+      "theme": "dark",
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "dark theme page-numbers",
+      "status": "pass",
+      "detail": "html.dark=true",
+      "theme": "dark",
+      "tool": "page-numbers"
+    },
+    {
+      "name": "dark theme reorder-pages",
+      "status": "pass",
+      "detail": "html.dark=true",
+      "theme": "dark",
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "dark theme nup-layout",
+      "status": "pass",
+      "detail": "html.dark=true",
+      "theme": "dark",
+      "tool": "nup-layout"
+    },
+    {
+      "name": "dark theme crop-pdf",
+      "status": "pass",
+      "detail": "html.dark=true",
+      "theme": "dark",
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "Mobile text editor 390px",
+      "status": "pass",
+      "detail": "3 pages with mobile overlay"
+    },
+    {
+      "name": "Responsive edit-pdf-text 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "File picker edit-pdf-text 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "Responsive watermark-pdf 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "File picker watermark-pdf 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "Responsive page-numbers 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "page-numbers"
+    },
+    {
+      "name": "File picker page-numbers 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "page-numbers"
+    },
+    {
+      "name": "Responsive reorder-pages 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "File picker reorder-pages 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "Responsive nup-layout 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "nup-layout"
+    },
+    {
+      "name": "File picker nup-layout 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "nup-layout"
+    },
+    {
+      "name": "Responsive crop-pdf 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "File picker crop-pdf 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "Responsive edit-pdf-text 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "File picker edit-pdf-text 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "Responsive watermark-pdf 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "File picker watermark-pdf 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "Responsive page-numbers 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "page-numbers"
+    },
+    {
+      "name": "File picker page-numbers 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "page-numbers"
+    },
+    {
+      "name": "Responsive reorder-pages 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "File picker reorder-pages 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "Responsive nup-layout 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "nup-layout"
+    },
+    {
+      "name": "File picker nup-layout 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "nup-layout"
+    },
+    {
+      "name": "Responsive crop-pdf 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "File picker crop-pdf 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "Responsive edit-pdf-text 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "File picker edit-pdf-text 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "Responsive watermark-pdf 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "File picker watermark-pdf 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "Responsive page-numbers 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "page-numbers"
+    },
+    {
+      "name": "File picker page-numbers 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "page-numbers"
+    },
+    {
+      "name": "Responsive reorder-pages 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "File picker reorder-pages 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "Responsive nup-layout 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "nup-layout"
+    },
+    {
+      "name": "File picker nup-layout 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "nup-layout"
+    },
+    {
+      "name": "Responsive crop-pdf 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "File picker crop-pdf 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "Responsive edit-pdf-text 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "File picker edit-pdf-text 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "Responsive watermark-pdf 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "File picker watermark-pdf 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "Responsive page-numbers 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "page-numbers"
+    },
+    {
+      "name": "File picker page-numbers 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "page-numbers"
+    },
+    {
+      "name": "Responsive reorder-pages 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "File picker reorder-pages 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "Responsive nup-layout 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "nup-layout"
+    },
+    {
+      "name": "File picker nup-layout 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "nup-layout"
+    },
+    {
+      "name": "Responsive crop-pdf 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "File picker crop-pdf 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "Responsive edit-pdf-text 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "File picker edit-pdf-text 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "Responsive watermark-pdf 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "File picker watermark-pdf 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "Responsive page-numbers 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "page-numbers"
+    },
+    {
+      "name": "File picker page-numbers 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "page-numbers"
+    },
+    {
+      "name": "Responsive reorder-pages 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "File picker reorder-pages 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "Responsive nup-layout 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "nup-layout"
+    },
+    {
+      "name": "File picker nup-layout 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "nup-layout"
+    },
+    {
+      "name": "Responsive crop-pdf 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "File picker crop-pdf 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "Responsive edit-pdf-text 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "File picker edit-pdf-text 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "Responsive watermark-pdf 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "File picker watermark-pdf 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "Responsive page-numbers 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "page-numbers"
+    },
+    {
+      "name": "File picker page-numbers 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "page-numbers"
+    },
+    {
+      "name": "Responsive reorder-pages 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "File picker reorder-pages 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "Responsive nup-layout 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "nup-layout"
+    },
+    {
+      "name": "File picker nup-layout 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "nup-layout"
+    },
+    {
+      "name": "Responsive crop-pdf 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "File picker crop-pdf 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "Responsive edit-pdf-text 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "File picker edit-pdf-text 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "Responsive watermark-pdf 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "File picker watermark-pdf 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "Responsive page-numbers 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "page-numbers"
+    },
+    {
+      "name": "File picker page-numbers 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "page-numbers"
+    },
+    {
+      "name": "Responsive reorder-pages 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "File picker reorder-pages 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "Responsive nup-layout 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "nup-layout"
+    },
+    {
+      "name": "File picker nup-layout 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "nup-layout"
+    },
+    {
+      "name": "Responsive crop-pdf 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "File picker crop-pdf 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "Responsive edit-pdf-text 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "File picker edit-pdf-text 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "Responsive watermark-pdf 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "File picker watermark-pdf 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "Responsive page-numbers 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "page-numbers"
+    },
+    {
+      "name": "File picker page-numbers 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "page-numbers"
+    },
+    {
+      "name": "Responsive reorder-pages 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "File picker reorder-pages 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "Responsive nup-layout 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "nup-layout"
+    },
+    {
+      "name": "File picker nup-layout 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "nup-layout"
+    },
+    {
+      "name": "Responsive crop-pdf 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "File picker crop-pdf 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "Responsive edit-pdf-text 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "File picker edit-pdf-text 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "edit-pdf-text"
+    },
+    {
+      "name": "Responsive watermark-pdf 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "File picker watermark-pdf 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "watermark-pdf"
+    },
+    {
+      "name": "Responsive page-numbers 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "page-numbers"
+    },
+    {
+      "name": "File picker page-numbers 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "page-numbers"
+    },
+    {
+      "name": "Responsive reorder-pages 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "File picker reorder-pages 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "reorder-pages"
+    },
+    {
+      "name": "Responsive nup-layout 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "nup-layout"
+    },
+    {
+      "name": "File picker nup-layout 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "nup-layout"
+    },
+    {
+      "name": "Responsive crop-pdf 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "File picker crop-pdf 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "crop-pdf"
+    },
+    {
+      "name": "Fixture unchanged: phase4-report.pdf",
+      "status": "pass",
+      "detail": "SHA-256 before/after all editor operations"
+    },
+    {
+      "name": "Fixture unchanged: phase4-mixed.pdf",
+      "status": "pass",
+      "detail": "SHA-256 before/after all editor operations"
+    },
+    {
+      "name": "Fixture unchanged: phase5-rotated.pdf",
+      "status": "pass",
+      "detail": "SHA-256 before/after all editor operations"
+    },
+    {
+      "name": "Fixture unchanged: phase5-long.pdf",
+      "status": "pass",
+      "detail": "SHA-256 before/after all editor operations"
+    },
+    {
+      "name": "Fixture unchanged: phase3-order.pdf",
+      "status": "pass",
+      "detail": "SHA-256 before/after all editor operations"
+    },
+    {
+      "name": "Fixture unchanged: sample.png",
+      "status": "pass",
+      "detail": "SHA-256 before/after all editor operations"
+    }
+  ]
+}

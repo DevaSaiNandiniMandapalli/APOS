@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-22T15:42:26.017Z",
+  "environment": {
+    "platform": "win32",
+    "node": "v24.21.0",
+    "browser": "Microsoft Edge (Playwright)"
+  },
+  "results": [
+    {
+      "id": "word-to-pdf",
+      "mode": "local-service",
+      "inputBytes": 38239,
+      "outputBytes": 65859,
+      "durationMs": 119,
+      "serverDurationMs": 70,
+      "pages": 2
+    },
+    {
+      "id": "excel-to-pdf",
+      "mode": "local-service",
+      "inputBytes": 5754,
+      "outputBytes": 43195,
+      "durationMs": 60,
+      "serverDurationMs": 46,
+      "pages": 2
+    },
+    {
+      "id": "powerpoint-to-pdf",
+      "mode": "local-service",
+      "inputBytes": 35383,
+      "outputBytes": 24409,
+      "durationMs": 57,
+      "serverDurationMs": 38,
+      "pages": 2
+    },
+    {
+      "id": "image-convert",
+      "mode": "browser-local",
+      "inputBytes": 1019,
+      "outputBytes": 3010,
+      "durationMs": 415,
+      "pages": null
+    },
+    {
+      "id": "image-compress",
+      "mode": "browser-local",
+      "inputBytes": 1272237,
+      "outputBytes": 191400,
+      "durationMs": 290,
+      "pages": null
+    },
+    {
+      "id": "image-resize",
+      "mode": "browser-local",
+      "inputBytes": 1272237,
+      "outputBytes": 363765,
+      "durationMs": 310,
+      "pages": null
+    },
+    {
+      "id": "extract-text",
+      "mode": "browser-local",
+      "inputBytes": 8981,
+      "outputBytes": 990,
+      "durationMs": 987,
+      "pages": null
+    },
+    {
+      "id": "csv-to-pdf",
+      "mode": "browser-local",
+      "inputBytes": 6478,
+      "outputBytes": 39576,
+      "durationMs": 327,
+      "pages": null
+    }
+  ]
+}

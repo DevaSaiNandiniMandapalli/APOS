@@ -1,0 +1,1208 @@
+{
+  "generatedAt": "2026-12-09T10:46:18.406Z",
+  "total": 138,
+  "passed": 138,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Merge PDF",
+      "status": "pass",
+      "detail": "5 pages in output"
+    },
+    {
+      "name": "Merge PDF source untouched",
+      "status": "pass",
+      "detail": "source hashes compared before/after"
+    },
+    {
+      "name": "Merge PDF no console errors",
+      "status": "pass",
+      "detail": "no page/console errors"
+    },
+    {
+      "name": "Split PDF",
+      "status": "pass",
+      "detail": "2 ZIP entries, page counts 2,1"
+    },
+    {
+      "name": "Split PDF no console errors",
+      "status": "pass",
+      "detail": "no page/console errors"
+    },
+    {
+      "name": "Rotate PDF",
+      "status": "pass",
+      "detail": "page rotations 90,0,0"
+    },
+    {
+      "name": "Rotate PDF no console errors",
+      "status": "pass",
+      "detail": "no page/console errors"
+    },
+    {
+      "name": "Extract Pages",
+      "status": "pass",
+      "detail": "output sizes 320x420,300x400 (expected selected page 3 then 1)"
+    },
+    {
+      "name": "Extract Pages no console errors",
+      "status": "pass",
+      "detail": "no page/console errors"
+    },
+    {
+      "name": "Page Counter",
+      "status": "pass",
+      "detail": "reported 5 total pages for two files"
+    },
+    {
+      "name": "Page Counter encrypted handling",
+      "status": "pass",
+      "detail": "encrypted fixture did not produce a fabricated page count"
+    },
+    {
+      "name": "Page Counter no console errors",
+      "status": "pass",
+      "detail": "no page/console errors"
+    },
+    {
+      "name": "PDF Metadata",
+      "status": "pass",
+      "detail": "title, author, page count and date fields visible"
+    },
+    {
+      "name": "PDF Metadata no console errors",
+      "status": "pass",
+      "detail": "no page/console errors"
+    },
+    {
+      "name": "Invalid file rejection",
+      "status": "pass",
+      "detail": "non-PDF was rejected in the merge UI"
+    },
+    {
+      "name": "Invalid file no console errors",
+      "status": "pass",
+      "detail": "no page/console errors"
+    },
+    {
+      "name": "Merge drag reorder",
+      "status": "pass",
+      "detail": "dragged the first PDF below the second"
+    },
+    {
+      "name": "light theme merge-pdf",
+      "status": "pass",
+      "detail": "html.dark=false, mode=light",
+      "theme": "light",
+      "tool": "merge-pdf"
+    },
+    {
+      "name": "light theme split-pdf",
+      "status": "pass",
+      "detail": "html.dark=false, mode=light",
+      "theme": "light",
+      "tool": "split-pdf"
+    },
+    {
+      "name": "light theme rotate-pdf",
+      "status": "pass",
+      "detail": "html.dark=false, mode=light",
+      "theme": "light",
+      "tool": "rotate-pdf"
+    },
+    {
+      "name": "light theme extract-pages",
+      "status": "pass",
+      "detail": "html.dark=false, mode=light",
+      "theme": "light",
+      "tool": "extract-pages"
+    },
+    {
+      "name": "light theme page-counter",
+      "status": "pass",
+      "detail": "html.dark=false, mode=light",
+      "theme": "light",
+      "tool": "page-counter"
+    },
+    {
+      "name": "light theme pdf-metadata",
+      "status": "pass",
+      "detail": "html.dark=false, mode=light",
+      "theme": "light",
+      "tool": "pdf-metadata"
+    },
+    {
+      "name": "dark theme merge-pdf",
+      "status": "pass",
+      "detail": "html.dark=true, mode=dark",
+      "theme": "dark",
+      "tool": "merge-pdf"
+    },
+    {
+      "name": "dark theme split-pdf",
+      "status": "pass",
+      "detail": "html.dark=true, mode=dark",
+      "theme": "dark",
+      "tool": "split-pdf"
+    },
+    {
+      "name": "dark theme rotate-pdf",
+      "status": "pass",
+      "detail": "html.dark=true, mode=dark",
+      "theme": "dark",
+      "tool": "rotate-pdf"
+    },
+    {
+      "name": "dark theme extract-pages",
+      "status": "pass",
+      "detail": "html.dark=true, mode=dark",
+      "theme": "dark",
+      "tool": "extract-pages"
+    },
+    {
+      "name": "dark theme page-counter",
+      "status": "pass",
+      "detail": "html.dark=true, mode=dark",
+      "theme": "dark",
+      "tool": "page-counter"
+    },
+    {
+      "name": "dark theme pdf-metadata",
+      "status": "pass",
+      "detail": "html.dark=true, mode=dark",
+      "theme": "dark",
+      "tool": "pdf-metadata"
+    },
+    {
+      "name": "Mobile merge 390px",
+      "status": "pass",
+      "detail": "5 pages in output"
+    },
+    {
+      "name": "Responsive merge-pdf 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "merge-pdf",
+      "metrics": {
+        "innerWidth": 360,
+        "scrollWidth": 360,
+        "bodyWidth": 360
+      }
+    },
+    {
+      "name": "File picker merge-pdf 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "merge-pdf"
+    },
+    {
+      "name": "Responsive split-pdf 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "split-pdf",
+      "metrics": {
+        "innerWidth": 360,
+        "scrollWidth": 360,
+        "bodyWidth": 360
+      }
+    },
+    {
+      "name": "File picker split-pdf 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "split-pdf"
+    },
+    {
+      "name": "Responsive rotate-pdf 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "rotate-pdf",
+      "metrics": {
+        "innerWidth": 360,
+        "scrollWidth": 360,
+        "bodyWidth": 360
+      }
+    },
+    {
+      "name": "File picker rotate-pdf 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "rotate-pdf"
+    },
+    {
+      "name": "Responsive extract-pages 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "extract-pages",
+      "metrics": {
+        "innerWidth": 360,
+        "scrollWidth": 360,
+        "bodyWidth": 360
+      }
+    },
+    {
+      "name": "File picker extract-pages 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "extract-pages"
+    },
+    {
+      "name": "Responsive page-counter 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "page-counter",
+      "metrics": {
+        "innerWidth": 360,
+        "scrollWidth": 360,
+        "bodyWidth": 360
+      }
+    },
+    {
+      "name": "File picker page-counter 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "page-counter"
+    },
+    {
+      "name": "Responsive pdf-metadata 360px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 360,
+      "tool": "pdf-metadata",
+      "metrics": {
+        "innerWidth": 360,
+        "scrollWidth": 360,
+        "bodyWidth": 360
+      }
+    },
+    {
+      "name": "File picker pdf-metadata 360px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 360,
+      "tool": "pdf-metadata"
+    },
+    {
+      "name": "Responsive merge-pdf 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "merge-pdf",
+      "metrics": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "bodyWidth": 375
+      }
+    },
+    {
+      "name": "File picker merge-pdf 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "merge-pdf"
+    },
+    {
+      "name": "Responsive split-pdf 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "split-pdf",
+      "metrics": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "bodyWidth": 375
+      }
+    },
+    {
+      "name": "File picker split-pdf 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "split-pdf"
+    },
+    {
+      "name": "Responsive rotate-pdf 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "rotate-pdf",
+      "metrics": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "bodyWidth": 375
+      }
+    },
+    {
+      "name": "File picker rotate-pdf 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "rotate-pdf"
+    },
+    {
+      "name": "Responsive extract-pages 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "extract-pages",
+      "metrics": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "bodyWidth": 375
+      }
+    },
+    {
+      "name": "File picker extract-pages 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "extract-pages"
+    },
+    {
+      "name": "Responsive page-counter 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "page-counter",
+      "metrics": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "bodyWidth": 375
+      }
+    },
+    {
+      "name": "File picker page-counter 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "page-counter"
+    },
+    {
+      "name": "Responsive pdf-metadata 375px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 375,
+      "tool": "pdf-metadata",
+      "metrics": {
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "bodyWidth": 375
+      }
+    },
+    {
+      "name": "File picker pdf-metadata 375px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 375,
+      "tool": "pdf-metadata"
+    },
+    {
+      "name": "Responsive merge-pdf 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "merge-pdf",
+      "metrics": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "bodyWidth": 390
+      }
+    },
+    {
+      "name": "File picker merge-pdf 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "merge-pdf"
+    },
+    {
+      "name": "Responsive split-pdf 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "split-pdf",
+      "metrics": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "bodyWidth": 390
+      }
+    },
+    {
+      "name": "File picker split-pdf 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "split-pdf"
+    },
+    {
+      "name": "Responsive rotate-pdf 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "rotate-pdf",
+      "metrics": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "bodyWidth": 390
+      }
+    },
+    {
+      "name": "File picker rotate-pdf 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "rotate-pdf"
+    },
+    {
+      "name": "Responsive extract-pages 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "extract-pages",
+      "metrics": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "bodyWidth": 390
+      }
+    },
+    {
+      "name": "File picker extract-pages 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "extract-pages"
+    },
+    {
+      "name": "Responsive page-counter 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "page-counter",
+      "metrics": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "bodyWidth": 390
+      }
+    },
+    {
+      "name": "File picker page-counter 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "page-counter"
+    },
+    {
+      "name": "Responsive pdf-metadata 390px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 390,
+      "tool": "pdf-metadata",
+      "metrics": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "bodyWidth": 390
+      }
+    },
+    {
+      "name": "File picker pdf-metadata 390px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 390,
+      "tool": "pdf-metadata"
+    },
+    {
+      "name": "Responsive merge-pdf 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "merge-pdf",
+      "metrics": {
+        "innerWidth": 430,
+        "scrollWidth": 430,
+        "bodyWidth": 430
+      }
+    },
+    {
+      "name": "File picker merge-pdf 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "merge-pdf"
+    },
+    {
+      "name": "Responsive split-pdf 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "split-pdf",
+      "metrics": {
+        "innerWidth": 430,
+        "scrollWidth": 430,
+        "bodyWidth": 430
+      }
+    },
+    {
+      "name": "File picker split-pdf 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "split-pdf"
+    },
+    {
+      "name": "Responsive rotate-pdf 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "rotate-pdf",
+      "metrics": {
+        "innerWidth": 430,
+        "scrollWidth": 430,
+        "bodyWidth": 430
+      }
+    },
+    {
+      "name": "File picker rotate-pdf 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "rotate-pdf"
+    },
+    {
+      "name": "Responsive extract-pages 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "extract-pages",
+      "metrics": {
+        "innerWidth": 430,
+        "scrollWidth": 430,
+        "bodyWidth": 430
+      }
+    },
+    {
+      "name": "File picker extract-pages 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "extract-pages"
+    },
+    {
+      "name": "Responsive page-counter 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "page-counter",
+      "metrics": {
+        "innerWidth": 430,
+        "scrollWidth": 430,
+        "bodyWidth": 430
+      }
+    },
+    {
+      "name": "File picker page-counter 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "page-counter"
+    },
+    {
+      "name": "Responsive pdf-metadata 430px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 430,
+      "tool": "pdf-metadata",
+      "metrics": {
+        "innerWidth": 430,
+        "scrollWidth": 430,
+        "bodyWidth": 430
+      }
+    },
+    {
+      "name": "File picker pdf-metadata 430px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 430,
+      "tool": "pdf-metadata"
+    },
+    {
+      "name": "Responsive merge-pdf 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "merge-pdf",
+      "metrics": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "bodyWidth": 768
+      }
+    },
+    {
+      "name": "File picker merge-pdf 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "merge-pdf"
+    },
+    {
+      "name": "Responsive split-pdf 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "split-pdf",
+      "metrics": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "bodyWidth": 768
+      }
+    },
+    {
+      "name": "File picker split-pdf 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "split-pdf"
+    },
+    {
+      "name": "Responsive rotate-pdf 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "rotate-pdf",
+      "metrics": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "bodyWidth": 768
+      }
+    },
+    {
+      "name": "File picker rotate-pdf 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "rotate-pdf"
+    },
+    {
+      "name": "Responsive extract-pages 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "extract-pages",
+      "metrics": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "bodyWidth": 768
+      }
+    },
+    {
+      "name": "File picker extract-pages 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "extract-pages"
+    },
+    {
+      "name": "Responsive page-counter 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "page-counter",
+      "metrics": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "bodyWidth": 768
+      }
+    },
+    {
+      "name": "File picker page-counter 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "page-counter"
+    },
+    {
+      "name": "Responsive pdf-metadata 768px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 768,
+      "tool": "pdf-metadata",
+      "metrics": {
+        "innerWidth": 768,
+        "scrollWidth": 768,
+        "bodyWidth": 768
+      }
+    },
+    {
+      "name": "File picker pdf-metadata 768px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 768,
+      "tool": "pdf-metadata"
+    },
+    {
+      "name": "Responsive merge-pdf 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "merge-pdf",
+      "metrics": {
+        "innerWidth": 1024,
+        "scrollWidth": 1024,
+        "bodyWidth": 1024
+      }
+    },
+    {
+      "name": "File picker merge-pdf 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "merge-pdf"
+    },
+    {
+      "name": "Responsive split-pdf 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "split-pdf",
+      "metrics": {
+        "innerWidth": 1024,
+        "scrollWidth": 1024,
+        "bodyWidth": 1024
+      }
+    },
+    {
+      "name": "File picker split-pdf 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "split-pdf"
+    },
+    {
+      "name": "Responsive rotate-pdf 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "rotate-pdf",
+      "metrics": {
+        "innerWidth": 1024,
+        "scrollWidth": 1024,
+        "bodyWidth": 1024
+      }
+    },
+    {
+      "name": "File picker rotate-pdf 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "rotate-pdf"
+    },
+    {
+      "name": "Responsive extract-pages 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "extract-pages",
+      "metrics": {
+        "innerWidth": 1024,
+        "scrollWidth": 1024,
+        "bodyWidth": 1024
+      }
+    },
+    {
+      "name": "File picker extract-pages 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "extract-pages"
+    },
+    {
+      "name": "Responsive page-counter 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "page-counter",
+      "metrics": {
+        "innerWidth": 1024,
+        "scrollWidth": 1024,
+        "bodyWidth": 1024
+      }
+    },
+    {
+      "name": "File picker page-counter 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "page-counter"
+    },
+    {
+      "name": "Responsive pdf-metadata 1024px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1024,
+      "tool": "pdf-metadata",
+      "metrics": {
+        "innerWidth": 1024,
+        "scrollWidth": 1024,
+        "bodyWidth": 1024
+      }
+    },
+    {
+      "name": "File picker pdf-metadata 1024px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1024,
+      "tool": "pdf-metadata"
+    },
+    {
+      "name": "Responsive merge-pdf 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "merge-pdf",
+      "metrics": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "bodyWidth": 1280
+      }
+    },
+    {
+      "name": "File picker merge-pdf 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "merge-pdf"
+    },
+    {
+      "name": "Responsive split-pdf 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "split-pdf",
+      "metrics": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "bodyWidth": 1280
+      }
+    },
+    {
+      "name": "File picker split-pdf 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "split-pdf"
+    },
+    {
+      "name": "Responsive rotate-pdf 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "rotate-pdf",
+      "metrics": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "bodyWidth": 1280
+      }
+    },
+    {
+      "name": "File picker rotate-pdf 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "rotate-pdf"
+    },
+    {
+      "name": "Responsive extract-pages 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "extract-pages",
+      "metrics": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "bodyWidth": 1280
+      }
+    },
+    {
+      "name": "File picker extract-pages 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "extract-pages"
+    },
+    {
+      "name": "Responsive page-counter 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "page-counter",
+      "metrics": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "bodyWidth": 1280
+      }
+    },
+    {
+      "name": "File picker page-counter 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "page-counter"
+    },
+    {
+      "name": "Responsive pdf-metadata 1280px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1280,
+      "tool": "pdf-metadata",
+      "metrics": {
+        "innerWidth": 1280,
+        "scrollWidth": 1280,
+        "bodyWidth": 1280
+      }
+    },
+    {
+      "name": "File picker pdf-metadata 1280px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1280,
+      "tool": "pdf-metadata"
+    },
+    {
+      "name": "Responsive merge-pdf 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "merge-pdf",
+      "metrics": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyWidth": 1440
+      }
+    },
+    {
+      "name": "File picker merge-pdf 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "merge-pdf"
+    },
+    {
+      "name": "Responsive split-pdf 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "split-pdf",
+      "metrics": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyWidth": 1440
+      }
+    },
+    {
+      "name": "File picker split-pdf 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "split-pdf"
+    },
+    {
+      "name": "Responsive rotate-pdf 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "rotate-pdf",
+      "metrics": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyWidth": 1440
+      }
+    },
+    {
+      "name": "File picker rotate-pdf 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "rotate-pdf"
+    },
+    {
+      "name": "Responsive extract-pages 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "extract-pages",
+      "metrics": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyWidth": 1440
+      }
+    },
+    {
+      "name": "File picker extract-pages 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "extract-pages"
+    },
+    {
+      "name": "Responsive page-counter 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "page-counter",
+      "metrics": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyWidth": 1440
+      }
+    },
+    {
+      "name": "File picker page-counter 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "page-counter"
+    },
+    {
+      "name": "Responsive pdf-metadata 1440px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1440,
+      "tool": "pdf-metadata",
+      "metrics": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "bodyWidth": 1440
+      }
+    },
+    {
+      "name": "File picker pdf-metadata 1440px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1440,
+      "tool": "pdf-metadata"
+    },
+    {
+      "name": "Responsive merge-pdf 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "merge-pdf",
+      "metrics": {
+        "innerWidth": 1920,
+        "scrollWidth": 1920,
+        "bodyWidth": 1920
+      }
+    },
+    {
+      "name": "File picker merge-pdf 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "merge-pdf"
+    },
+    {
+      "name": "Responsive split-pdf 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "split-pdf",
+      "metrics": {
+        "innerWidth": 1920,
+        "scrollWidth": 1920,
+        "bodyWidth": 1920
+      }
+    },
+    {
+      "name": "File picker split-pdf 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "split-pdf"
+    },
+    {
+      "name": "Responsive rotate-pdf 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "rotate-pdf",
+      "metrics": {
+        "innerWidth": 1920,
+        "scrollWidth": 1920,
+        "bodyWidth": 1920
+      }
+    },
+    {
+      "name": "File picker rotate-pdf 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "rotate-pdf"
+    },
+    {
+      "name": "Responsive extract-pages 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "extract-pages",
+      "metrics": {
+        "innerWidth": 1920,
+        "scrollWidth": 1920,
+        "bodyWidth": 1920
+      }
+    },
+    {
+      "name": "File picker extract-pages 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "extract-pages"
+    },
+    {
+      "name": "Responsive page-counter 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "page-counter",
+      "metrics": {
+        "innerWidth": 1920,
+        "scrollWidth": 1920,
+        "bodyWidth": 1920
+      }
+    },
+    {
+      "name": "File picker page-counter 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "page-counter"
+    },
+    {
+      "name": "Responsive pdf-metadata 1920px",
+      "status": "pass",
+      "detail": "no horizontal overflow",
+      "width": 1920,
+      "tool": "pdf-metadata",
+      "metrics": {
+        "innerWidth": 1920,
+        "scrollWidth": 1920,
+        "bodyWidth": 1920
+      }
+    },
+    {
+      "name": "File picker pdf-metadata 1920px",
+      "status": "pass",
+      "detail": "1 file input(s)",
+      "width": 1920,
+      "tool": "pdf-metadata"
+    }
+  ]
+}

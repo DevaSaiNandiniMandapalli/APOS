@@ -1,0 +1,294 @@
+{
+  "date": "2026-12-09T09:43:06.664Z",
+  "base": "http://127.0.0.1:5178",
+  "total": 57,
+  "passed": 57,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Redact route",
+      "status": "pass",
+      "detail": "Redact PDF; console errors=0"
+    },
+    {
+      "name": "Text fixture text layer",
+      "status": "pass",
+      "detail": "5 selectable spans"
+    },
+    {
+      "name": "Pending region add/remove",
+      "status": "pass",
+      "detail": "2 regions listed, removal and re-add recovered 2"
+    },
+    {
+      "name": "Confirmation gate",
+      "status": "pass",
+      "detail": "button disabled before=true, enabled after=true"
+    },
+    {
+      "name": "Source preview hidden after result",
+      "status": "pass",
+      "detail": "selectable source text no longer present in the document body"
+    },
+    {
+      "name": "Text-only output structure",
+      "status": "pass",
+      "detail": "2/2 pages, text=0, fields=0, annots=0/0, attachments=0"
+    },
+    {
+      "name": "Text-only metadata removed",
+      "status": "pass",
+      "detail": "{}"
+    },
+    {
+      "name": "Text-only sensitive markers absent",
+      "status": "pass",
+      "detail": "raw=none; decoded=none"
+    },
+    {
+      "name": "Text-only redacted pixels black",
+      "status": "pass",
+      "detail": "[{\"region\":{\"pageNumber\":1,\"x\":0.05,\"y\":0.04,\"width\":0.6,\"height\":0.08},\"ok\":true,\"blackRatio\":1,\"meanRgb\":[0,0,0]},{\"region\":{\"pageNumber\":2,\"x\":0.05,\"y\":0.04,\"width\":0.6,\"height\":0.08},\"ok\":true,\"blackRatio\":1,\"meanRgb\":[0,0,0]}]"
+    },
+    {
+      "name": "Text-only unrelated pixels intact",
+      "status": "pass",
+      "detail": "[{\"label\":\"public-block-p1\",\"page\":1,\"x\":0.2,\"y\":0.38,\"minMean\":20,\"rgb\":[46,115,199],\"ok\":true},{\"label\":\"public-block-p2\",\"page\":2,\"x\":0.2,\"y\":0.38,\"minMean\":20,\"rgb\":[46,115,199],\"ok\":true}]"
+    },
+    {
+      "name": "Text-only source untouched",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Text-only console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Confirmation gate",
+      "status": "pass",
+      "detail": "button disabled before=true, enabled after=true"
+    },
+    {
+      "name": "Image-only output structure",
+      "status": "pass",
+      "detail": "1/1 pages, text=0, fields=0, annots=0, attachments=0"
+    },
+    {
+      "name": "Image-only metadata removed",
+      "status": "pass",
+      "detail": "{}"
+    },
+    {
+      "name": "Image-only sensitive markers absent",
+      "status": "pass",
+      "detail": "raw=none; decoded=none"
+    },
+    {
+      "name": "Image-only redacted pixels black",
+      "status": "pass",
+      "detail": "[{\"region\":{\"pageNumber\":1,\"x\":0.11,\"y\":0.2,\"width\":0.75,\"height\":0.09},\"ok\":true,\"blackRatio\":1,\"meanRgb\":[0,0,0]}]"
+    },
+    {
+      "name": "Image-only unrelated pixels intact",
+      "status": "pass",
+      "detail": "[{\"label\":\"unrelated-green-block\",\"page\":1,\"x\":0.15,\"y\":0.65,\"minMean\":20,\"rgb\":[38,166,71],\"ok\":true}]"
+    },
+    {
+      "name": "Image-only original image objects replaced",
+      "status": "pass",
+      "detail": "[{\"page\":1,\"images\":1,\"forms\":0}]"
+    },
+    {
+      "name": "Image-only source untouched",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Image-only console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Native text selection marking",
+      "status": "pass",
+      "detail": "selected PDF.js text span converted to one redaction region"
+    },
+    {
+      "name": "Confirmation gate",
+      "status": "pass",
+      "detail": "button disabled before=true, enabled after=true"
+    },
+    {
+      "name": "Mixed/rotate output structure",
+      "status": "pass",
+      "detail": "3/3 pages, text=0, fields=0, annots=0/0/0, attachments=0"
+    },
+    {
+      "name": "Mixed/rotate metadata removed",
+      "status": "pass",
+      "detail": "{}"
+    },
+    {
+      "name": "Mixed/rotate sensitive markers absent",
+      "status": "pass",
+      "detail": "raw=none; decoded=none"
+    },
+    {
+      "name": "Mixed/rotate redacted pixels black",
+      "status": "pass",
+      "detail": "[{\"region\":{\"pageNumber\":1,\"x\":0.05,\"y\":0.04,\"width\":0.3,\"height\":0.08},\"ok\":true,\"blackRatio\":1,\"meanRgb\":[0,0,0]},{\"region\":{\"pageNumber\":2,\"x\":0.85,\"y\":0.05,\"width\":0.12,\"height\":0.5},\"ok\":true,\"blackRatio\":1,\"meanRgb\":[0,0,0]}]"
+    },
+    {
+      "name": "Mixed/rotate unrelated pixels intact",
+      "status": "pass",
+      "detail": "[{\"label\":\"public-red-block-p1\",\"page\":1,\"x\":0.2,\"y\":0.62,\"minMean\":20,\"rgb\":[42,10,10],\"ok\":true},{\"label\":\"public-blue-block-p2\",\"page\":2,\"x\":0.66,\"y\":0.25,\"minMean\":20,\"rgb\":[38,102,191],\"ok\":true}]"
+    },
+    {
+      "name": "Rotated page orientation preserved",
+      "status": "pass",
+      "detail": "{\"page\":2,\"mediaBox\":[842,595],\"rotation\":0,\"displayed\":[842,595]}"
+    },
+    {
+      "name": "Mixed source untouched",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Mixed console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Confirmation gate",
+      "status": "pass",
+      "detail": "button disabled before=true, enabled after=true"
+    },
+    {
+      "name": "Rotated output structure",
+      "status": "pass",
+      "detail": "1/1 pages, text=0, fields=0, annots=0, attachments=0"
+    },
+    {
+      "name": "Rotated metadata removed",
+      "status": "pass",
+      "detail": "{}"
+    },
+    {
+      "name": "Rotated sensitive markers absent",
+      "status": "pass",
+      "detail": "raw=none; decoded=none"
+    },
+    {
+      "name": "Rotated redacted pixels black",
+      "status": "pass",
+      "detail": "[{\"region\":{\"pageNumber\":1,\"x\":0.85,\"y\":0.05,\"width\":0.12,\"height\":0.5},\"ok\":true,\"blackRatio\":1,\"meanRgb\":[0,0,0]}]"
+    },
+    {
+      "name": "Rotated unrelated pixels intact",
+      "status": "pass",
+      "detail": "[{\"label\":\"rotated-public-block\",\"page\":1,\"x\":0.66,\"y\":0.25,\"minMean\":20,\"rgb\":[51,128,204],\"ok\":true}]"
+    },
+    {
+      "name": "Rotated page displayed dimensions",
+      "status": "pass",
+      "detail": "{\"page\":1,\"mediaBox\":[842,595],\"rotation\":0,\"displayed\":[842,595]}"
+    },
+    {
+      "name": "Rotated console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Confirmation gate",
+      "status": "pass",
+      "detail": "button disabled before=true, enabled after=true"
+    },
+    {
+      "name": "Metadata option output structure",
+      "status": "pass",
+      "detail": "2/2 pages, text=0, fields=0, annots=0/0, attachments=0"
+    },
+    {
+      "name": "Metadata option metadata preserved by explicit opt-out",
+      "status": "pass",
+      "detail": "{\"/Title\":\"APOS-SECRET-TITLE-9137\",\"/Author\":\"APOS-SECRET-AUTHOR-2284\",\"/Subject\":\"APOS-SECRET-SUBJECT-5521\",\"/Keywords\":\"APOS-SECRET-KEYWORD-7712\",\"/Creator\":\"anonymous\",\"/Producer\":\"ReportLab PDF Library - (opensource)\"}"
+    },
+    {
+      "name": "Metadata option sensitive markers absent",
+      "status": "pass",
+      "detail": "raw=none; decoded=none"
+    },
+    {
+      "name": "Metadata option redacted pixels black",
+      "status": "pass",
+      "detail": "[{\"region\":{\"pageNumber\":1,\"x\":0.05,\"y\":0.04,\"width\":0.6,\"height\":0.08},\"ok\":true,\"blackRatio\":1,\"meanRgb\":[0,0,0]}]"
+    },
+    {
+      "name": "Metadata option unrelated pixels intact",
+      "status": "pass",
+      "detail": "[{\"label\":\"public-block\",\"page\":1,\"x\":0.2,\"y\":0.38,\"minMean\":20,\"rgb\":[46,115,199],\"ok\":true}]"
+    },
+    {
+      "name": "Optional basic metadata copy",
+      "status": "pass",
+      "detail": "{\"Title\":\"APOS-SECRET-TITLE-9137\",\"Author\":\"APOS-SECRET-AUTHOR-2284\"}"
+    },
+    {
+      "name": "Metadata option console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Encrypted PDF rejected",
+      "status": "pass",
+      "detail": "error shown; no redaction action available"
+    },
+    {
+      "name": "Encrypted console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Malformed PDF rejected",
+      "status": "pass",
+      "detail": "error shown; no redaction action available"
+    },
+    {
+      "name": "Malformed console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "XFA PDF rejected",
+      "status": "pass",
+      "detail": "error shown; no redaction action available"
+    },
+    {
+      "name": "XFA console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Redact accessibility",
+      "status": "pass",
+      "detail": "surface label=Page 1 redaction surface; aria-modal=true; labelledby=redact-confirm-title; escape closed=true"
+    },
+    {
+      "name": "Redact mobile layout",
+      "status": "pass",
+      "detail": "overflow=0px; 0 console errors"
+    },
+    {
+      "name": "Network privacy",
+      "status": "pass",
+      "detail": "no external origins across redaction workflows"
+    },
+    {
+      "name": "Console error sweep",
+      "status": "pass",
+      "detail": "no application console errors"
+    }
+  ]
+}

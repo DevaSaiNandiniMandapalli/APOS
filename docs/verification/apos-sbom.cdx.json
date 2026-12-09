@@ -1,0 +1,6089 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:e7e60bce-d3e3-478b-9f52-14db5d9c16b6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-22T16:53:17.959Z",
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "tools": [
+      {
+        "vendor": "npm",
+        "name": "cli",
+        "version": "11.19.0"
+      }
+    ],
+    "component": {
+      "bom-ref": "apos@0.1.0",
+      "type": "library",
+      "name": "APOS",
+      "version": "0.1.0",
+      "scope": "required",
+      "description": "APOS - Advanced Professional Office Suite. Privacy-first document productivity workspace.",
+      "purl": "pkg:npm/apos@0.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:private",
+          "value": "true"
+        }
+      ],
+      "externalReferences": []
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "@apos/web@0.1.0",
+      "type": "library",
+      "name": "apos-web",
+      "version": "0.1.0",
+      "scope": "required",
+      "description": "APOS workspace - Advanced Professional Office Suite",
+      "purl": "pkg:npm/%40apos/web@0.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:private",
+          "value": "true"
+        }
+      ],
+      "externalReferences": []
+    },
+    {
+      "bom-ref": "@napi-rs/canvas@1.2.0",
+      "type": "library",
+      "name": "@napi-rs/canvas",
+      "version": "1.2.0",
+      "scope": "optional",
+      "description": "Canvas for Node.js with skia backend",
+      "purl": "pkg:npm/%40napi-rs/canvas@1.2.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@napi-rs/canvas/-/canvas-1.2.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/Brooooooklyn/canvas.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e8ba49af453d047fc8cf9ff3d8485ead84ad9ac8f2470982a7cc30620d107c49e26ff8a9d7d7f225dd58d4e15b9fc0dbc8840a082a52aa0635b6b5e421b2dd12"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@napi-rs/canvas-win32-x64-msvc@1.2.0",
+      "type": "library",
+      "name": "@napi-rs/canvas-win32-x64-msvc",
+      "version": "1.2.0",
+      "scope": "optional",
+      "description": "Canvas for Node.js with skia backend",
+      "purl": "pkg:npm/%40napi-rs/canvas-win32-x64-msvc@1.2.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@napi-rs/canvas-win32-x64-msvc/-/canvas-win32-x64-msvc-1.2.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/Brooooooklyn/canvas.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "189d032f2893bcbc39c4db5d509d27711bae4f862ff733579ebaef7ef2abd7f334f266efb4554ba0a8b04006968b111c4ec0a1d14f78fe73319094cb1fb64c7f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@noble/ciphers@2.4.0",
+      "type": "library",
+      "name": "@noble/ciphers",
+      "version": "2.4.0",
+      "scope": "required",
+      "author": "Paul Miller (https://paulmillr.com)",
+      "description": "Audited & minimal JS implementation of Salsa20, ChaCha and AES",
+      "purl": "pkg:npm/%40noble/ciphers@2.4.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@noble/ciphers/-/ciphers-2.4.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/paulmillr/noble-ciphers.git"
+        },
+        {
+          "type": "website",
+          "url": "https://paulmillr.com/noble/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "0278c59f426ff7695a024bccae0865159ab8a9008837fe03c4557f7a8a2ab42d984e307b90178b312d93f4a257e039fe6555cb3b02b495282a0edc7d82fc6d8b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@noble/hashes@2.4.0",
+      "type": "library",
+      "name": "@noble/hashes",
+      "version": "2.4.0",
+      "scope": "required",
+      "author": "Paul Miller (https://paulmillr.com)",
+      "description": "Audited & minimal 0-dependency JS implementation of SHA, RIPEMD, BLAKE, HMAC, HKDF, PBKDF & Scrypt",
+      "purl": "pkg:npm/%40noble/hashes@2.4.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@noble/hashes/-/hashes-2.4.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/paulmillr/noble-hashes.git"
+        },
+        {
+          "type": "website",
+          "url": "https://paulmillr.com/noble/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5f95da5566480424fb1c76469b923b6505c3c0b1be6c65ee4ab310016fbb66f97cee1d6499cd5907555244972951fa14ac6429e05928c66e6467e32cf9a5be78"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@pdf-lib/standard-fonts@1.0.0",
+      "type": "library",
+      "name": "@pdf-lib/standard-fonts",
+      "version": "1.0.0",
+      "scope": "required",
+      "author": "Andrew Dillon <andrew.dillon.j@gmail.com>",
+      "description": "Metrics for the Standard 14 PDF fonts and their encodings",
+      "purl": "pkg:npm/%40pdf-lib/standard-fonts@1.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@pdf-lib/standard-fonts/-/standard-fonts-1.0.0.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/Hopding/standard-fonts"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "854df404af4850dfecbb4327f5576554ab16052e86ca155faa3c25d458d93784f13fa702c348cfdb0ed5dc77f9b97eccd00649d7abdecbdc84d27cbb49ae7d64"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@pdf-lib/upng@1.0.1",
+      "type": "library",
+      "name": "@pdf-lib/upng",
+      "version": "1.0.1",
+      "scope": "required",
+      "author": "photopea (https://github.com/photopea)",
+      "description": "Small, fast and advanced PNG / APNG encoder and decoder",
+      "purl": "pkg:npm/%40pdf-lib/upng@1.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@pdf-lib/upng/-/upng-1.0.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/Hopding/upng"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7502b6154310b68c153f4d26b4892cae56617455d064f0beb5a8a1d6ae02bcf679bea77147f2ca05a160d2801fcddd469476575d23dd41fcd09edf95886bc421"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@pdfmake/svg-to-pdfkit@0.2.0",
+      "type": "library",
+      "name": "@pdfmake/svg-to-pdfkit",
+      "version": "0.2.0",
+      "scope": "required",
+      "author": "Libor M.",
+      "description": "Insert SVG into a PDF document created with PDFKit",
+      "purl": "pkg:npm/%40pdfmake/svg-to-pdfkit@0.2.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@pdfmake/svg-to-pdfkit/-/svg-to-pdfkit-0.2.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c037c2a85d97417c9620438b6597194861a6796c3e89d25a6814ba8d11d466c6a4de732da2d9e23416e40e3f4635e3a62ccdf813092d9b8e6fcc79d6b994d205"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@tesseract.js-data/eng@1.0.0",
+      "type": "library",
+      "name": "@tesseract.js-data/eng",
+      "version": "1.0.0",
+      "scope": "required",
+      "author": "Balearica <admin@scribeocr.com>",
+      "description": "traineddata for tesseract.js",
+      "purl": "pkg:npm/%40tesseract.js-data/eng@1.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@tesseract.js-data/eng/-/eng-1.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/naptha/tessdata.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/naptha/tessdata"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/naptha/tessdata/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "99b4ee9a6e8a40f507cb34cf41a17739b5d89f1d12aaa7d5da769ba855500700fa2a5ecf84648b4b33a57c54d6cb43f7063821692280d96f46075f4993e65c4e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@types/debug@4.1.13",
+      "type": "library",
+      "name": "@types/debug",
+      "version": "4.1.13",
+      "scope": "required",
+      "description": "TypeScript definitions for debug",
+      "purl": "pkg:npm/%40types/debug@4.1.13",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@types/debug/-/debug-4.1.13.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/debug"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2925609909b33303e59ad9633a899aca847cf56e05ca70808b713c3cfb3bbe60d53def38853faf18f2a425f4e19265ecd31d2301a6bd53cb96f1b6dfc92d9f5b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@types/estree-jsx@1.0.5",
+      "type": "library",
+      "name": "@types/estree-jsx",
+      "version": "1.0.5",
+      "scope": "required",
+      "description": "TypeScript definitions for estree-jsx",
+      "purl": "pkg:npm/%40types/estree-jsx@1.0.5",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@types/estree-jsx/-/estree-jsx-1.0.5.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/estree-jsx"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e7609c515345c9f6f503600ba1c430fc377505014d992764b82dc1919ea2aa174c7d0cfb25638546e2459683b38e4fba5a28d4e7a9bda0a5c501773ba374e8c2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@types/hast@3.0.5",
+      "type": "library",
+      "name": "@types/hast",
+      "version": "3.0.5",
+      "scope": "required",
+      "description": "TypeScript definitions for hast",
+      "purl": "pkg:npm/%40types/hast@3.0.5",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@types/hast/-/hast-3.0.5.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/hast"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ae9fdecd259a0f59b8e1d3ca2021a18ac908d779d5afba939681700dafc86248617f99f3c0ffb3210708261dd62054813b2fc7d4fcc1e348cf8cc0e4b0de05fa"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@types/mdast@4.0.4",
+      "type": "library",
+      "name": "@types/mdast",
+      "version": "4.0.4",
+      "scope": "required",
+      "description": "TypeScript definitions for mdast",
+      "purl": "pkg:npm/%40types/mdast@4.0.4",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@types/mdast/-/mdast-4.0.4.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/mdast"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "90668d6cf87593b005ce0a6e77f80c76f226e71b840b291147e26758a427a3d4c05d56ba5885421933ef6067a42032f8bb009941261b53134149bd5a528efda0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@types/ms@2.1.0",
+      "type": "library",
+      "name": "@types/ms",
+      "version": "2.1.0",
+      "scope": "required",
+      "description": "TypeScript definitions for ms",
+      "purl": "pkg:npm/%40types/ms@2.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@types/ms/-/ms-2.1.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/ms"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "1ac0822190c4fe9de2f7abed12ac7eedd054197adcef37922b7c303c721a453852fbd3a15885d1ab3b3877a93549553c83dd43acd456c56506869e4a5d06f654"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@types/unist@3.0.3",
+      "type": "library",
+      "name": "@types/unist",
+      "version": "3.0.3",
+      "scope": "required",
+      "description": "TypeScript definitions for unist",
+      "purl": "pkg:npm/%40types/unist@3.0.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@types/unist/-/unist-3.0.3.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/unist"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "928fe0205251bf5efb5e066c65c0709ea24de71fc689e9fca8d3a7d03e5b414ff303355ff59b7706571488baa157dcb801193419b4f7b675223cd8274d7cdcfd"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@ungap/structured-clone@1.4.0",
+      "type": "library",
+      "name": "@ungap/structured-clone",
+      "version": "1.4.0",
+      "scope": "required",
+      "author": "Andrea Giammarchi",
+      "description": "A structuredClone polyfill",
+      "purl": "pkg:npm/%40ungap/structured-clone@1.4.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@ungap/structured-clone/-/structured-clone-1.4.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/ungap/structured-clone.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/ungap/structured-clone#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/ungap/structured-clone/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d66119b4c28f334f6f0e642de72ed8be6376f831533fb4e0d0459776273cfc2e95467a5bdf77b88218ac0881375998ec13637c99ff9057566a87b64560b5889d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "argparse@3.0.4",
+      "type": "library",
+      "name": "argparse",
+      "version": "3.0.4",
+      "scope": "required",
+      "description": "CLI arguments parser. Native port of python's argparse.",
+      "purl": "pkg:npm/argparse@3.0.4",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/argparse/-/argparse-3.0.4.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7f058add9ab6da5e172498f1e667011c68a4224fa126a3bedf674f9b426eafbfabb46e71d6c70e8d27dd4fd64a7961cfa6cc9afe5d071cae2d0c8981913aedbc"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "PSF-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "bail@2.0.2",
+      "type": "library",
+      "name": "bail",
+      "version": "2.0.2",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Throw a given error",
+      "purl": "pkg:npm/bail@2.0.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/bail/-/bail-2.0.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d313ba99877b241d987acc432a995a7d1a6c88eccfb7d574d9d74f08b6d8d716063ce5f6e0d4f2379d2a9d4c6008f712a183212a902e0538d0a1164202450347"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "base64-js@1.5.1",
+      "type": "library",
+      "name": "base64-js",
+      "version": "1.5.1",
+      "scope": "required",
+      "author": "T. Jameson Little <t.jameson.little@gmail.com>",
+      "description": "Base64 encoding/decoding in pure JS",
+      "purl": "pkg:npm/base64-js@1.5.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/beatgammit/base64-js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/beatgammit/base64-js"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/beatgammit/base64-js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "00aa5a6251e7f2de1255b3870b2f9be7e28a82f478bebb03f2f6efadb890269b3b7ca0d3923903af2ea38b4ad42630b49336cd78f2f0cf1abc8b2a68e35a9e58"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "bmp-js@0.1.0",
+      "type": "library",
+      "name": "bmp-js",
+      "version": "0.1.0",
+      "scope": "required",
+      "author": "shaozilee",
+      "description": "A pure javascript BMP encoder and decoder",
+      "purl": "pkg:npm/bmp-js@0.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/bmp-js/-/bmp-js-0.1.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/shaozilee/bmp-js"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "bc7752d7d0a763787088d7646aa93ddc3be354b7db11c23c9b2b38523b96ae55f585a0e6ae8a3ca38c42ce1e300fa0c657a1f1442c9abb084746a3137c446d8f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "brotli@2.1.0",
+      "type": "library",
+      "name": "brotli",
+      "version": "2.1.0",
+      "scope": "required",
+      "author": "Devon Govett <devongovett@gmail.com>",
+      "description": "A port of the Brotli compression algorithm as used in WOFF2",
+      "purl": "pkg:npm/brotli@2.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/brotli/-/brotli-2.1.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/devongovett/brotli.js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/devongovett/brotli.js"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/devongovett/brotli.js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e0a02d3abe19de36884255f2f407ae695cf5bcf593c99e9e89062ee12b12cfa55c52c57a129cfa900dd57fb7931936aca5aaa59d02c1aaf928cca3f95b240c65"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "ccount@2.0.1",
+      "type": "library",
+      "name": "ccount",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Count how often a character (or substring) is used in a string",
+      "purl": "pkg:npm/ccount@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/ccount/-/ccount-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7b2ac5d23885a58fb776b4fadfcddfd6a8646c6b0b4a27cd02303ad4852366398b0968c8b58e8b07d7edf588680e0c1f99c941db386ee752dcefef796fc35102"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "character-entities@2.0.2",
+      "type": "library",
+      "name": "character-entities",
+      "version": "2.0.2",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Map of named character references",
+      "purl": "pkg:npm/character-entities@2.0.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/character-entities/-/character-entities-2.0.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b21c7ba10d00c1e9ff05121d92392fcf9e0f9c4108fc48f05c3488669f3afca29d6da7c78750dffd16060619f885b7b6fae282f459d3e540847723f3dda8bd85"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "character-entities-html4@2.1.0",
+      "type": "library",
+      "name": "character-entities-html4",
+      "version": "2.1.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Map of named character references from HTML 4",
+      "purl": "pkg:npm/character-entities-html4@2.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/character-entities-html4/-/character-entities-html4-2.1.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d6fedf810463ea19d2c05a6ad44bb4ca7aff083130d2b5e8d81eb5a97acb35d1d998f2a06fb7ea4b56b6270174ac84a8f6aefb8c323c54c107a00a67f2a0e864"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "character-entities-legacy@3.0.0",
+      "type": "library",
+      "name": "character-entities-legacy",
+      "version": "3.0.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "List of legacy HTML named character references that donΓÇÖt need a trailing semicolon",
+      "purl": "pkg:npm/character-entities-legacy@3.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/character-entities-legacy/-/character-entities-legacy-3.0.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4693e9d1ab13ffab9f466fff009570a558996c633f3248d017125c710447988485ff6d8d06db07a805a62fefe99a43d6a08509756c9e565793975c3274701355"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "character-reference-invalid@2.0.1",
+      "type": "library",
+      "name": "character-reference-invalid",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Map of invalid numeric character references to their replacements, according to HTML",
+      "purl": "pkg:npm/character-reference-invalid@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/character-reference-invalid/-/character-reference-invalid-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "881678178c116f239156cbb48cf57b81790eb066231873e6032bfe1e21c6f208b93ed0bd288da3d7ebfcfed9626d1be3a165f4dbbca9986fe7d07b4ee6deee9f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "comma-separated-tokens@2.0.3",
+      "type": "library",
+      "name": "comma-separated-tokens",
+      "version": "2.0.3",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Parse and stringify comma-separated tokens",
+      "purl": "pkg:npm/comma-separated-tokens@2.0.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/comma-separated-tokens/-/comma-separated-tokens-2.0.3.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "16ee2125dbf37b29427d03e9f5219689da73accb3bb53ae5bba55bf1719a446724f1048d649269e77f16adbeb42dac787cfc11eb8562638ebc3885136d194666"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "cookie@1.1.1",
+      "type": "library",
+      "name": "cookie",
+      "version": "1.1.1",
+      "scope": "required",
+      "author": "Roman Shtylman <shtylman@gmail.com>",
+      "description": "HTTP server cookie parsing and serialization",
+      "purl": "pkg:npm/cookie@1.1.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/cookie/-/cookie-1.1.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7a2f00a2cee36b4c1e469173267100f541c9ffb5d09aa8256d1c277f60138dc07d5aaf3be15287f647e38e2acce94854dbf1397c561a77297284595d72a4a275"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "decode-named-character-reference@1.3.0",
+      "type": "library",
+      "name": "decode-named-character-reference",
+      "version": "1.3.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Decode named character references",
+      "purl": "pkg:npm/decode-named-character-reference@1.3.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/decode-named-character-reference/-/decode-named-character-reference-1.3.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "1ada50601dbcdcaacfa7a9d1c39d2add4f7f55f3aeb5939ed74dea94dec13cfe80776ef16273885afe253f3a3c1c200bfa6319a1f27d284cb7d1faba31f68ae9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "dequal@2.0.3",
+      "type": "library",
+      "name": "dequal",
+      "version": "2.0.3",
+      "scope": "required",
+      "author": "Luke Edwards",
+      "description": "A tiny (304B to 489B) utility for check for deep equality",
+      "purl": "pkg:npm/dequal@2.0.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/dequal/-/dequal-2.0.3.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d237bea8f28710ca21bdf453084a370ab3c6e9c033018826ccacb1462612483912e9e1897725499bb59a600e4409a003f702c1d93e0411eca603968555c61708"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "devlop@1.1.0",
+      "type": "library",
+      "name": "devlop",
+      "version": "1.1.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Do things in development and nothing otherwise",
+      "purl": "pkg:npm/devlop@1.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/devlop/-/devlop-1.1.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "456988aa17057f5951601bcd9abeea4cdbb20adffbfe7b368dba69d7e3da96013fac341c053d1f8a848c52927dde2ae55210b986b838718a9ee94fb42265b4ac"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "dfa@2.0.0",
+      "type": "library",
+      "name": "dfa",
+      "version": "2.0.0",
+      "scope": "required",
+      "author": "Devon Govett <devongovett@gmail.com>",
+      "description": "A state machine compiler",
+      "purl": "pkg:npm/dfa@2.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/dfa/-/dfa-2.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+ssh://git@github.com/devongovett/dfa.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/devongovett/dfa#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/devongovett/dfa/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e19fe2838258ffa0b25da3ef923b89bbbab9fba4a292e822c40ff5c1fff9d80f59f96389afc34529deb4a6fe8a0b0b1d55d0e608213726b1b03c563135cc3cc7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "entities@8.1.0",
+      "type": "library",
+      "name": "entities",
+      "version": "8.1.0",
+      "scope": "required",
+      "author": "Felix Boehm <me@feedic.com>",
+      "description": "Encode & decode XML and HTML entities with ease & speed",
+      "purl": "pkg:npm/entities@8.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/entities/-/entities-8.1.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/fb55/entities.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9312fb9ac21f7d2ba1f5a68500c0fbaf1008b9344c00731e06d8075b6c94756c3bdf664d87831e86417681d8efb5d9a29246883fd6c50c324e3e5b2f9bb6afac"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "escape-string-regexp@5.0.0",
+      "type": "library",
+      "name": "escape-string-regexp",
+      "version": "5.0.0",
+      "scope": "required",
+      "author": "Sindre Sorhus",
+      "description": "Escape RegExp special characters",
+      "purl": "pkg:npm/escape-string-regexp@5.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-5.0.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "fef798ef925b30ae23d728efb94c6e56c892fe1affe221ecf454d3e9c8137b1c5d1342f2fe095c7010249681ff0e87e48d16d95376e7a23dfc98e9a1919d251f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "estree-util-is-identifier-name@3.0.0",
+      "type": "library",
+      "name": "estree-util-is-identifier-name",
+      "version": "3.0.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Check if something can be an ecmascript (javascript) identifier name",
+      "purl": "pkg:npm/estree-util-is-identifier-name@3.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/estree-util-is-identifier-name/-/estree-util-is-identifier-name-3.0.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "845b6a20365321467d0572dbf32e29606ca4ebec1e9088af3554dc9af93c3683a1f957919f9cba7041f36d446b59b7e9d5f22a7558a98a5ce3fa57da69d3599a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "extend@3.0.2",
+      "type": "library",
+      "name": "extend",
+      "version": "3.0.2",
+      "scope": "required",
+      "author": "Stefan Thomas <justmoon@members.fsf.org> (http://www.justmoon.net)",
+      "description": "Port of jQuery.extend for node.js and the browser",
+      "purl": "pkg:npm/extend@3.0.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/extend/-/extend-3.0.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/justmoon/node-extend.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7e3aae0b9f5c0fb0b25babab3572b4141b9f9197288861bcd304ee3ee8d7e7dd1c0794ed967db4136501e12fd601156a8577df665d8b3604be81074f2088a6fe"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "fflate@0.8.3",
+      "type": "library",
+      "name": "fflate",
+      "version": "0.8.3",
+      "scope": "required",
+      "author": "Arjun Barrett <arjunbarrett@gmail.com>",
+      "description": "High performance (de)compression in an 8kB package",
+      "purl": "pkg:npm/fflate@0.8.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/fflate/-/fflate-0.8.3.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://101arrowz.github.io/fflate"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/101arrowz/fflate/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b5b64db89acbc06529df3b2106d772e16f8e47166e221f1ae629722044030b9ad8d5fdd4db424caf2d0b977581cd4e7c1192ac12e2455e16f9830bfc0ac3ef80"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "fontkit@3.0.0",
+      "type": "library",
+      "name": "fontkit",
+      "version": "3.0.0",
+      "scope": "required",
+      "author": "Devon Govett <devongovett@gmail.com>",
+      "description": "An advanced font engine for Node and the browser",
+      "purl": "pkg:npm/fontkit@3.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/fontkit/-/fontkit-3.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/foliojs/fontkit.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b234a49ad130e9160972f11b77e2c71cba761c50da5dd0226b64536da19c06eff941a0e1c73df9db8f5e1fd1b4ec4d0fcebb6590f17d1585c717a617c5c01ad7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "hast-util-to-jsx-runtime@2.3.7",
+      "type": "library",
+      "name": "hast-util-to-jsx-runtime",
+      "version": "2.3.7",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "hast utility to transform to preact, react, solid, svelte, vue, etc",
+      "purl": "pkg:npm/hast-util-to-jsx-runtime@2.3.7",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/hast-util-to-jsx-runtime/-/hast-util-to-jsx-runtime-2.3.7.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "17b0cd57634c713c40e06a8f5479d7cd7fa6a683c700863dac90151f7099d4574164e7015048d4baf3243291d5b3fb22704b739e1f6d3068f959447d4b8136ae"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "hast-util-whitespace@3.0.0",
+      "type": "library",
+      "name": "hast-util-whitespace",
+      "version": "3.0.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "hast utility to check if a node is inter-element whitespace",
+      "purl": "pkg:npm/hast-util-whitespace@3.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/hast-util-whitespace/-/hast-util-whitespace-3.0.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f3c254374ea2a4bc2c9eff9d567f8e2183af02ebc1332fd0a22e8eee6407c5d3d7a63cbe09deb14645b0bb1ec328efb8b1820bb4b05120a82c7694b681073bab"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "html-url-attributes@3.0.1",
+      "type": "library",
+      "name": "html-url-attributes",
+      "version": "3.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Map of URL attributes in HTML",
+      "purl": "pkg:npm/html-url-attributes@3.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/html-url-attributes/-/html-url-attributes-3.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a25e943f2056aacacee8427248fcf63bb652afce7a583ac4ccce7332aa7e14924b18c5b7e5c2d89a6667974bf3b40671454a0d6491530a885f8ee209f08e1005"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "idb-keyval@6.3.0",
+      "type": "library",
+      "name": "idb-keyval",
+      "version": "6.3.0",
+      "scope": "required",
+      "author": "Jake Archibald",
+      "description": "A super-simple-small keyval store built on top of IndexedDB",
+      "purl": "pkg:npm/idb-keyval@6.3.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/idb-keyval/-/idb-keyval-6.3.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/jakearchibald/idb-keyval.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/jakearchibald/idb-keyval#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/jakearchibald/idb-keyval/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ba6fb6760016998b2eeb5e445e9595c1299aa4984e3741b8deddca6bf1156a88733d05d232a284a9e0cafe8216dcec3e057685d8fbd273ea014c5a7bf770393b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "inline-style-parser@0.2.9",
+      "type": "library",
+      "name": "inline-style-parser",
+      "version": "0.2.9",
+      "scope": "required",
+      "description": "An inline style parser.",
+      "purl": "pkg:npm/inline-style-parser@0.2.9",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/inline-style-parser/-/inline-style-parser-0.2.9.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/remarkablemark/inline-style-parser.git"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/remarkablemark/inline-style-parser/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "22db4df01a8a2f1cd4ae74ea1c8fbf870009408b410148dda07111083bfea0eb97e3c54fe9bcd6f3e42339749fa1ebf3ab762b600c17d6e2c7a7c4ea3bdc887a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "is-alphabetical@2.0.1",
+      "type": "library",
+      "name": "is-alphabetical",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Check if a character is alphabetical",
+      "purl": "pkg:npm/is-alphabetical@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/is-alphabetical/-/is-alphabetical-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "156cb263ad0c79337279246990cd88af2d06f61a6befff640f8d260ff706404ba295c6584b8a24cfc48dd90eab2c227c81b0ade9f37eac2fbab4c192f7d2dac5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "is-alphanumerical@2.0.1",
+      "type": "library",
+      "name": "is-alphanumerical",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Check if a character is alphanumerical",
+      "purl": "pkg:npm/is-alphanumerical@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/is-alphanumerical/-/is-alphanumerical-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8666d8857ffd314305e6e87bb4e5f22bf9f466f5a969de5c681035ec6b02eafcae0aa696962446e4ad6a4bd8a799484431a381216effc210274b0bde5bf2ed67"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "is-decimal@2.0.1",
+      "type": "library",
+      "name": "is-decimal",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Check if a character is decimal",
+      "purl": "pkg:npm/is-decimal@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/is-decimal/-/is-decimal-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "00007d862a2642ce435d6711075aeab31194b2d6d1ae814e3cf540a26364ff75c74792721190a13b24d67b6a1ac8a9ec4acaff91c1aa17ecfacae1fa1c7a4dd0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "is-hexadecimal@2.0.1",
+      "type": "library",
+      "name": "is-hexadecimal",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Check if a character is hexadecimal",
+      "purl": "pkg:npm/is-hexadecimal@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/is-hexadecimal/-/is-hexadecimal-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "0e0650a76e3573ca0ee9c03549b4c45a25dea31578daf95c271807f81de18b5022aaa2abb9947764617c227ddf8f8fbfcbfeeb1ef94e64b66d809ff8b6d60666"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "is-plain-obj@4.1.0",
+      "type": "library",
+      "name": "is-plain-obj",
+      "version": "4.1.0",
+      "scope": "required",
+      "author": "Sindre Sorhus",
+      "description": "Check if a value is a plain object",
+      "purl": "pkg:npm/is-plain-obj@4.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/is-plain-obj/-/is-plain-obj-4.1.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f8f822faf32e50d909c84c62301b792251683322a7af9ce127852ca73e7c58e841179428219905c8d1c86c102d1f0cd502093946d9dd54db0344deb5fe6983aa"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "is-url@1.2.4",
+      "type": "library",
+      "name": "is-url",
+      "version": "1.2.4",
+      "scope": "required",
+      "description": "Check whether a string is a URL.",
+      "purl": "pkg:npm/is-url@1.2.4",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/is-url/-/is-url-1.2.4.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "213bc68a6f058518987b8210e6e1d2923ee955a3c3ac24e435ddf2ab7715ee26407097474d430f3041dca923b2f7167da857a7402be2fb6c231fd6b59d7a87c3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "linebreak@2.0.0",
+      "type": "library",
+      "name": "linebreak",
+      "version": "2.0.0",
+      "scope": "required",
+      "author": "Devon Govett <devongovett@gmail.com>",
+      "description": "An implementation of the Unicode Line Breaking Algorithm (UAX #14)",
+      "purl": "pkg:npm/linebreak@2.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/linebreak/-/linebreak-2.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/devongovett/linebreaker.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/devongovett/linebreaker"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/devongovett/linebreaker/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "406e7a5a109987388b40d7d71863478b04050502e447277d2fcc423cd89338de69e8ac3a653fb370dfb8f9c837501ed0c86642a054d1f2f906e4d61e7ab8a885"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "linkify-it@6.1.0",
+      "type": "library",
+      "name": "linkify-it",
+      "version": "6.1.0",
+      "scope": "required",
+      "description": "Links recognition library with FULL unicode support",
+      "purl": "pkg:npm/linkify-it@6.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/linkify-it/-/linkify-it-6.1.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/markdown-it/linkify-it.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c09fd3c294834cb7a90ab42861660813120a83965c85ec76367e729369859c1fba3ed7641edc8bc7be3699df5cb118e33a71a42884bf46b6d8ee5f03ea04fd57"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "longest-streak@3.1.0",
+      "type": "library",
+      "name": "longest-streak",
+      "version": "3.1.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Count the longest repeating streak of a substring",
+      "purl": "pkg:npm/longest-streak@3.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/longest-streak/-/longest-streak-3.1.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f518bea3425881e8536950410e832a225f065ed6d683bd753b7b2b7ed707859d1daa7113a8b6a820ad31d7b7d4c3dac54a52bfd0d96c29ed00861ca5e695c4da"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "lucide-react@0.468.0",
+      "type": "library",
+      "name": "lucide-react",
+      "version": "0.468.0",
+      "scope": "required",
+      "author": "Eric Fennis",
+      "description": "A Lucide icon library package for React applications",
+      "purl": "pkg:npm/lucide-react@0.468.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lucide-react/-/lucide-react-0.468.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/lucide-icons/lucide.git"
+        },
+        {
+          "type": "website",
+          "url": "https://lucide.dev"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ea4a184619ccd8dd0619921d5f349e88dc20bafd60b7f1408d93a23e5efaae8062df12845dae1699fa71810c134cbe0a8a95e379fae77f7a15e08b18862e0914"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "markdown-it@15.0.3",
+      "type": "library",
+      "name": "markdown-it",
+      "version": "15.0.3",
+      "scope": "required",
+      "description": "Markdown-it - modern pluggable markdown parser.",
+      "purl": "pkg:npm/markdown-it@15.0.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/markdown-it/-/markdown-it-15.0.3.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f80cfb3a3cf78911aef0a60cbc9eb1561bebc4fdde13ebc4b495fbe4ec3cf17069710355ff49465f96729c82017ed444a380c2da3b2f78030369e96d9a6f10bd"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "markdown-table@3.1.0",
+      "type": "library",
+      "name": "markdown-table",
+      "version": "3.1.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Generate a markdown (GFM) table",
+      "purl": "pkg:npm/markdown-table@3.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/markdown-table/-/markdown-table-3.1.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c6979209d33e07ee8fde771f81a07b1680dbb49df4c407ba675f13193ec081726c1ea084942202668bd0a9d44c9bb9078294f262fdfa12ea6a7b0a0515207cbf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "mdast-util-find-and-replace@3.0.5",
+      "type": "library",
+      "name": "mdast-util-find-and-replace",
+      "version": "3.0.5",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "mdast utility to find and replace text in a tree",
+      "purl": "pkg:npm/mdast-util-find-and-replace@3.0.5",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/mdast-util-find-and-replace/-/mdast-util-find-and-replace-3.0.5.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a1fdf064b1015a92bc992632f3098a9f0cb17d42a3842917c462f3e390d506a7dc6a14cfdfb2ec7022bed2801987e45e6793ae9cf0e4076cdd18c231ae88cb87"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "mdast-util-from-markdown@2.1.0",
+      "type": "library",
+      "name": "mdast-util-from-markdown",
+      "version": "2.1.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "mdast utility to parse markdown",
+      "purl": "pkg:npm/mdast-util-from-markdown@2.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/mdast-util-from-markdown/-/mdast-util-from-markdown-2.1.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2912e098f68fd87d6e9766e9a0990e4bef6901c0c0023f4dbb59aa2e787c34b7891b9b65be3e364c7f343c8181a513969515cb934943ad636e642172fedb01e0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "mdast-util-gfm@3.1.0",
+      "type": "library",
+      "name": "mdast-util-gfm",
+      "version": "3.1.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "mdast extension to parse and serialize GFM (GitHub Flavored Markdown)",
+      "purl": "pkg:npm/mdast-util-gfm@3.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/mdast-util-gfm/-/mdast-util-gfm-3.1.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d2e95f75038cdf2b07842275a74ea5d1bd152a5854d30b90b37b61c5941a8237233eb94546a636d79b991871c96a7f461005ddf4c6df3e3149cfea8c91547acd"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "mdast-util-gfm-autolink-literal@2.1.2",
+      "type": "library",
+      "name": "mdast-util-gfm-autolink-literal",
+      "version": "2.1.2",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "mdast extension to parse and serialize GFM autolink literals",
+      "purl": "pkg:npm/mdast-util-gfm-autolink-literal@2.1.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/mdast-util-gfm-autolink-literal/-/mdast-util-gfm-autolink-literal-2.1.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ac095b6411997efd9846bea54851874cddf4e4a90d6b039845195b95d1723c79d3947259c2519dcd5c32203bebddfc5b8516e624e499734e9cf07e4581fbbc36"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "mdast-util-gfm-footnote@2.1.0",
+      "type": "library",
+      "name": "mdast-util-gfm-footnote",
+      "version": "2.1.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "mdast extension to parse and serialize GFM footnotes",
+      "purl": "pkg:npm/mdast-util-gfm-footnote@2.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/mdast-util-gfm-footnote/-/mdast-util-gfm-footnote-2.1.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b2aa435a5b079fb01cf4635940c794ccf41233347a5afd1629136f4118342aa1e1d367e94f3ebd41cd504ac78d5f6f5b873d51388c8dcb11317dac152939b519"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "mdast-util-gfm-strikethrough@2.0.1",
+      "type": "library",
+      "name": "mdast-util-gfm-strikethrough",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "mdast extension to parse and serialize GFM strikethrough",
+      "purl": "pkg:npm/mdast-util-gfm-strikethrough@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/mdast-util-gfm-strikethrough/-/mdast-util-gfm-strikethrough-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3ae247aafaf8e79a70bb639a3ab8abedd6f3aace2395628eb65bbd2fa1a37088e3430372c34d959ed42caff124ebf035def8275df52105e9164543f53a4362bf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "mdast-util-gfm-table@2.0.1",
+      "type": "library",
+      "name": "mdast-util-gfm-table",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "mdast extension to parse and serialize GFM tables",
+      "purl": "pkg:npm/mdast-util-gfm-table@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/mdast-util-gfm-table/-/mdast-util-gfm-table-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7e22233eb032e24cfaf3f7856cf1e1b2258318786a5125685355ec7cb3390ec10f5f0eccc60895572ba552080545c91559e4f5297417920e6f9b792fe2831238"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "mdast-util-gfm-task-list-item@2.0.1",
+      "type": "library",
+      "name": "mdast-util-gfm-task-list-item",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "mdast extension to parse and serialize GFM task list items",
+      "purl": "pkg:npm/mdast-util-gfm-task-list-item@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/mdast-util-gfm-task-list-item/-/mdast-util-gfm-task-list-item-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8d754ed61bc1da1b3cda0d5eb22ec8f672090ea8a28db40b2321f68c351be6cee320064caffefd8745474aaed71ca4eaa4b011466f830cd8ddb81ed2f7ee9764"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "mdast-util-mdx-expression@2.0.1",
+      "type": "library",
+      "name": "mdast-util-mdx-expression",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "mdast extension to parse and serialize MDX (or MDX.js) expressions",
+      "purl": "pkg:npm/mdast-util-mdx-expression@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/mdast-util-mdx-expression/-/mdast-util-mdx-expression-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "27a7fef61529fa575366a2914a0ed5c3957a32a8c04dcfb713881fdc214d72e64d583f1777223acd0f06a87edff35ebd30ce8fee13014435469e7ee81c1f645d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "mdast-util-mdx-jsx@3.2.2",
+      "type": "library",
+      "name": "mdast-util-mdx-jsx",
+      "version": "3.2.2",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "mdast extension to parse and serialize MDX or MDX.js JSX",
+      "purl": "pkg:npm/mdast-util-mdx-jsx@3.2.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/mdast-util-mdx-jsx/-/mdast-util-mdx-jsx-3.2.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ff414769932fd9f4a320bdf3fcd6265e741349dcd8c9a98fa48d415e94829e04d4aa94af30d2251116b6e80073f99e941506eb877239621ce9e38f1666c3df30"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "mdast-util-mdxjs-esm@2.0.1",
+      "type": "library",
+      "name": "mdast-util-mdxjs-esm",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "mdast extension to parse and serialize MDX.js ESM (import/exports)",
+      "purl": "pkg:npm/mdast-util-mdxjs-esm@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/mdast-util-mdxjs-esm/-/mdast-util-mdxjs-esm-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "11c98ea71b19f7a0af94fd3736086d1f512c2edaf49fd4e6e253d425405c715f51c143a77aa4b2720d7d9f91c6cc27fed742e8ccc45239bb55af779ed56a07b6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "mdast-util-phrasing@4.1.0",
+      "type": "library",
+      "name": "mdast-util-phrasing",
+      "version": "4.1.0",
+      "scope": "required",
+      "author": "Victor Felder <victor@draft.li> (https://draft.li)",
+      "description": "mdast utility to check if a node is phrasing content",
+      "purl": "pkg:npm/mdast-util-phrasing@4.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/mdast-util-phrasing/-/mdast-util-phrasing-4.1.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4ea202c32bc9269070bc600c6638f82769f45fc416a76d5bf65d28ede5f2549db960d5986c90d52320f56d95c4e96b55e9198a2556264002966b4cd6380073db"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "mdast-util-to-hast@13.2.2",
+      "type": "library",
+      "name": "mdast-util-to-hast",
+      "version": "13.2.2",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "mdast utility to transform to hast",
+      "purl": "pkg:npm/mdast-util-to-hast@13.2.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/mdast-util-to-hast/-/mdast-util-to-hast-13.2.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "976a6798ebaab3e4862d5a535579d12d0bb9bf5033bc37b5f35e34e1f6d7cf3a8e6d5c6b0279d5c5aa403f6ee9530ccb04bfc00489205211a53d553b412bc816"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "mdast-util-to-markdown@2.2.4",
+      "type": "library",
+      "name": "mdast-util-to-markdown",
+      "version": "2.2.4",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "mdast utility to serialize markdown",
+      "purl": "pkg:npm/mdast-util-to-markdown@2.2.4",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/mdast-util-to-markdown/-/mdast-util-to-markdown-2.2.4.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "682b288286763b3d4422d0250b5d80fbfb86bb3a7e096943534c59de8e636c969ea4bb0ebb6b65c69bc7b259d7e5d461b290f5831355901b581b4c8c888a57a1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "mdast-util-to-string@4.0.0",
+      "type": "library",
+      "name": "mdast-util-to-string",
+      "version": "4.0.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "mdast utility to get the plain text content of a node",
+      "purl": "pkg:npm/mdast-util-to-string@4.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/mdast-util-to-string/-/mdast-util-to-string-4.0.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d07e38bc38a69f9d45d18c2fc522529b47820ce25346598dd11d72061e072e3f70895d439f44285c66ef1405a3da1488b554e50a6045d61a8a948c9405514b3e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "mdurl@2.1.0",
+      "type": "library",
+      "name": "mdurl",
+      "version": "2.1.0",
+      "scope": "required",
+      "description": "URL utilities for markdown-it",
+      "purl": "pkg:npm/mdurl@2.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/mdurl/-/mdurl-2.1.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/markdown-it/mdurl.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d7e1c168ec74ce2fdd41686df2b36ff4c61ff6aaa9a8bfe4c48d215c8994e98e78ef333a4a78bc05089bb7b89f80c718b50838d5aa3722f77a72748cf3a8a7a6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark@4.0.3",
+      "type": "library",
+      "name": "micromark",
+      "version": "4.0.3",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "small commonmark compliant markdown parser with positional info and concrete tokens",
+      "purl": "pkg:npm/micromark@4.0.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark/-/micromark-4.0.3.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a0661f4331d21b974e328bd0709ddfc93999956016a62d17034b09c09b3e8ba393f3ca35f89b70ffccf40a6768c122f11a18452bcf6b43fa17a61ff0374d8f37"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-core-commonmark@2.0.4",
+      "type": "library",
+      "name": "micromark-core-commonmark",
+      "version": "2.0.4",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "The CommonMark markdown constructs",
+      "purl": "pkg:npm/micromark-core-commonmark@2.0.4",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-core-commonmark/-/micromark-core-commonmark-2.0.4.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c3111e13cbfc5d5bceaf19f54d98fbe2a62102d4d0b12aae7c7552dee355c93d4cba95f187268793cffdc4334f87d0662fbed03438164e467746c607076af2ef"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-extension-gfm@3.0.0",
+      "type": "library",
+      "name": "micromark-extension-gfm",
+      "version": "3.0.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark extension to support GFM (GitHub Flavored Markdown)",
+      "purl": "pkg:npm/micromark-extension-gfm@3.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-extension-gfm/-/micromark-extension-gfm-3.0.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "bec280ad0b22726eedd33d86ba09022ad65e86a526df5a1e18157f2954a8ad64b2f1994d02fef2b63161bdaaf2522094258aacf8da04e80161a50bc14cce90e3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-extension-gfm-autolink-literal@2.1.0",
+      "type": "library",
+      "name": "micromark-extension-gfm-autolink-literal",
+      "version": "2.1.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark extension to support GFM autolink literals",
+      "purl": "pkg:npm/micromark-extension-gfm-autolink-literal@2.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-extension-gfm-autolink-literal/-/micromark-extension-gfm-autolink-literal-2.1.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a0e83b927ce189c810dede100a309681399f361bd06c30e725e56ef6ff35afb365b4d0959a13f2d5f2515f6ee921269f7632fe495738777978f066faa5b472a7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-extension-gfm-footnote@2.1.0",
+      "type": "library",
+      "name": "micromark-extension-gfm-footnote",
+      "version": "2.1.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark extension to support GFM footnotes",
+      "purl": "pkg:npm/micromark-extension-gfm-footnote@2.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-extension-gfm-footnote/-/micromark-extension-gfm-footnote-2.1.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ff23e1c48d67b670cdb221edccb2989c4def7fd259e9c022b2a5436ae869e02107c656f8ba8393c4e089fbdb39d5b201f14d4dd4527545738a4c8943e41fe0ab"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-extension-gfm-strikethrough@2.1.0",
+      "type": "library",
+      "name": "micromark-extension-gfm-strikethrough",
+      "version": "2.1.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark extension to support GFM strikethrough",
+      "purl": "pkg:npm/micromark-extension-gfm-strikethrough@2.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-extension-gfm-strikethrough/-/micromark-extension-gfm-strikethrough-2.1.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "003563a4e3a48f3d6186464b94189803d711d809dff05e07a9950ee9ee5e0dc3d07744f1c397f12f3cf19c491291f9c3d30ce24868afeec62193f92dbdb7f5bb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-extension-gfm-table@2.1.2",
+      "type": "library",
+      "name": "micromark-extension-gfm-table",
+      "version": "2.1.2",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark extension to support GFM tables",
+      "purl": "pkg:npm/micromark-extension-gfm-table@2.1.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-extension-gfm-table/-/micromark-extension-gfm-table-2.1.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a51ce6e240d3bb4323966064c664bdc98870eb49e771f704c2ef4d35d3c54901055d2f7964ac882324d21eefe8dd178152b2ca604abeed86970919ff6cf07830"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-extension-gfm-tagfilter@2.0.0",
+      "type": "library",
+      "name": "micromark-extension-gfm-tagfilter",
+      "version": "2.0.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark extension to support GFM tagfilter",
+      "purl": "pkg:npm/micromark-extension-gfm-tagfilter@2.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-extension-gfm-tagfilter/-/micromark-extension-gfm-tagfilter-2.0.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c479533a6b824a8b4803c4d6d660c833a5f63b54a25f93fd22e0eda86a2716110ad2a811238c9e0babccc44576760cabd93883fb63d0d74a3e70e85d5407307e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-extension-gfm-task-list-item@2.1.0",
+      "type": "library",
+      "name": "micromark-extension-gfm-task-list-item",
+      "version": "2.1.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark extension to support GFM task list items",
+      "purl": "pkg:npm/micromark-extension-gfm-task-list-item@2.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-extension-gfm-task-list-item/-/micromark-extension-gfm-task-list-item-2.1.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a8805986ac6a23a7e32c36054c121ae1e8af0cc9cff8e66ab0dc26437c4d2c4e02c7073ecdf4047dbb3ab73028d878eaf9b87aab917e67cfdc92cacb15859043"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-factory-destination@2.0.1",
+      "type": "library",
+      "name": "micromark-factory-destination",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark factory to parse destinations (found in resources, definitions)",
+      "purl": "pkg:npm/micromark-factory-destination@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-factory-destination/-/micromark-factory-destination-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5deeab0dd2659266c5444c694ce9918fd37731a5a66c081da52ac142f085aa17b3527e001ea2476da1277db5586227b1552b3ffeda8e758fc3c618dd0a226720"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-factory-label@2.0.1",
+      "type": "library",
+      "name": "micromark-factory-label",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark factory to parse labels (found in media, definitions)",
+      "purl": "pkg:npm/micromark-factory-label@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-factory-label/-/micromark-factory-label-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "54531e932404c6a216ef120285c5e7e28936f58137ae7bb2bde5b7c194165aa17836ff56939ae027df4accfbc78e498f5c5f7715721b069e98756dedef5ffb56"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-factory-space@2.1.0",
+      "type": "library",
+      "name": "micromark-factory-space",
+      "version": "2.1.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark factory to parse markdown space (found in lots of places)",
+      "purl": "pkg:npm/micromark-factory-space@2.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-factory-space/-/micromark-factory-space-2.1.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7d2f219cb2239e3bdd4088f7f467ae83cc16b11d07ad8678dca4a12b135fc13eedd8b387a3f2db59913311a48e8f0b63742b23a04eacc878689c4cd6d33bf4f9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-factory-title@2.0.1",
+      "type": "library",
+      "name": "micromark-factory-title",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark factory to parse markdown titles (found in resources, definitions)",
+      "purl": "pkg:npm/micromark-factory-title@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-factory-title/-/micromark-factory-title-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e5b67edc28e101df5e0a16131ec8f2e931b1a4e1522a028a24f271af6f778d36dfaf2d8a0e85a48416fa4dc3d5078366cda3e132cd45ae6f40647ece0f80a3cf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-factory-whitespace@2.0.1",
+      "type": "library",
+      "name": "micromark-factory-whitespace",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark factory to parse markdown whitespace (found in lots of places)",
+      "purl": "pkg:npm/micromark-factory-whitespace@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-factory-whitespace/-/micromark-factory-whitespace-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "39bd27b99dcf2adfe7d213911f2be80fdb9986bf996bcb05a0ff8e9cc72758ae659e04b300b81060a32bf512553962ea418bb29faba5a865925ddc1fe85f3495"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-util-character@2.1.1",
+      "type": "library",
+      "name": "micromark-util-character",
+      "version": "2.1.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark utility to handle character codes",
+      "purl": "pkg:npm/micromark-util-character@2.1.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-util-character/-/micromark-util-character-2.1.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c2ff2d7544c9ded8521451492ada5828e62218fdbebfde87be4e13bbc2a9080b1332ceb28be9d5986875b32bd20ac6b1cf8e49e896f0fbd0c3ea0f7bf8d57aed"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-util-chunked@2.0.1",
+      "type": "library",
+      "name": "micromark-util-chunked",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark utility to splice and push with giant arrays",
+      "purl": "pkg:npm/micromark-util-chunked@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-util-chunked/-/micromark-util-chunked-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "41434510e3c42df9afbfee3188d836b1161e4bf3fce294d6d130a03f9cdcf45a577ad1d8d1a6fb4b12b201008d09cd5e2b4e39f6ea0b235cb9a0ee5573575b84"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-util-classify-character@2.0.1",
+      "type": "library",
+      "name": "micromark-util-classify-character",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark utility to classify whether a character is whitespace or punctuation",
+      "purl": "pkg:npm/micromark-util-classify-character@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-util-classify-character/-/micromark-util-classify-character-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2b4907ccce9a7d6fcc6de59858b8e81d0bf5b2083643d11c707103cd293188ffc469a80dcc29bb4ff58c299deb8cc6ef229bc189983047774a33282d038986d5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-util-combine-extensions@2.0.1",
+      "type": "library",
+      "name": "micromark-util-combine-extensions",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark utility to combine syntax or html extensions",
+      "purl": "pkg:npm/micromark-util-combine-extensions@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-util-combine-extensions/-/micromark-util-combine-extensions-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3a70271fc5239b2e7d25cc99c3c2526caf5c1a9755638e0d2a048cec4f4487b0e22d2d84f513507f474e35a183cc41bdca3125e6172a788b23e217d190b1ff06"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-util-decode-numeric-character-reference@2.0.2",
+      "type": "library",
+      "name": "micromark-util-decode-numeric-character-reference",
+      "version": "2.0.2",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark utility to decode numeric character references",
+      "purl": "pkg:npm/micromark-util-decode-numeric-character-reference@2.0.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-util-decode-numeric-character-reference/-/micromark-util-decode-numeric-character-reference-2.0.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "71c51b624e82c1576498240ccabeb8757cf8d847c71a43d09418f9a7b6151b3abc23b0ad8d7649aee6c061ecdfed1a7e6e33ec7a244ea9eec6e9fa0577e944bb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-util-decode-string@2.0.1",
+      "type": "library",
+      "name": "micromark-util-decode-string",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark utility to decode markdown strings",
+      "purl": "pkg:npm/micromark-util-decode-string@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-util-decode-string/-/micromark-util-decode-string-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9c357fefb163e9e1f5ca7c2c7184ceb1b2bbad1fff523d1b65707025945f68b109d6218147a9087cd9a536a6aa25feb8f443f417735635d7898b4dde96594d51"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-util-edit-map@1.0.0",
+      "type": "library",
+      "name": "micromark-util-edit-map",
+      "version": "1.0.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark utility to batch changes to lists of events",
+      "purl": "pkg:npm/micromark-util-edit-map@1.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-util-edit-map/-/micromark-util-edit-map-1.0.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3dada58e5b042fab15c056987b2ace2d261b42def726f19b3ce605abef401255e24a77c8e50e38eb9451675b07bfb9438c33a71910c36aa3d7a8296a58afead5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-util-encode@2.0.1",
+      "type": "library",
+      "name": "micromark-util-encode",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark utility to encode dangerous html characters",
+      "purl": "pkg:npm/micromark-util-encode@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-util-encode/-/micromark-util-encode-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "737715c76cb82aa527c28a5c3bd6ff482768d8eebb2f0249fd4caa19f6e281a85f7a02fd9b2a041680d8660913edfdfa4f46cbaccf6165301a0321fe3c20178f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-util-html-tag-name@2.0.1",
+      "type": "library",
+      "name": "micromark-util-html-tag-name",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark utility with list of html tag names",
+      "purl": "pkg:npm/micromark-util-html-tag-name@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-util-html-tag-name/-/micromark-util-html-tag-name-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d9c3448980e1096288f86b3d4f44e2cac935dfa4a7475de184ef325ba04637284e0b8a98167c05d6729f0f71c50085c0e5ce3946b206d6e6f5d46897798775c4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-util-normalize-identifier@2.0.1",
+      "type": "library",
+      "name": "micromark-util-normalize-identifier",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark utility normalize identifiers (as found in references, definitions)",
+      "purl": "pkg:npm/micromark-util-normalize-identifier@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-util-normalize-identifier/-/micromark-util-normalize-identifier-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b313ea9a8ef42f201126cd30d947250023d4504aa5b42909e8f84a74c203b89de049ffd0fbf1887b758a9742236ff1b21fd94ea5491100edb0a7419590bbd2f5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-util-resolve-all@2.0.1",
+      "type": "library",
+      "name": "micromark-util-resolve-all",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark utility to resolve subtokens",
+      "purl": "pkg:npm/micromark-util-resolve-all@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-util-resolve-all/-/micromark-util-resolve-all-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "55d432c455854f6fc51898304272586ded638d0a0d4d2e118e09664a34d496950c6bde47b71f4d1de616e2b1832736e3bc2b25f5e2e3310c0678496caa6cdc1e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-util-sanitize-uri@2.0.1",
+      "type": "library",
+      "name": "micromark-util-sanitize-uri",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark utility to sanitize urls",
+      "purl": "pkg:npm/micromark-util-sanitize-uri@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-util-sanitize-uri/-/micromark-util-sanitize-uri-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f4df48a2667f62e18665999079cd4c6e0c6d960a2e8314e8755c03cf3128b8f2a8dea156bf29851d67270e2dafcd5d5f7fa91ab3db9c5bea37cb324af5807501"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-util-subtokenize@2.1.0",
+      "type": "library",
+      "name": "micromark-util-subtokenize",
+      "version": "2.1.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark utility to tokenize subtokens",
+      "purl": "pkg:npm/micromark-util-subtokenize@2.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-util-subtokenize/-/micromark-util-subtokenize-2.1.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5d02eee79da249cb6f9c47205f0ebe4b1ef919f9403cd103d6ac7b78127ec327416f62826d165ef8dc2f20410c33cdee9a5d7ed96497a4101ca7d2140a009858"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-util-symbol@2.0.1",
+      "type": "library",
+      "name": "micromark-util-symbol",
+      "version": "2.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark utility with symbols",
+      "purl": "pkg:npm/micromark-util-symbol@2.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-util-symbol/-/micromark-util-symbol-2.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "bece6df00a5ab9df4ddbc9200ab45474479de1427ec1636f89c1cb3f109af4436562e018df5334113cb9cb5bc0df762834f0c54e08446e787a79f684f21e31d1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "micromark-util-types@2.0.3",
+      "type": "library",
+      "name": "micromark-util-types",
+      "version": "2.0.3",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "micromark utility with a couple of typescript types",
+      "purl": "pkg:npm/micromark-util-types@2.0.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/micromark-util-types/-/micromark-util-types-2.0.3.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a31076224d37848d20bfe54d9fdb67875b756047bd3033e9b558801207dd7f76101ec9f4a7319380276548225773086a9bca61684b8cef3784bb7410cd506b3e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "node-fetch@2.7.0",
+      "type": "library",
+      "name": "node-fetch",
+      "version": "2.7.0",
+      "scope": "required",
+      "author": "David Frank",
+      "description": "A light-weight module that brings window.fetch to node.js",
+      "purl": "pkg:npm/node-fetch@2.7.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/node-fetch/-/node-fetch-2.7.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/bitinn/node-fetch.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/bitinn/node-fetch"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/bitinn/node-fetch/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7381517d49bf75b71667b53ed56ab40300b214bfb79edd9b130d39c1fc52cfe0d6a56b22b609928189b2d9d41d5b2282d7af7810b3ea32cfd8cd448da332edf0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "opencollective-postinstall@2.0.3",
+      "type": "library",
+      "name": "opencollective-postinstall",
+      "version": "2.0.3",
+      "scope": "required",
+      "author": "Xavier Damman (@xdamman)",
+      "description": "Lightweight npm postinstall message to invite people to donate to your collective",
+      "purl": "pkg:npm/opencollective-postinstall@2.0.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/opencollective-postinstall/-/opencollective-postinstall-2.0.3.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/opencollective/opencollective-postinstall.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/opencollective/opencollective-postinstall#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/opencollective/opencollective-postinstall/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f0057fb02b6ecd4793a3c8102b9a83673011aee941dde82d2f3160b5ea81dad713e0cc3b07c2adec97031e696d8f3e853801ecbd37af93bd206446e1338652f5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "pako@1.0.11",
+      "type": "library",
+      "name": "pako",
+      "version": "1.0.11",
+      "scope": "required",
+      "description": "zlib port to javascript - fast, modularized, with browser support",
+      "purl": "pkg:npm/pako@1.0.11",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/pako/-/pako-1.0.11.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/nodeca/pako"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e212c1f0fcb8cd971ee6ce3277d5f3a29ab056fff218d855d4197c353982ab5efadc778adbe130553bfe95e19e2f5dc39e1db07dbaa8c153d70883b4cf8b5a63"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "(MIT AND Zlib)"
+        }
+      ]
+    },
+    {
+      "bom-ref": "parse-entities@4.0.2",
+      "type": "library",
+      "name": "parse-entities",
+      "version": "4.0.2",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Parse HTML character references",
+      "purl": "pkg:npm/parse-entities@4.0.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/parse-entities/-/parse-entities-4.0.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "186d804185a82e02fcefb81020a7913c63b5c45f7e786d6e8c86f9b284b980fbcb435cb6a3c14bf74c3641635d7fd237eb5329a7bef6e9cfa58f7534a8ad6e1b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@types/unist@2.0.11",
+      "type": "library",
+      "name": "@types/unist",
+      "version": "2.0.11",
+      "scope": "required",
+      "description": "TypeScript definitions for unist",
+      "purl": "pkg:npm/%40types/unist@2.0.11",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@types/unist/-/unist-2.0.11.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/unist"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "0a604a88be8d368fceaa098c9fde4593d5a1969da6b6f22ff8a36940a3761784a3beb11eb2e6d34561984a0f819d664e9e509a493535b0ca6c04ece06d8867b0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "pdf-lib@1.17.1",
+      "type": "library",
+      "name": "pdf-lib",
+      "version": "1.17.1",
+      "scope": "required",
+      "author": "Andrew Dillon <andrew.dillon.j@gmail.com>",
+      "description": "Create and modify PDF files with JavaScript",
+      "purl": "pkg:npm/pdf-lib@1.17.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/pdf-lib/-/pdf-lib-1.17.1.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://pdf-lib.js.org"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/Hopding/pdf-lib/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "57f9a9c890284ec3787273f7d6f734c1f340d7ea76d1ebeaaa76a9d0a2e8454374624fe9df0379d83384b0be2804570b75befa865a4a3edcc9220a3aee3fd72f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "pdfjs-dist@6.5.438",
+      "type": "library",
+      "name": "pdfjs-dist",
+      "version": "6.5.438",
+      "scope": "required",
+      "description": "Generic build of Mozilla's PDF.js library.",
+      "purl": "pkg:npm/pdfjs-dist@6.5.438",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/mozilla/pdf.js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://mozilla.github.io/pdf.js/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "be0f0fc35c7e0052b2e00303be1b9697970e615f1debdf14a0400da0516173bf61a970e7650aa7397a31c371c6f74ed61ce8352583af2e13fbe7a6e875d171a4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "pdfkit@0.21.0",
+      "type": "library",
+      "name": "pdfkit",
+      "version": "0.21.0",
+      "scope": "required",
+      "author": "Devon Govett",
+      "description": "A JavaScript PDF generation library",
+      "purl": "pkg:npm/pdfkit@0.21.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/pdfkit/-/pdfkit-0.21.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/foliojs/pdfkit.git"
+        },
+        {
+          "type": "website",
+          "url": "http://pdfkit.org/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "00ca9719fb0b55a73ec7f3b05d8edc19c44c6f3b69848626d4c6789087ab554294f5f8daea9036a713a6d9bc0a8acbadbbb1a0ff8613dad873d8eacd345626ce"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "pdfmake@0.3.15",
+      "type": "library",
+      "name": "pdfmake",
+      "version": "0.3.15",
+      "scope": "required",
+      "author": "Bartek Pampuch <bartosz.pampuch@gmail.com>",
+      "description": "Client/server side PDF printing in pure JavaScript",
+      "purl": "pkg:npm/pdfmake@0.3.15",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/pdfmake/-/pdfmake-0.3.15.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/bpampuch/pdfmake.git"
+        },
+        {
+          "type": "website",
+          "url": "http://pdfmake.org"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/bpampuch/pdfmake/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b33cefb47c8311ff0dfd948f2b2dade357c28869d98306855dd66a025e8c8418f73b9977ebf30312ae062518c8a2376f802d8809bde5ad23b92c30e1b9fde78e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "png-js@3.0.0",
+      "type": "library",
+      "name": "png-js",
+      "version": "3.0.0",
+      "scope": "required",
+      "author": "Devon Govett",
+      "description": "A PNG decoder in JavaScript",
+      "purl": "pkg:npm/png-js@3.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/png-js/-/png-js-3.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/devongovett/png.js.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e1c5d757634f81a61d4a96bf1eb0376dd07dfde26b269a545b6902629424996398f7f274076b4a6b412c0f298899a0d989da15ee19e9f10c7a5babeaa1d0d7c2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "property-information@7.2.0",
+      "type": "library",
+      "name": "property-information",
+      "version": "7.2.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Info on the properties and attributes of the web platform",
+      "purl": "pkg:npm/property-information@7.2.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/property-information/-/property-information-7.2.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "200b73201eac52259a258ad7f6c9a9dd5e3aa4119b05e2c5446761db9920d77df855c0650fc1f384f78d216407f738469a8da2b487b6e441edf5d40fec6e619a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "punycode.js@2.3.1",
+      "type": "library",
+      "name": "punycode.js",
+      "version": "2.3.1",
+      "scope": "required",
+      "author": "Mathias Bynens",
+      "description": "A robust Punycode converter that fully complies to RFC 3492 and RFC 5891, and works on nearly all JavaScript platforms.",
+      "purl": "pkg:npm/punycode.js@2.3.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/punycode.js/-/punycode.js-2.3.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/mathiasbynens/punycode.js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://mths.be/punycode"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "bb11481d4d189476210d0b55e11f49e9ae7648bc76f010a34fee227a1ec819b83054958efa49b8df5738c9195111402c026b7fb8c8d05324073443dfd0cdfd08"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "react@19.3.1",
+      "type": "library",
+      "name": "react",
+      "version": "19.3.1",
+      "scope": "required",
+      "description": "React is a JavaScript library for building user interfaces.",
+      "purl": "pkg:npm/react@19.3.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/react/-/react-19.3.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/react/react.git"
+        },
+        {
+          "type": "website",
+          "url": "https://react.dev/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "40d85676dee7ae05565901b9f10b86b004778efdc76dee266f8bf3ef0d9cb271dabdc89926075ad423cd6a5745e9e571bfdd2e7778d45e92a51cbebd80edfccb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "react-dom@19.3.1",
+      "type": "library",
+      "name": "react-dom",
+      "version": "19.3.1",
+      "scope": "required",
+      "description": "React package for working with the DOM.",
+      "purl": "pkg:npm/react-dom@19.3.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/react/react.git"
+        },
+        {
+          "type": "website",
+          "url": "https://react.dev/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/react/react/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6346c0473e77961102d4d302012b34fe3f9f681ff3aaddd1f21a6f8357bcfbad59549e142f451d0b87016d77d931c22e86b7e07882d32def9978109abd03ed29"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "react-markdown@10.1.0",
+      "type": "library",
+      "name": "react-markdown",
+      "version": "10.1.0",
+      "scope": "required",
+      "author": "Espen Hovlandsdal <espen@hovlandsdal.com>",
+      "description": "React component to render markdown",
+      "purl": "pkg:npm/react-markdown@10.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/react-markdown/-/react-markdown-10.1.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "a8ac55a292d3fd3c80e815f751ee4dc1a6ceb00ce6d10ee400fc2ae8bfb0583c22b18b3b47cbd9d27457aaaeab92e79ba31a648ef2c653d7d689f897fd9645c5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "react-router@7.18.6",
+      "type": "library",
+      "name": "react-router",
+      "version": "7.18.6",
+      "scope": "required",
+      "author": "Remix Software <hello@remix.run>",
+      "description": "Declarative routing for React",
+      "purl": "pkg:npm/react-router@7.18.6",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/react-router/-/react-router-7.18.6.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/remix-run/react-router"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "48ff0aa8a7d12e5273ab33ec782fabeb2605b2a3c46afb50082e01295f35d2d0468a38c448bb7054f6a6fa03ce3bec18797ad837f4cdcb6080ca441570d83889"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "react-router-dom@7.18.6",
+      "type": "library",
+      "name": "react-router-dom",
+      "version": "7.18.6",
+      "scope": "required",
+      "author": "Remix Software <hello@remix.run>",
+      "description": "Declarative routing for React web applications",
+      "purl": "pkg:npm/react-router-dom@7.18.6",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/react-router-dom/-/react-router-dom-7.18.6.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/remix-run/react-router"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6bc27316c284637118f502fbb784f56f53a1b98d278047f03335d036004eff672e216f74dbc25b56adee936aca9e32eb79dcdc2280ca2f352482e22ae9f9e414"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "regenerator-runtime@0.13.11",
+      "type": "library",
+      "name": "regenerator-runtime",
+      "version": "0.13.11",
+      "scope": "required",
+      "author": "Ben Newman <bn@cs.stanford.edu>",
+      "description": "Runtime for Regenerator-compiled generator and async functions.",
+      "purl": "pkg:npm/regenerator-runtime@0.13.11",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/regenerator-runtime/-/regenerator-runtime-0.13.11.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/facebook/regenerator/tree/main/packages/runtime"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "918d40655af645afadfa9895689e20c5a15a45e6551f8d0028da3b5025fa5be744c01a3fda8649cea7ee375a8bab5a0be39a39e9c3da4d710bc2b4e1f05a6082"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "remark-gfm@4.0.1",
+      "type": "library",
+      "name": "remark-gfm",
+      "version": "4.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "remark plugin to support GFM (autolink literals, footnotes, strikethrough, tables, tasklists)",
+      "purl": "pkg:npm/remark-gfm@4.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/remark-gfm/-/remark-gfm-4.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d6aba87d9d9143d11675e377e12efdf8a131575efae3ec02506a29e423cbd5619d0f4a1c3e9bbdd65ccf19bc163040a9129778da4246430cd17f2a2ff63e3236"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "remark-parse@11.0.0",
+      "type": "library",
+      "name": "remark-parse",
+      "version": "11.0.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "remark plugin to add support for parsing markdown input",
+      "purl": "pkg:npm/remark-parse@11.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/remark-parse/-/remark-parse-11.0.0.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://remark.js.org"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "142c6528b3469274b96daff5966a588a3314cd7d9eb315b9c50aa35b1c3678715f4b631275a1d520d166863a3ea8dd5685984d8a6ab475901337da47d080eba4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "remark-rehype@11.1.2",
+      "type": "library",
+      "name": "remark-rehype",
+      "version": "11.1.2",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "remark plugin that turns markdown into HTML to support rehype",
+      "purl": "pkg:npm/remark-rehype@11.1.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/remark-rehype/-/remark-rehype-11.1.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "0e1ee5e7b89a9da128229cdba743c2f542807424959250fc139469c3b1137db4e5dc5a9c38e82ae6ad8b54386018291a06fee9db82578a43ddbe18661ef28cb3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "remark-stringify@11.0.0",
+      "type": "library",
+      "name": "remark-stringify",
+      "version": "11.0.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "remark plugin to add support for serializing markdown",
+      "purl": "pkg:npm/remark-stringify@11.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/remark-stringify/-/remark-stringify-11.0.0.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://remark.js.org"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d4e4a62ddddac01fedf2a76810e31acd990db1f553798e1f4ec83371015d5cdabc4e84cde191b0acc9e575ae0aeac99314a0fe19157a3b8f22e99e222a03cfa7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "restructure@3.0.2",
+      "type": "library",
+      "name": "restructure",
+      "version": "3.0.2",
+      "scope": "required",
+      "author": "Devon Govett <devongovett@gmail.com>",
+      "description": "Declaratively encode and decode binary data",
+      "purl": "pkg:npm/restructure@3.0.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/restructure/-/restructure-3.0.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/devongovett/restructure.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/devongovett/restructure"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/devongovett/restructure/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8127e888e100d153c4e93ba492bafb234441744d2cec7d5e1420c1934e65d4a2104f550828d739259cba8ddc96e9e607dda4778396f73ee2fbeebab486fc2d03"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "sax@1.6.1",
+      "type": "library",
+      "name": "sax",
+      "version": "1.6.1",
+      "scope": "required",
+      "author": "Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)",
+      "description": "An evented streaming XML parser in JavaScript",
+      "purl": "pkg:npm/sax@1.6.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/sax/-/sax-1.6.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+ssh://git@github.com/isaacs/sax-js.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e36b415702d69da42f5b9cdce076d9ad3b9671c1020997c18bdd850eec2dab16ac1fe25b3c1dff14e29bd66db6d8ae364785b1bb1cf332c4ecc1fce0b52bbae1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BlueOak-1.0.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "scheduler@0.28.0",
+      "type": "library",
+      "name": "scheduler",
+      "version": "0.28.0",
+      "scope": "required",
+      "description": "Cooperative scheduler for the browser environment.",
+      "purl": "pkg:npm/scheduler@0.28.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/react/react.git"
+        },
+        {
+          "type": "website",
+          "url": "https://react.dev/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/react/react/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8eea2b7c2988908c3cb53fa9e415d29ba3c98d017fc9c11898acb3511088b7f45a64884bf8fba56d0f58bb6cf51dd3890dda834e5c40d7ec4a0661d726c73303"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "set-cookie-parser@2.7.3",
+      "type": "library",
+      "name": "set-cookie-parser",
+      "version": "2.7.3",
+      "scope": "required",
+      "author": "Nathan Friedly",
+      "description": "Parses set-cookie headers into objects",
+      "purl": "pkg:npm/set-cookie-parser@2.7.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/set-cookie-parser/-/set-cookie-parser-2.7.3.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/nfriedly/set-cookie-parser"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8ab647b53aaeacb9dae7b2901bfb3e7f33b0bff27a5d21f872cf0cfefb2b637b82690dd2ebe40982e007d1674de3b497964f36be8319e276963107fc7dd12822"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "space-separated-tokens@2.0.2",
+      "type": "library",
+      "name": "space-separated-tokens",
+      "version": "2.0.2",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Parse and stringify space separated tokens",
+      "purl": "pkg:npm/space-separated-tokens@2.0.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/space-separated-tokens/-/space-separated-tokens-2.0.2.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3c41a5030ac6f325c65d18d6df67c66e0eba24094e0306ce6eea95a09a6ffe6460a160d07e01f5c033efb735b25123405c119293c87be796036db704cb7487d9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "stringify-entities@4.0.5",
+      "type": "library",
+      "name": "stringify-entities",
+      "version": "4.0.5",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Serialize (encode) HTML character references",
+      "purl": "pkg:npm/stringify-entities@4.0.5",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/stringify-entities/-/stringify-entities-4.0.5.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8cdb88d9f34dc3979cc6b5a6826f74477887d0a73ff78010c28416a12518a615b3be6500da98c51b7e07e7a67b677164bc7dc5a58c307b02806bdee84273c587"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "style-to-object@2.0.2",
+      "type": "library",
+      "name": "style-to-object",
+      "version": "2.0.2",
+      "scope": "required",
+      "author": "Mark <mark@remarkablemark.org>",
+      "description": "Parse CSS inline style to JavaScript object.",
+      "purl": "pkg:npm/style-to-object@2.0.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/style-to-object/-/style-to-object-2.0.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/remarkablemark/style-to-object.git"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/remarkablemark/style-to-object/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4266d73d4ca5a94f341c081338978439d6c0e345bd2adc668cc850cbeb6af9bf05d9aa21dda40bbb2f36861da39b6aac0bd851f5e234f9e42275333274a72a44"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "tesseract.js@7.0.0",
+      "type": "library",
+      "name": "tesseract.js",
+      "version": "7.0.0",
+      "scope": "required",
+      "description": "Pure Javascript Multilingual OCR",
+      "purl": "pkg:npm/tesseract.js@7.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/naptha/tesseract.js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/naptha/tesseract.js"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/naptha/tesseract.js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7b13c191dfb3fb033506e324c7f063bf8dce78b07184be64296b33ffd258f835dc5dd8818e201c874578f50477a0026a09a2f9a94444d2fc7d128f86e5813b98"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "tesseract.js-core@7.0.0",
+      "type": "library",
+      "name": "tesseract.js-core",
+      "version": "7.0.0",
+      "scope": "required",
+      "author": "antimatter15",
+      "description": "Tesseract C++ API in Pure Javascript",
+      "purl": "pkg:npm/tesseract.js-core@7.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/naptha/tesseract.js-core.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/naptha/tesseract.js-core"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/naptha/tesseract.js-core/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5a7347e75f0dce66d2abdce04cf7a817c73ec668a54bcac5225d5829b93fa6dbae73ba7a70b3442cdb8f033726b18c38e7471ae9b2daf23dedd1502dab8df957"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "tr46@0.0.3",
+      "type": "library",
+      "name": "tr46",
+      "version": "0.0.3",
+      "scope": "required",
+      "author": "Sebastian Mayr <npm@smayr.name>",
+      "description": "An implementation of the Unicode TR46 spec",
+      "purl": "pkg:npm/tr46@0.0.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/tr46/-/tr46-0.0.3.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/Sebmaster/tr46.js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/Sebmaster/tr46.js#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/Sebmaster/tr46.js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "37758cb2ea95eba953df40ab5cd6c48f1e06130968c37bfaaebe2609cbfaa6b9dfc214b4d6b920c857633cd05877d6ebecba57575f849a1d357c79ead86760af"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "trim-lines@3.0.1",
+      "type": "library",
+      "name": "trim-lines",
+      "version": "3.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Remove spaces and tabs around line-breaks",
+      "purl": "pkg:npm/trim-lines@3.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/trim-lines/-/trim-lines-3.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9118fc07e60764273d91061d59f241dbfa1497dac0f7da9ba3061806daf8ba2e26672010d89a6f54177fe94d989680137ea06105348c853a60047b54d0c7f746"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "trough@2.2.0",
+      "type": "library",
+      "name": "trough",
+      "version": "2.2.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "`trough` is middleware",
+      "purl": "pkg:npm/trough@2.2.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/trough/-/trough-2.2.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b663292b4d018d9894c95cafac12bb9277ab3609a0bdc57f28b572ba66bf482f9340dd7aec6acc45c880353cf4f7e937cd6f0bf2deb48d63b51a97e465d8d36b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "tslib@1.14.1",
+      "type": "library",
+      "name": "tslib",
+      "version": "1.14.1",
+      "scope": "required",
+      "author": "Microsoft Corp.",
+      "description": "Runtime library for TypeScript helper functions",
+      "purl": "pkg:npm/tslib@1.14.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/tslib/-/tslib-1.14.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/Microsoft/tslib.git"
+        },
+        {
+          "type": "website",
+          "url": "https://www.typescriptlang.org/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/Microsoft/TypeScript/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5e78b7e4d2b38e032bc1ebf2b074c202bb4b0e93efc9ef3357fd04e04c989f8dcfeffeeabd0c0f87d0469077b06ccba5567b5b8a099c4fbadd5f704da3dc1126"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "0BSD"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "uc.micro@3.0.0",
+      "type": "library",
+      "name": "uc.micro",
+      "version": "3.0.0",
+      "scope": "required",
+      "description": "Micro subset of unicode data files for markdown-it projects.",
+      "purl": "pkg:npm/uc.micro@3.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/uc.micro/-/uc.micro-3.0.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5373e9a449257a84e721f8bc068cccc77ca3bb7a9cfcbe92c2a5a8d92c3ee783d7f8f5f4abd23eaf5526e470a6a83ee7f550d7e7fbf7bd01ff02303a75e0ddb7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "unicode-properties@2.0.2",
+      "type": "library",
+      "name": "unicode-properties",
+      "version": "2.0.2",
+      "scope": "required",
+      "author": "Devon Govett <devongovett@gmail.com>",
+      "description": "Provides fast access to unicode character properties",
+      "purl": "pkg:npm/unicode-properties@2.0.2",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/unicode-properties/-/unicode-properties-2.0.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/devongovett/unicode-properties.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/devongovett/unicode-properties"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/devongovett/unicode-properties/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ecc58ec410ba693ffec5e30a8dd9e9dc612e00c2e6bb4b91183de300ddcfac69e32b29e77a595592f43a39875e48807049da3aefecef82cd7fffb41e9dbf6248"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "unicode-trie@3.0.0",
+      "type": "library",
+      "name": "unicode-trie",
+      "version": "3.0.0",
+      "scope": "required",
+      "author": "Devon Govett <devongovett@gmail.com>",
+      "description": "Unicode Trie data structure for fast character metadata lookup, ported from ICU",
+      "purl": "pkg:npm/unicode-trie@3.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/unicode-trie/-/unicode-trie-3.0.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/devongovett/unicode-trie.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/devongovett/unicode-trie"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/devongovett/unicode-trie/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "0b2fbb108a68a5543b642559f1d168d5f99393594730dc58eb649e121c6c54498849912bc841a02922f3cfacfaa6ab895d7a296a67e98b6033b03089eca98038"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "unified@11.0.5",
+      "type": "library",
+      "name": "unified",
+      "version": "11.0.5",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "parse, inspect, transform, and serialize content through syntax trees",
+      "purl": "pkg:npm/unified@11.0.5",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/unified/-/unified-11.0.5.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://unifiedjs.com"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c4abc684f5b0de4f3842387c6c8dd97898ea9f269d2be18416d6b349f66ffeb29e4e44e3389868ea616a87648cf7a888719a24c623a983bf066b34d283cf8a1c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "unist-util-is@6.0.1",
+      "type": "library",
+      "name": "unist-util-is",
+      "version": "6.0.1",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "unist utility to check if a node passes a test",
+      "purl": "pkg:npm/unist-util-is@6.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/unist-util-is/-/unist-util-is-6.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2ec8882dbb41113903cfc23da75750d2ec91516b9a43377f72e11e4b5868452c96e44e571a64f39706353ab373cda906a3023d0ebfc8f0755ac38853b67c72f2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "unist-util-position@5.0.0",
+      "type": "library",
+      "name": "unist-util-position",
+      "version": "5.0.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "unist utility to get the position of a node",
+      "purl": "pkg:npm/unist-util-position@5.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/unist-util-position/-/unist-util-position-5.0.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7ee72c0bb1e35ef901e51de44c23bb9148d176b4b4049b7733f14fc661cc04e9bc2508b606c1c01c5b32dbb13412894ff2ba743735ec27e8cd3f20d6bce2593c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "unist-util-stringify-position@4.0.0",
+      "type": "library",
+      "name": "unist-util-stringify-position",
+      "version": "4.0.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "unist utility to serialize a node, position, or point as a human readable location",
+      "purl": "pkg:npm/unist-util-stringify-position@4.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/unist-util-stringify-position/-/unist-util-stringify-position-4.0.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d00495d3a000a0a083912dbec70e515c9cb0aeebaba5b0b82594a6ee7afb30eb75a23033bf2c9a3be53165fd7c8fc14217a926cc264a70080dff2bb6826d9781"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "unist-util-visit@5.2.0",
+      "type": "library",
+      "name": "unist-util-visit",
+      "version": "5.2.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "unist utility to visit nodes",
+      "purl": "pkg:npm/unist-util-visit@5.2.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/unist-util-visit/-/unist-util-visit-5.2.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7e9b18b3f555a19c5f198f7f8f7150a5998df3074b25a5753eddfc01a24d66ef6e2881dc154de16a509d06f784ab51c628ed4e11f258eb9c35cefa055756f7a9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "unist-util-visit-parents@6.1.0",
+      "type": "library",
+      "name": "unist-util-visit-parents",
+      "version": "6.1.0",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "unist utility to recursively walk over nodes, with ancestral information",
+      "purl": "pkg:npm/unist-util-visit-parents@6.1.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/unist-util-visit-parents/-/unist-util-visit-parents-6.1.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "bca5f1cfa3b7f2c2838f59adc7f936716be490506e606c7ab86ae5cc191579609117f17cb1d2348f759b933ff9ad535146e55cf14ae045d6c2c4d86661780fdf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vfile@6.0.3",
+      "type": "library",
+      "name": "vfile",
+      "version": "6.0.3",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Virtual file format for text processing",
+      "purl": "pkg:npm/vfile@6.0.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/vfile/-/vfile-6.0.3.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2b321b1fff6d5dab76bb7d237feb26330142b27a38c0755d366cc5c8bf93fcbdd41aaaa4e8929f56a3853991296521c00c7d64e3469be8d5085d9ab8db6a2fdd"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "vfile-message@4.0.4",
+      "type": "library",
+      "name": "vfile-message",
+      "version": "4.0.4",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "vfile utility to create a virtual message",
+      "purl": "pkg:npm/vfile-message@4.0.4",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/vfile-message/-/vfile-message-4.0.4.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ebac9c46cc0890d9871fd3c792eec00edbf9455c2022b39cbafdc9f12bf3ea1e2a80646b2956bef7f9deb8ac896545f23a96302d3bd2fb0859e11daeac71e042"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "wasm-feature-detect@1.10.1",
+      "type": "library",
+      "name": "wasm-feature-detect",
+      "version": "1.10.1",
+      "scope": "required",
+      "author": "Surma <surma@surma.link>",
+      "description": "A small library to detect which features of WebAssembly are supported in your current browser.",
+      "purl": "pkg:npm/wasm-feature-detect@1.10.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/wasm-feature-detect/-/wasm-feature-detect-1.10.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "fb0cfdf96a4c2a043b1f5b66e359c96c5c00bf05f80ea6348cd63c065c3941eea11e0d7284227e02a5344789605fba77a72a3c8ab608975fa630da01c128f666"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "webidl-conversions@3.0.1",
+      "type": "library",
+      "name": "webidl-conversions",
+      "version": "3.0.1",
+      "scope": "required",
+      "author": "Domenic Denicola <d@domenic.me> (https://domenic.me/)",
+      "description": "Implements the WebIDL algorithms for converting to and from JavaScript values",
+      "purl": "pkg:npm/webidl-conversions@3.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-3.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d89027df3f0047aae32bc4a6f28ad10b487f6dc97f0ea2fbb513dd199e08d428dd17e11a30b998c411f25ee28bf38f5eb9c3c586f068c4cb1f95f39bf24c5a79"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "whatwg-url@5.0.0",
+      "type": "library",
+      "name": "whatwg-url",
+      "version": "5.0.0",
+      "scope": "required",
+      "author": "Sebastian Mayr <github@smayr.name>",
+      "description": "An implementation of the WHATWG URL Standard's URL API and parsing machinery",
+      "purl": "pkg:npm/whatwg-url@5.0.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-5.0.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b1a139ee7ba9c64eafdc7637e7e8f307061ad2b292cb45d1f094b164fc202ebef2b34201ce11af880d7f4d41892e6495aacf296fd027bc809712e3872e9ad84f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "xmldoc@2.0.3",
+      "type": "library",
+      "name": "xmldoc",
+      "version": "2.0.3",
+      "scope": "required",
+      "author": "Nick Farina",
+      "description": "A lightweight XML Document class for JavaScript.",
+      "purl": "pkg:npm/xmldoc@2.0.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/xmldoc/-/xmldoc-2.0.3.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/nfarina/xmldoc.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ea0464e0d63f26f83aef19fb3b326ec4b46c1a089705a3d442995527ff65f7db88ba0c61e054ce7b0633e6273c592723ed7c7fd96be110d8902b090af51a44e3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "zlibjs@0.3.1",
+      "type": "library",
+      "name": "zlibjs",
+      "version": "0.3.1",
+      "scope": "required",
+      "author": "Yuta Imaya",
+      "description": "zlib, gzip and zip implementation in JavaScript",
+      "purl": "pkg:npm/zlibjs@0.3.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/zlibjs/-/zlibjs-0.3.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/imaya/zlib.js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/imaya/zlib.js"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f89f51ae04ca3a69711520c7a34a48d7133a04b554bfea34653f4036d0b11a48c8542094771f5a95417c1a6f9d18b29b9249227562071436470cca5f213b78fb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "zwitch@2.0.4",
+      "type": "library",
+      "name": "zwitch",
+      "version": "2.0.4",
+      "scope": "required",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "description": "Handle values based on a property",
+      "purl": "pkg:npm/zwitch@2.0.4",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/zwitch/-/zwitch-2.0.4.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "6d7138711fe455984a657fd18cf11f94768a56151597ce67a14defe9bf1aa5f404735c7803ecc1c6367894df0ba8677a599ddd97df29638a3bd7b5459a83e9f8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "apos@0.1.0",
+      "dependsOn": [
+        "@apos/web@0.1.0"
+      ]
+    },
+    {
+      "ref": "@apos/web@0.1.0",
+      "dependsOn": [
+        "@tesseract.js-data/eng@1.0.0",
+        "fflate@0.8.3",
+        "lucide-react@0.468.0",
+        "markdown-it@15.0.3",
+        "pdf-lib@1.17.1",
+        "pdfjs-dist@6.5.438",
+        "pdfmake@0.3.15",
+        "react@19.3.1",
+        "react-dom@19.3.1",
+        "react-markdown@10.1.0",
+        "react-router-dom@7.18.6",
+        "remark-gfm@4.0.1",
+        "tesseract.js@7.0.0"
+      ]
+    },
+    {
+      "ref": "@napi-rs/canvas@1.2.0",
+      "dependsOn": [
+        "@napi-rs/canvas-win32-x64-msvc@1.2.0"
+      ]
+    },
+    {
+      "ref": "@napi-rs/canvas-win32-x64-msvc@1.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@noble/ciphers@2.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@noble/hashes@2.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@pdf-lib/standard-fonts@1.0.0",
+      "dependsOn": [
+        "pako@1.0.11"
+      ]
+    },
+    {
+      "ref": "@pdf-lib/upng@1.0.1",
+      "dependsOn": [
+        "pako@1.0.11"
+      ]
+    },
+    {
+      "ref": "@pdfmake/svg-to-pdfkit@0.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@tesseract.js-data/eng@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@types/debug@4.1.13",
+      "dependsOn": [
+        "@types/ms@2.1.0"
+      ]
+    },
+    {
+      "ref": "@types/estree-jsx@1.0.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "@types/hast@3.0.5",
+      "dependsOn": [
+        "@types/unist@3.0.3"
+      ]
+    },
+    {
+      "ref": "@types/mdast@4.0.4",
+      "dependsOn": [
+        "@types/unist@3.0.3"
+      ]
+    },
+    {
+      "ref": "@types/ms@2.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@types/unist@3.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "@ungap/structured-clone@1.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "argparse@3.0.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "bail@2.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "base64-js@1.5.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "bmp-js@0.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "brotli@2.1.0",
+      "dependsOn": [
+        "base64-js@1.5.1"
+      ]
+    },
+    {
+      "ref": "ccount@2.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "character-entities@2.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "character-entities-html4@2.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "character-entities-legacy@3.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "character-reference-invalid@2.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "comma-separated-tokens@2.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "cookie@1.1.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "decode-named-character-reference@1.3.0",
+      "dependsOn": [
+        "character-entities@2.0.2"
+      ]
+    },
+    {
+      "ref": "dequal@2.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "devlop@1.1.0",
+      "dependsOn": [
+        "dequal@2.0.3"
+      ]
+    },
+    {
+      "ref": "dfa@2.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "entities@8.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "escape-string-regexp@5.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "estree-util-is-identifier-name@3.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "extend@3.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "fflate@0.8.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "fontkit@3.0.0",
+      "dependsOn": [
+        "brotli@2.1.0",
+        "dfa@2.0.0",
+        "fflate@0.8.3",
+        "restructure@3.0.2",
+        "unicode-properties@2.0.2",
+        "unicode-trie@3.0.0"
+      ]
+    },
+    {
+      "ref": "hast-util-to-jsx-runtime@2.3.7",
+      "dependsOn": [
+        "@types/hast@3.0.5",
+        "@types/unist@3.0.3",
+        "comma-separated-tokens@2.0.3",
+        "devlop@1.1.0",
+        "estree-util-is-identifier-name@3.0.0",
+        "hast-util-whitespace@3.0.0",
+        "mdast-util-mdx-expression@2.0.1",
+        "mdast-util-mdx-jsx@3.2.2",
+        "mdast-util-mdxjs-esm@2.0.1",
+        "property-information@7.2.0",
+        "space-separated-tokens@2.0.2",
+        "style-to-object@2.0.2",
+        "unist-util-position@5.0.0",
+        "vfile-message@4.0.4"
+      ]
+    },
+    {
+      "ref": "hast-util-whitespace@3.0.0",
+      "dependsOn": [
+        "@types/hast@3.0.5"
+      ]
+    },
+    {
+      "ref": "html-url-attributes@3.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "idb-keyval@6.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "inline-style-parser@0.2.9",
+      "dependsOn": []
+    },
+    {
+      "ref": "is-alphabetical@2.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "is-alphanumerical@2.0.1",
+      "dependsOn": [
+        "is-alphabetical@2.0.1",
+        "is-decimal@2.0.1"
+      ]
+    },
+    {
+      "ref": "is-decimal@2.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "is-hexadecimal@2.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "is-plain-obj@4.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "is-url@1.2.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "linebreak@2.0.0",
+      "dependsOn": [
+        "unicode-trie@3.0.0"
+      ]
+    },
+    {
+      "ref": "linkify-it@6.1.0",
+      "dependsOn": [
+        "uc.micro@3.0.0"
+      ]
+    },
+    {
+      "ref": "longest-streak@3.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "lucide-react@0.468.0",
+      "dependsOn": [
+        "react@19.3.1"
+      ]
+    },
+    {
+      "ref": "markdown-it@15.0.3",
+      "dependsOn": [
+        "argparse@3.0.4",
+        "entities@8.1.0",
+        "linkify-it@6.1.0",
+        "mdurl@2.1.0",
+        "punycode.js@2.3.1",
+        "uc.micro@3.0.0"
+      ]
+    },
+    {
+      "ref": "markdown-table@3.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "mdast-util-find-and-replace@3.0.5",
+      "dependsOn": [
+        "@types/mdast@4.0.4",
+        "escape-string-regexp@5.0.0",
+        "unist-util-is@6.0.1",
+        "unist-util-visit-parents@6.1.0"
+      ]
+    },
+    {
+      "ref": "mdast-util-from-markdown@2.1.0",
+      "dependsOn": [
+        "@types/mdast@4.0.4",
+        "@types/unist@3.0.3",
+        "decode-named-character-reference@1.3.0",
+        "devlop@1.1.0",
+        "mdast-util-to-string@4.0.0",
+        "micromark@4.0.3",
+        "micromark-util-decode-numeric-character-reference@2.0.2",
+        "micromark-util-decode-string@2.0.1",
+        "micromark-util-normalize-identifier@2.0.1",
+        "micromark-util-symbol@2.0.1",
+        "micromark-util-types@2.0.3",
+        "unist-util-stringify-position@4.0.0"
+      ]
+    },
+    {
+      "ref": "mdast-util-gfm@3.1.0",
+      "dependsOn": [
+        "mdast-util-from-markdown@2.1.0",
+        "mdast-util-gfm-autolink-literal@2.1.2",
+        "mdast-util-gfm-footnote@2.1.0",
+        "mdast-util-gfm-strikethrough@2.0.1",
+        "mdast-util-gfm-table@2.0.1",
+        "mdast-util-gfm-task-list-item@2.0.1",
+        "mdast-util-to-markdown@2.2.4"
+      ]
+    },
+    {
+      "ref": "mdast-util-gfm-autolink-literal@2.1.2",
+      "dependsOn": [
+        "@types/mdast@4.0.4",
+        "ccount@2.0.1",
+        "devlop@1.1.0",
+        "mdast-util-find-and-replace@3.0.5",
+        "micromark-util-character@2.1.1"
+      ]
+    },
+    {
+      "ref": "mdast-util-gfm-footnote@2.1.0",
+      "dependsOn": [
+        "@types/mdast@4.0.4",
+        "devlop@1.1.0",
+        "mdast-util-from-markdown@2.1.0",
+        "mdast-util-to-markdown@2.2.4",
+        "micromark-util-normalize-identifier@2.0.1"
+      ]
+    },
+    {
+      "ref": "mdast-util-gfm-strikethrough@2.0.1",
+      "dependsOn": [
+        "@types/mdast@4.0.4",
+        "mdast-util-from-markdown@2.1.0",
+        "mdast-util-to-markdown@2.2.4"
+      ]
+    },
+    {
+      "ref": "mdast-util-gfm-table@2.0.1",
+      "dependsOn": [
+        "@types/mdast@4.0.4",
+        "devlop@1.1.0",
+        "markdown-table@3.1.0",
+        "mdast-util-from-markdown@2.1.0",
+        "mdast-util-to-markdown@2.2.4",
+        "mdast-util-to-string@4.0.0",
+        "unist-util-visit@5.2.0"
+      ]
+    },
+    {
+      "ref": "mdast-util-gfm-task-list-item@2.0.1",
+      "dependsOn": [
+        "@types/mdast@4.0.4",
+        "devlop@1.1.0",
+        "mdast-util-from-markdown@2.1.0",
+        "mdast-util-to-markdown@2.2.4"
+      ]
+    },
+    {
+      "ref": "mdast-util-mdx-expression@2.0.1",
+      "dependsOn": [
+        "@types/estree-jsx@1.0.5",
+        "@types/hast@3.0.5",
+        "@types/mdast@4.0.4",
+        "devlop@1.1.0",
+        "mdast-util-from-markdown@2.1.0",
+        "mdast-util-to-markdown@2.2.4"
+      ]
+    },
+    {
+      "ref": "mdast-util-mdx-jsx@3.2.2",
+      "dependsOn": [
+        "@types/estree-jsx@1.0.5",
+        "@types/hast@3.0.5",
+        "@types/mdast@4.0.4",
+        "@types/unist@3.0.3",
+        "ccount@2.0.1",
+        "devlop@1.1.0",
+        "mdast-util-from-markdown@2.1.0",
+        "mdast-util-to-markdown@2.2.4",
+        "parse-entities@4.0.2",
+        "stringify-entities@4.0.5",
+        "unist-util-stringify-position@4.0.0",
+        "vfile-message@4.0.4"
+      ]
+    },
+    {
+      "ref": "mdast-util-mdxjs-esm@2.0.1",
+      "dependsOn": [
+        "@types/estree-jsx@1.0.5",
+        "@types/hast@3.0.5",
+        "@types/mdast@4.0.4",
+        "devlop@1.1.0",
+        "mdast-util-from-markdown@2.1.0",
+        "mdast-util-to-markdown@2.2.4"
+      ]
+    },
+    {
+      "ref": "mdast-util-phrasing@4.1.0",
+      "dependsOn": [
+        "@types/mdast@4.0.4",
+        "unist-util-is@6.0.1"
+      ]
+    },
+    {
+      "ref": "mdast-util-to-hast@13.2.2",
+      "dependsOn": [
+        "@types/hast@3.0.5",
+        "@types/mdast@4.0.4",
+        "@ungap/structured-clone@1.4.0",
+        "devlop@1.1.0",
+        "micromark-util-sanitize-uri@2.0.1",
+        "trim-lines@3.0.1",
+        "unist-util-position@5.0.0",
+        "unist-util-visit@5.2.0",
+        "vfile@6.0.3"
+      ]
+    },
+    {
+      "ref": "mdast-util-to-markdown@2.2.4",
+      "dependsOn": [
+        "@types/mdast@4.0.4",
+        "@types/unist@3.0.3",
+        "longest-streak@3.1.0",
+        "mdast-util-phrasing@4.1.0",
+        "mdast-util-to-string@4.0.0",
+        "micromark-util-character@2.1.1",
+        "micromark-util-classify-character@2.0.1",
+        "micromark-util-decode-string@2.0.1",
+        "micromark-util-html-tag-name@2.0.1",
+        "unist-util-visit@5.2.0",
+        "zwitch@2.0.4"
+      ]
+    },
+    {
+      "ref": "mdast-util-to-string@4.0.0",
+      "dependsOn": [
+        "@types/mdast@4.0.4"
+      ]
+    },
+    {
+      "ref": "mdurl@2.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "micromark@4.0.3",
+      "dependsOn": [
+        "@types/debug@4.1.13",
+        "decode-named-character-reference@1.3.0",
+        "devlop@1.1.0",
+        "micromark-core-commonmark@2.0.4",
+        "micromark-factory-space@2.1.0",
+        "micromark-util-character@2.1.1",
+        "micromark-util-chunked@2.0.1",
+        "micromark-util-combine-extensions@2.0.1",
+        "micromark-util-decode-numeric-character-reference@2.0.2",
+        "micromark-util-edit-map@1.0.0",
+        "micromark-util-encode@2.0.1",
+        "micromark-util-normalize-identifier@2.0.1",
+        "micromark-util-resolve-all@2.0.1",
+        "micromark-util-sanitize-uri@2.0.1",
+        "micromark-util-subtokenize@2.1.0",
+        "micromark-util-symbol@2.0.1",
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-core-commonmark@2.0.4",
+      "dependsOn": [
+        "decode-named-character-reference@1.3.0",
+        "devlop@1.1.0",
+        "micromark-factory-destination@2.0.1",
+        "micromark-factory-label@2.0.1",
+        "micromark-factory-space@2.1.0",
+        "micromark-factory-title@2.0.1",
+        "micromark-factory-whitespace@2.0.1",
+        "micromark-util-character@2.1.1",
+        "micromark-util-chunked@2.0.1",
+        "micromark-util-classify-character@2.0.1",
+        "micromark-util-edit-map@1.0.0",
+        "micromark-util-html-tag-name@2.0.1",
+        "micromark-util-normalize-identifier@2.0.1",
+        "micromark-util-resolve-all@2.0.1",
+        "micromark-util-subtokenize@2.1.0",
+        "micromark-util-symbol@2.0.1",
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-extension-gfm@3.0.0",
+      "dependsOn": [
+        "micromark-extension-gfm-autolink-literal@2.1.0",
+        "micromark-extension-gfm-footnote@2.1.0",
+        "micromark-extension-gfm-strikethrough@2.1.0",
+        "micromark-extension-gfm-table@2.1.2",
+        "micromark-extension-gfm-tagfilter@2.0.0",
+        "micromark-extension-gfm-task-list-item@2.1.0",
+        "micromark-util-combine-extensions@2.0.1",
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-extension-gfm-autolink-literal@2.1.0",
+      "dependsOn": [
+        "micromark-util-character@2.1.1",
+        "micromark-util-sanitize-uri@2.0.1",
+        "micromark-util-symbol@2.0.1",
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-extension-gfm-footnote@2.1.0",
+      "dependsOn": [
+        "devlop@1.1.0",
+        "micromark-core-commonmark@2.0.4",
+        "micromark-factory-space@2.1.0",
+        "micromark-util-character@2.1.1",
+        "micromark-util-normalize-identifier@2.0.1",
+        "micromark-util-sanitize-uri@2.0.1",
+        "micromark-util-symbol@2.0.1",
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-extension-gfm-strikethrough@2.1.0",
+      "dependsOn": [
+        "devlop@1.1.0",
+        "micromark-util-chunked@2.0.1",
+        "micromark-util-classify-character@2.0.1",
+        "micromark-util-resolve-all@2.0.1",
+        "micromark-util-symbol@2.0.1",
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-extension-gfm-table@2.1.2",
+      "dependsOn": [
+        "devlop@1.1.0",
+        "micromark-factory-space@2.1.0",
+        "micromark-util-character@2.1.1",
+        "micromark-util-symbol@2.0.1",
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-extension-gfm-tagfilter@2.0.0",
+      "dependsOn": [
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-extension-gfm-task-list-item@2.1.0",
+      "dependsOn": [
+        "devlop@1.1.0",
+        "micromark-factory-space@2.1.0",
+        "micromark-util-character@2.1.1",
+        "micromark-util-symbol@2.0.1",
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-factory-destination@2.0.1",
+      "dependsOn": [
+        "micromark-util-character@2.1.1",
+        "micromark-util-symbol@2.0.1",
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-factory-label@2.0.1",
+      "dependsOn": [
+        "devlop@1.1.0",
+        "micromark-util-character@2.1.1",
+        "micromark-util-symbol@2.0.1",
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-factory-space@2.1.0",
+      "dependsOn": [
+        "micromark-util-character@2.1.1",
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-factory-title@2.0.1",
+      "dependsOn": [
+        "micromark-factory-space@2.1.0",
+        "micromark-util-character@2.1.1",
+        "micromark-util-symbol@2.0.1",
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-factory-whitespace@2.0.1",
+      "dependsOn": [
+        "micromark-factory-space@2.1.0",
+        "micromark-util-character@2.1.1",
+        "micromark-util-symbol@2.0.1",
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-util-character@2.1.1",
+      "dependsOn": [
+        "micromark-util-symbol@2.0.1",
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-util-chunked@2.0.1",
+      "dependsOn": [
+        "micromark-util-symbol@2.0.1"
+      ]
+    },
+    {
+      "ref": "micromark-util-classify-character@2.0.1",
+      "dependsOn": [
+        "micromark-util-character@2.1.1",
+        "micromark-util-symbol@2.0.1",
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-util-combine-extensions@2.0.1",
+      "dependsOn": [
+        "micromark-util-chunked@2.0.1",
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-util-decode-numeric-character-reference@2.0.2",
+      "dependsOn": [
+        "micromark-util-symbol@2.0.1"
+      ]
+    },
+    {
+      "ref": "micromark-util-decode-string@2.0.1",
+      "dependsOn": [
+        "micromark-util-character@2.1.1",
+        "micromark-util-decode-numeric-character-reference@2.0.2",
+        "micromark-util-symbol@2.0.1",
+        "decode-named-character-reference@1.3.0"
+      ]
+    },
+    {
+      "ref": "micromark-util-edit-map@1.0.0",
+      "dependsOn": [
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-util-encode@2.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "micromark-util-html-tag-name@2.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "micromark-util-normalize-identifier@2.0.1",
+      "dependsOn": [
+        "micromark-util-symbol@2.0.1"
+      ]
+    },
+    {
+      "ref": "micromark-util-resolve-all@2.0.1",
+      "dependsOn": [
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-util-sanitize-uri@2.0.1",
+      "dependsOn": [
+        "micromark-util-character@2.1.1",
+        "micromark-util-encode@2.0.1",
+        "micromark-util-symbol@2.0.1"
+      ]
+    },
+    {
+      "ref": "micromark-util-subtokenize@2.1.0",
+      "dependsOn": [
+        "devlop@1.1.0",
+        "micromark-util-chunked@2.0.1",
+        "micromark-util-symbol@2.0.1",
+        "micromark-util-types@2.0.3"
+      ]
+    },
+    {
+      "ref": "micromark-util-symbol@2.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "micromark-util-types@2.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "node-fetch@2.7.0",
+      "dependsOn": [
+        "whatwg-url@5.0.0"
+      ]
+    },
+    {
+      "ref": "opencollective-postinstall@2.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pako@1.0.11",
+      "dependsOn": []
+    },
+    {
+      "ref": "parse-entities@4.0.2",
+      "dependsOn": [
+        "@types/unist@2.0.11",
+        "character-entities-legacy@3.0.0",
+        "character-reference-invalid@2.0.1",
+        "decode-named-character-reference@1.3.0",
+        "is-alphanumerical@2.0.1",
+        "is-decimal@2.0.1",
+        "is-hexadecimal@2.0.1"
+      ]
+    },
+    {
+      "ref": "@types/unist@2.0.11",
+      "dependsOn": []
+    },
+    {
+      "ref": "pdf-lib@1.17.1",
+      "dependsOn": [
+        "@pdf-lib/standard-fonts@1.0.0",
+        "@pdf-lib/upng@1.0.1",
+        "pako@1.0.11",
+        "tslib@1.14.1"
+      ]
+    },
+    {
+      "ref": "pdfjs-dist@6.5.438",
+      "dependsOn": [
+        "@napi-rs/canvas@1.2.0"
+      ]
+    },
+    {
+      "ref": "pdfkit@0.21.0",
+      "dependsOn": [
+        "@noble/ciphers@2.4.0",
+        "@noble/hashes@2.4.0",
+        "fflate@0.8.3",
+        "fontkit@3.0.0",
+        "linebreak@2.0.0",
+        "png-js@3.0.0"
+      ]
+    },
+    {
+      "ref": "pdfmake@0.3.15",
+      "dependsOn": [
+        "@noble/hashes@2.4.0",
+        "@pdfmake/svg-to-pdfkit@0.2.0",
+        "linebreak@2.0.0",
+        "pdfkit@0.21.0",
+        "xmldoc@2.0.3"
+      ]
+    },
+    {
+      "ref": "png-js@3.0.0",
+      "dependsOn": [
+        "fflate@0.8.3"
+      ]
+    },
+    {
+      "ref": "property-information@7.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "punycode.js@2.3.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "react@19.3.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "react-dom@19.3.1",
+      "dependsOn": [
+        "react@19.3.1",
+        "scheduler@0.28.0"
+      ]
+    },
+    {
+      "ref": "react-markdown@10.1.0",
+      "dependsOn": [
+        "react@19.3.1",
+        "@types/hast@3.0.5",
+        "@types/mdast@4.0.4",
+        "devlop@1.1.0",
+        "hast-util-to-jsx-runtime@2.3.7",
+        "html-url-attributes@3.0.1",
+        "mdast-util-to-hast@13.2.2",
+        "remark-parse@11.0.0",
+        "remark-rehype@11.1.2",
+        "unified@11.0.5",
+        "unist-util-visit@5.2.0",
+        "vfile@6.0.3"
+      ]
+    },
+    {
+      "ref": "react-router@7.18.6",
+      "dependsOn": [
+        "react@19.3.1",
+        "react-dom@19.3.1",
+        "cookie@1.1.1",
+        "set-cookie-parser@2.7.3"
+      ]
+    },
+    {
+      "ref": "react-router-dom@7.18.6",
+      "dependsOn": [
+        "react@19.3.1",
+        "react-dom@19.3.1",
+        "react-router@7.18.6"
+      ]
+    },
+    {
+      "ref": "regenerator-runtime@0.13.11",
+      "dependsOn": []
+    },
+    {
+      "ref": "remark-gfm@4.0.1",
+      "dependsOn": [
+        "@types/mdast@4.0.4",
+        "mdast-util-gfm@3.1.0",
+        "micromark-extension-gfm@3.0.0",
+        "remark-parse@11.0.0",
+        "remark-stringify@11.0.0",
+        "unified@11.0.5"
+      ]
+    },
+    {
+      "ref": "remark-parse@11.0.0",
+      "dependsOn": [
+        "@types/mdast@4.0.4",
+        "mdast-util-from-markdown@2.1.0",
+        "micromark-util-types@2.0.3",
+        "unified@11.0.5"
+      ]
+    },
+    {
+      "ref": "remark-rehype@11.1.2",
+      "dependsOn": [
+        "@types/hast@3.0.5",
+        "@types/mdast@4.0.4",
+        "mdast-util-to-hast@13.2.2",
+        "unified@11.0.5",
+        "vfile@6.0.3"
+      ]
+    },
+    {
+      "ref": "remark-stringify@11.0.0",
+      "dependsOn": [
+        "@types/mdast@4.0.4",
+        "mdast-util-to-markdown@2.2.4",
+        "unified@11.0.5"
+      ]
+    },
+    {
+      "ref": "restructure@3.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "sax@1.6.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "scheduler@0.28.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "set-cookie-parser@2.7.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "space-separated-tokens@2.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "stringify-entities@4.0.5",
+      "dependsOn": [
+        "character-entities-html4@2.1.0",
+        "character-entities-legacy@3.0.0"
+      ]
+    },
+    {
+      "ref": "style-to-object@2.0.2",
+      "dependsOn": [
+        "inline-style-parser@0.2.9"
+      ]
+    },
+    {
+      "ref": "tesseract.js@7.0.0",
+      "dependsOn": [
+        "bmp-js@0.1.0",
+        "idb-keyval@6.3.0",
+        "is-url@1.2.4",
+        "node-fetch@2.7.0",
+        "opencollective-postinstall@2.0.3",
+        "regenerator-runtime@0.13.11",
+        "tesseract.js-core@7.0.0",
+        "wasm-feature-detect@1.10.1",
+        "zlibjs@0.3.1"
+      ]
+    },
+    {
+      "ref": "tesseract.js-core@7.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "tr46@0.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "trim-lines@3.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "trough@2.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "tslib@1.14.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "uc.micro@3.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "unicode-properties@2.0.2",
+      "dependsOn": [
+        "unicode-trie@3.0.0"
+      ]
+    },
+    {
+      "ref": "unicode-trie@3.0.0",
+      "dependsOn": [
+        "fflate@0.8.3"
+      ]
+    },
+    {
+      "ref": "unified@11.0.5",
+      "dependsOn": [
+        "@types/unist@3.0.3",
+        "bail@2.0.2",
+        "devlop@1.1.0",
+        "extend@3.0.2",
+        "is-plain-obj@4.1.0",
+        "trough@2.2.0",
+        "vfile@6.0.3"
+      ]
+    },
+    {
+      "ref": "unist-util-is@6.0.1",
+      "dependsOn": [
+        "@types/unist@3.0.3"
+      ]
+    },
+    {
+      "ref": "unist-util-position@5.0.0",
+      "dependsOn": [
+        "@types/unist@3.0.3"
+      ]
+    },
+    {
+      "ref": "unist-util-stringify-position@4.0.0",
+      "dependsOn": [
+        "@types/unist@3.0.3"
+      ]
+    },
+    {
+      "ref": "unist-util-visit@5.2.0",
+      "dependsOn": [
+        "@types/unist@3.0.3",
+        "unist-util-is@6.0.1",
+        "unist-util-visit-parents@6.1.0"
+      ]
+    },
+    {
+      "ref": "unist-util-visit-parents@6.1.0",
+      "dependsOn": [
+        "@types/unist@3.0.3",
+        "unist-util-is@6.0.1"
+      ]
+    },
+    {
+      "ref": "vfile@6.0.3",
+      "dependsOn": [
+        "@types/unist@3.0.3",
+        "vfile-message@4.0.4"
+      ]
+    },
+    {
+      "ref": "vfile-message@4.0.4",
+      "dependsOn": [
+        "@types/unist@3.0.3",
+        "unist-util-stringify-position@4.0.0"
+      ]
+    },
+    {
+      "ref": "wasm-feature-detect@1.10.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "webidl-conversions@3.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "whatwg-url@5.0.0",
+      "dependsOn": [
+        "tr46@0.0.3",
+        "webidl-conversions@3.0.1"
+      ]
+    },
+    {
+      "ref": "xmldoc@2.0.3",
+      "dependsOn": [
+        "sax@1.6.1"
+      ]
+    },
+    {
+      "ref": "zlibjs@0.3.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "zwitch@2.0.4",
+      "dependsOn": []
+    }
+  ]
+}

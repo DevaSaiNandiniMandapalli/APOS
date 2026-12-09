@@ -1,0 +1,15 @@
+# Example for a locally managed Cloudflare Tunnel. The Compose deployment uses
+# a token-based tunnel instead; keep this file only if you manage credentials
+# explicitly on the host.
+#
+# Do not commit credentials JSON or tunnel tokens.
+tunnel: REPLACE_WITH_TUNNEL_UUID
+credentials-file: /etc/cloudflared/REPLACE_WITH_TUNNEL_UUID.json
+
+ingress:
+  - hostname: apos.nxtgensec.org
+    service: http://web:8080
+    originRequest:
+      connectTimeout: 30s
+      noTLSVerify: false
+  - service: http_status:404

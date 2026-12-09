@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-25T14:56:16.279Z",
+  "target": {
+    "api": "http://127.0.0.1:8010",
+    "web": "http://127.0.0.1:8080"
+  },
+  "totals": {
+    "checks": 17,
+    "passed": 17,
+    "failed": 0,
+    "gaps": 0
+  },
+  "checks": [
+    {
+      "name": "loopback API health",
+      "status": "pass",
+      "detail": "HTTP 200; headers={\"content-type\":\"application/json\"}"
+    },
+    {
+      "name": "spoofed Host header rejected",
+      "status": "pass",
+      "detail": "HTTP 400 for Host: evil.example"
+    },
+    {
+      "name": "allowed CORS origin",
+      "status": "pass",
+      "detail": "HTTP 200; ACAO=http://127.0.0.1:5173"
+    },
+    {
+      "name": "disallowed CORS origin",
+      "status": "pass",
+      "detail": "HTTP 400; no wildcard origin"
+    },
+    {
+      "name": "invalid JSON rejected safely",
+      "status": "pass",
+      "detail": "HTTP 400; {\"detail\":{\"code\":\"invalid-json\",\"message\":\"The request body is not valid JSON.\"}}"
+    },
+    {
+      "name": "oversized echo rejected",
+      "status": "pass",
+      "detail": "HTTP 413; {\"detail\":{\"code\":\"body-too-large\",\"message\":\"Echo bodies are limited to 64 KB.\"}}"
+    },
+    {
+      "name": "log path traversal rejected",
+      "status": "pass",
+      "detail": "HTTP 404"
+    },
+    {
+      "name": "download path traversal rejected",
+      "status": "pass",
+      "detail": "HTTP 404"
+    },
+    {
+      "name": "fake PDF signature rejected",
+      "status": "pass",
+      "detail": "HTTP 422; {\"detail\":{\"code\":\"invalid-signature\",\"message\":\"This file does not contain a valid PDF header. Renaming a file to .pdf is not enough.\",\"warnings\":[]}}"
+    },
+    {
+      "name": "fake DOCX container rejected",
+      "status": "pass",
+      "detail": "HTTP 422; {\"detail\":{\"code\":\"invalid-signature\",\"message\":\"This Office file is not a valid ZIP-based document.\",\"warnings\":[]}}"
+    },
+    {
+      "name": "bounded local conversion",
+      "status": "pass",
+      "detail": "HTTP 200; duration=195 ms"
+    },
+    {
+      "name": "download headers and MIME",
+      "status": "pass",
+      "detail": "HTTP 200; type=application/pdf; nosniff=nosniff; cache=no-store"
+    },
+    {
+      "name": "download token is single-use",
+      "status": "pass",
+      "detail": "second download HTTP 404"
+    },
+    {
+      "name": "tampered download token rejected",
+      "status": "pass",
+      "detail": "HTTP 404"
+    },
+    {
+      "name": "APOS dev origin reachable",
+      "status": "pass",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "production browser security headers present on APOS origin",
+      "status": "pass",
+      "detail": "CSP=default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; worker-src 'self' blob:; child-src 'self' blob:; media-src 'self' blob:; manifest-src 'self'; X-CTO=nosniff; Referrer=strict-origin-when-cross-origin; Frame=DENY (headers observed on the tested APOS origin)"
+    },
+    {
+      "name": "OpenAPI documentation exposure",
+      "status": "pass",
+      "detail": "HTTP 200; development convenience, disable or protect before public deployment"
+    }
+  ]
+}

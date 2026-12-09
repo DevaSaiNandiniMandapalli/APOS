@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-27T13:07:03.941Z",
+  "environment": {
+    "browser": "Microsoft Edge (Playwright, headless)",
+    "viewports": [
+      "360x800",
+      "375x812",
+      "390x844",
+      "430x932",
+      "768x1024",
+      "1024x768",
+      "1280x800",
+      "1440x1000",
+      "1920x1080"
+    ],
+    "themes": [
+      "light",
+      "dark",
+      "system"
+    ]
+  },
+  "inventory": {
+    "pages": 70,
+    "tools": 52,
+    "studios": 15
+  },
+  "totals": {
+    "layoutChecks": 840,
+    "layoutPassed": 840,
+    "themeChecks": 210,
+    "themePassed": 210,
+    "contrastChecks": 140,
+    "contrastPassed": 140,
+    "keyboardChecks": 2,
+    "keyboardPassed": 2,
+    "failures": 0
+  },
+  "keyboard": [
+    {
+      "check": "mobile navigation keyboard",
+      "status": "pass",
+      "focusInDialog": true,
+      "focusableCount": 8,
+      "focusReturned": true
+    },
+    {
+      "check": "search dialog keyboard",
+      "status": "pass",
+      "searchFocused": true,
+      "searchFocusReturned": true
+    }
+  ],
+  "layoutFailures": [],
+  "themeFailures": [],
+  "contrastFailures": [],
+  "layoutByViewport": [
+    {
+      "viewport": "360x800",
+      "checks": 70,
+      "passed": 70
+    },
+    {
+      "viewport": "375x812",
+      "checks": 70,
+      "passed": 70
+    },
+    {
+      "viewport": "390x844",
+      "checks": 70,
+      "passed": 70
+    },
+    {
+      "viewport": "430x932",
+      "checks": 70,
+      "passed": 70
+    },
+    {
+      "viewport": "768x1024",
+      "checks": 70,
+      "passed": 70
+    },
+    {
+      "viewport": "1024x768",
+      "checks": 70,
+      "passed": 70
+    },
+    {
+      "viewport": "1280x800",
+      "checks": 70,
+      "passed": 70
+    },
+    {
+      "viewport": "1440x1000",
+      "checks": 280,
+      "passed": 280
+    },
+    {
+      "viewport": "1920x1080",
+      "checks": 70,
+      "passed": 70
+    }
+  ]
+}

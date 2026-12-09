@@ -1,0 +1,569 @@
+{
+  "generatedAt": "2026-11-23T06:19:52.149Z",
+  "browser": "msedge",
+  "viewports": [
+    "360x800",
+    "375x812",
+    "390x844",
+    "430x932",
+    "768x1024",
+    "1024x768",
+    "1280x800",
+    "1440x900",
+    "1920x1080"
+  ],
+  "total": 84,
+  "passed": 84,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "name": "360x800 / no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 360px / viewport 360px",
+      "viewport": "360x800",
+      "route": "/"
+    },
+    {
+      "name": "360x800 /tools no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 360px / viewport 360px",
+      "viewport": "360x800",
+      "route": "/tools"
+    },
+    {
+      "name": "360x800 /studios no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 360px / viewport 360px",
+      "viewport": "360x800",
+      "route": "/studios"
+    },
+    {
+      "name": "360x800 /tools/merge-pdf no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 360px / viewport 360px",
+      "viewport": "360x800",
+      "route": "/tools/merge-pdf"
+    },
+    {
+      "name": "360x800 /development/projects no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 360px / viewport 360px",
+      "viewport": "360x800",
+      "route": "/development/projects"
+    },
+    {
+      "name": "360x800 /development/dashboard no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 360px / viewport 360px",
+      "viewport": "360x800",
+      "route": "/development/dashboard"
+    },
+    {
+      "name": "360x800 mobile navigation available",
+      "status": "pass",
+      "detail": "drawer opens without horizontal overflow",
+      "viewport": "360x800"
+    },
+    {
+      "name": "360x800 no console errors",
+      "status": "pass",
+      "detail": "no page errors or console errors",
+      "viewport": "360x800"
+    },
+    {
+      "name": "375x812 / no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 375px / viewport 375px",
+      "viewport": "375x812",
+      "route": "/"
+    },
+    {
+      "name": "375x812 /tools no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 375px / viewport 375px",
+      "viewport": "375x812",
+      "route": "/tools"
+    },
+    {
+      "name": "375x812 /studios no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 375px / viewport 375px",
+      "viewport": "375x812",
+      "route": "/studios"
+    },
+    {
+      "name": "375x812 /tools/merge-pdf no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 375px / viewport 375px",
+      "viewport": "375x812",
+      "route": "/tools/merge-pdf"
+    },
+    {
+      "name": "375x812 /development/projects no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 375px / viewport 375px",
+      "viewport": "375x812",
+      "route": "/development/projects"
+    },
+    {
+      "name": "375x812 /development/dashboard no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 375px / viewport 375px",
+      "viewport": "375x812",
+      "route": "/development/dashboard"
+    },
+    {
+      "name": "375x812 mobile navigation available",
+      "status": "pass",
+      "detail": "drawer opens without horizontal overflow",
+      "viewport": "375x812"
+    },
+    {
+      "name": "375x812 no console errors",
+      "status": "pass",
+      "detail": "no page errors or console errors",
+      "viewport": "375x812"
+    },
+    {
+      "name": "390x844 / no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 390px / viewport 390px",
+      "viewport": "390x844",
+      "route": "/"
+    },
+    {
+      "name": "390x844 /tools no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 390px / viewport 390px",
+      "viewport": "390x844",
+      "route": "/tools"
+    },
+    {
+      "name": "390x844 /studios no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 390px / viewport 390px",
+      "viewport": "390x844",
+      "route": "/studios"
+    },
+    {
+      "name": "390x844 /tools/merge-pdf no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 390px / viewport 390px",
+      "viewport": "390x844",
+      "route": "/tools/merge-pdf"
+    },
+    {
+      "name": "390x844 /development/projects no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 390px / viewport 390px",
+      "viewport": "390x844",
+      "route": "/development/projects"
+    },
+    {
+      "name": "390x844 /development/dashboard no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 390px / viewport 390px",
+      "viewport": "390x844",
+      "route": "/development/dashboard"
+    },
+    {
+      "name": "390x844 mobile navigation available",
+      "status": "pass",
+      "detail": "drawer opens without horizontal overflow",
+      "viewport": "390x844"
+    },
+    {
+      "name": "390x844 no console errors",
+      "status": "pass",
+      "detail": "no page errors or console errors",
+      "viewport": "390x844"
+    },
+    {
+      "name": "430x932 / no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 430px / viewport 430px",
+      "viewport": "430x932",
+      "route": "/"
+    },
+    {
+      "name": "430x932 /tools no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 430px / viewport 430px",
+      "viewport": "430x932",
+      "route": "/tools"
+    },
+    {
+      "name": "430x932 /studios no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 430px / viewport 430px",
+      "viewport": "430x932",
+      "route": "/studios"
+    },
+    {
+      "name": "430x932 /tools/merge-pdf no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 430px / viewport 430px",
+      "viewport": "430x932",
+      "route": "/tools/merge-pdf"
+    },
+    {
+      "name": "430x932 /development/projects no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 430px / viewport 430px",
+      "viewport": "430x932",
+      "route": "/development/projects"
+    },
+    {
+      "name": "430x932 /development/dashboard no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 430px / viewport 430px",
+      "viewport": "430x932",
+      "route": "/development/dashboard"
+    },
+    {
+      "name": "430x932 mobile navigation available",
+      "status": "pass",
+      "detail": "drawer opens without horizontal overflow",
+      "viewport": "430x932"
+    },
+    {
+      "name": "430x932 no console errors",
+      "status": "pass",
+      "detail": "no page errors or console errors",
+      "viewport": "430x932"
+    },
+    {
+      "name": "768x1024 / no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 768px / viewport 768px",
+      "viewport": "768x1024",
+      "route": "/"
+    },
+    {
+      "name": "768x1024 /tools no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 768px / viewport 768px",
+      "viewport": "768x1024",
+      "route": "/tools"
+    },
+    {
+      "name": "768x1024 /studios no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 768px / viewport 768px",
+      "viewport": "768x1024",
+      "route": "/studios"
+    },
+    {
+      "name": "768x1024 /tools/merge-pdf no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 768px / viewport 768px",
+      "viewport": "768x1024",
+      "route": "/tools/merge-pdf"
+    },
+    {
+      "name": "768x1024 /development/projects no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 768px / viewport 768px",
+      "viewport": "768x1024",
+      "route": "/development/projects"
+    },
+    {
+      "name": "768x1024 /development/dashboard no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 768px / viewport 768px",
+      "viewport": "768x1024",
+      "route": "/development/dashboard"
+    },
+    {
+      "name": "768x1024 mobile navigation available",
+      "status": "pass",
+      "detail": "drawer opens without horizontal overflow",
+      "viewport": "768x1024"
+    },
+    {
+      "name": "768x1024 no console errors",
+      "status": "pass",
+      "detail": "no page errors or console errors",
+      "viewport": "768x1024"
+    },
+    {
+      "name": "1024x768 / no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1024px / viewport 1024px",
+      "viewport": "1024x768",
+      "route": "/"
+    },
+    {
+      "name": "1024x768 /tools no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1024px / viewport 1024px",
+      "viewport": "1024x768",
+      "route": "/tools"
+    },
+    {
+      "name": "1024x768 /studios no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1024px / viewport 1024px",
+      "viewport": "1024x768",
+      "route": "/studios"
+    },
+    {
+      "name": "1024x768 /tools/merge-pdf no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1024px / viewport 1024px",
+      "viewport": "1024x768",
+      "route": "/tools/merge-pdf"
+    },
+    {
+      "name": "1024x768 /development/projects no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1024px / viewport 1024px",
+      "viewport": "1024x768",
+      "route": "/development/projects"
+    },
+    {
+      "name": "1024x768 /development/dashboard no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1024px / viewport 1024px",
+      "viewport": "1024x768",
+      "route": "/development/dashboard"
+    },
+    {
+      "name": "1024x768 desktop sidebar available",
+      "status": "pass",
+      "detail": "sidebar is visible at desktop width",
+      "viewport": "1024x768"
+    },
+    {
+      "name": "1024x768 no console errors",
+      "status": "pass",
+      "detail": "no page errors or console errors",
+      "viewport": "1024x768"
+    },
+    {
+      "name": "1280x800 / no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1280px / viewport 1280px",
+      "viewport": "1280x800",
+      "route": "/"
+    },
+    {
+      "name": "1280x800 /tools no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1280px / viewport 1280px",
+      "viewport": "1280x800",
+      "route": "/tools"
+    },
+    {
+      "name": "1280x800 /studios no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1280px / viewport 1280px",
+      "viewport": "1280x800",
+      "route": "/studios"
+    },
+    {
+      "name": "1280x800 /tools/merge-pdf no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1280px / viewport 1280px",
+      "viewport": "1280x800",
+      "route": "/tools/merge-pdf"
+    },
+    {
+      "name": "1280x800 /development/projects no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1280px / viewport 1280px",
+      "viewport": "1280x800",
+      "route": "/development/projects"
+    },
+    {
+      "name": "1280x800 /development/dashboard no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1280px / viewport 1280px",
+      "viewport": "1280x800",
+      "route": "/development/dashboard"
+    },
+    {
+      "name": "1280x800 desktop sidebar available",
+      "status": "pass",
+      "detail": "sidebar is visible at desktop width",
+      "viewport": "1280x800"
+    },
+    {
+      "name": "1280x800 no console errors",
+      "status": "pass",
+      "detail": "no page errors or console errors",
+      "viewport": "1280x800"
+    },
+    {
+      "name": "1440x900 / no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1440px / viewport 1440px",
+      "viewport": "1440x900",
+      "route": "/"
+    },
+    {
+      "name": "1440x900 /tools no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1440px / viewport 1440px",
+      "viewport": "1440x900",
+      "route": "/tools"
+    },
+    {
+      "name": "1440x900 /studios no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1440px / viewport 1440px",
+      "viewport": "1440x900",
+      "route": "/studios"
+    },
+    {
+      "name": "1440x900 /tools/merge-pdf no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1440px / viewport 1440px",
+      "viewport": "1440x900",
+      "route": "/tools/merge-pdf"
+    },
+    {
+      "name": "1440x900 /development/projects no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1440px / viewport 1440px",
+      "viewport": "1440x900",
+      "route": "/development/projects"
+    },
+    {
+      "name": "1440x900 /development/dashboard no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1440px / viewport 1440px",
+      "viewport": "1440x900",
+      "route": "/development/dashboard"
+    },
+    {
+      "name": "1440x900 desktop sidebar available",
+      "status": "pass",
+      "detail": "sidebar is visible at desktop width",
+      "viewport": "1440x900"
+    },
+    {
+      "name": "1440x900 no console errors",
+      "status": "pass",
+      "detail": "no page errors or console errors",
+      "viewport": "1440x900"
+    },
+    {
+      "name": "1920x1080 / no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1920px / viewport 1920px",
+      "viewport": "1920x1080",
+      "route": "/"
+    },
+    {
+      "name": "1920x1080 /tools no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1920px / viewport 1920px",
+      "viewport": "1920x1080",
+      "route": "/tools"
+    },
+    {
+      "name": "1920x1080 /studios no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1920px / viewport 1920px",
+      "viewport": "1920x1080",
+      "route": "/studios"
+    },
+    {
+      "name": "1920x1080 /tools/merge-pdf no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1920px / viewport 1920px",
+      "viewport": "1920x1080",
+      "route": "/tools/merge-pdf"
+    },
+    {
+      "name": "1920x1080 /development/projects no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1920px / viewport 1920px",
+      "viewport": "1920x1080",
+      "route": "/development/projects"
+    },
+    {
+      "name": "1920x1080 /development/dashboard no horizontal overflow",
+      "status": "pass",
+      "detail": "scrollWidth 1920px / viewport 1920px",
+      "viewport": "1920x1080",
+      "route": "/development/dashboard"
+    },
+    {
+      "name": "1920x1080 desktop sidebar available",
+      "status": "pass",
+      "detail": "sidebar is visible at desktop width",
+      "viewport": "1920x1080"
+    },
+    {
+      "name": "1920x1080 no console errors",
+      "status": "pass",
+      "detail": "no page errors or console errors",
+      "viewport": "1920x1080"
+    },
+    {
+      "name": "43-tool directory preserved",
+      "status": "pass",
+      "detail": "43 tool links rendered"
+    },
+    {
+      "name": "15 studios preserved",
+      "status": "pass",
+      "detail": "15 studio links rendered"
+    },
+    {
+      "name": "overview shows product baseline",
+      "status": "pass",
+      "detail": "43 tools and 15 studios are visible"
+    },
+    {
+      "name": "global tool search",
+      "status": "pass",
+      "detail": "found Merge PDF"
+    },
+    {
+      "name": "development dashboard lists 9 processes",
+      "status": "pass",
+      "detail": "9 rows, launcher active"
+    },
+    {
+      "name": "all development processes report running",
+      "status": "pass",
+      "detail": "9/9 running"
+    },
+    {
+      "name": "Acquired projects page loads",
+      "status": "pass",
+      "detail": "heading: Acquired projects"
+    },
+    {
+      "name": "Repository inventory page loads",
+      "status": "pass",
+      "detail": "heading: Repository inventory"
+    },
+    {
+      "name": "License audit page loads",
+      "status": "pass",
+      "detail": "heading: License audit"
+    },
+    {
+      "name": "Build status page loads",
+      "status": "pass",
+      "detail": "heading: Build status"
+    },
+    {
+      "name": "light theme applies",
+      "status": "pass",
+      "detail": "html.dark=false, bg=rgb(255, 255, 255)",
+      "theme": "light"
+    },
+    {
+      "name": "dark theme applies",
+      "status": "pass",
+      "detail": "html.dark=true, bg=rgb(8, 8, 10)",
+      "theme": "dark"
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "date": "2026-12-09T09:42:14.859Z",
+  "base": "http://127.0.0.1:5178",
+  "total": 64,
+  "passed": 64,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Route fill-pdf-form",
+      "status": "pass",
+      "detail": "Fill PDF Forms; console errors=0"
+    },
+    {
+      "name": "Route create-pdf-form",
+      "status": "pass",
+      "detail": "Create PDF Forms; console errors=0"
+    },
+    {
+      "name": "Route edit-pdf-form",
+      "status": "pass",
+      "detail": "Edit PDF Forms; console errors=0"
+    },
+    {
+      "name": "Fill detects all six fields",
+      "status": "pass",
+      "detail": "fullName/email/agree/plan/country/comments = true, true, true, true, true, true"
+    },
+    {
+      "name": "Fill initial values",
+      "status": "pass",
+      "detail": "{\"fullName\":\"Alice Example\",\"plan\":\"Basic\",\"country\":\"India\"}"
+    },
+    {
+      "name": "Fill output structure",
+      "status": "pass",
+      "detail": "2 pages, 6 fields, 8 widgets, 0 dangling annots"
+    },
+    {
+      "name": "Fill values persist after reopening",
+      "status": "pass",
+      "detail": "{\"fullName\":\"Bob Example\",\"email\":\"bob@example.com\",\"agree\":true,\"plan\":\"Pro\",\"country\":\"Germany\",\"comments\":\"Line one\\nLine two\"}"
+    },
+    {
+      "name": "Fill keeps fields editable",
+      "status": "pass",
+      "detail": "AcroForm widgets remain; no flattening"
+    },
+    {
+      "name": "Fill preserves page content",
+      "status": "pass",
+      "detail": "APOS P1.3 Forms Fixture\nFull name\nEmail\nI agree\n..."
+    },
+    {
+      "name": "Fill source untouched",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Fill no external requests",
+      "status": "pass",
+      "detail": "no external origins"
+    },
+    {
+      "name": "Fill console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Fill required-field validation",
+      "status": "pass",
+      "detail": "save disabled while fullName is empty"
+    },
+    {
+      "name": "Fill multi-page field filter",
+      "status": "pass",
+      "detail": "comments visible=true, fullName hidden=true"
+    },
+    {
+      "name": "Fill validation no download",
+      "status": "pass",
+      "detail": "no output generated during validation-only flow"
+    },
+    {
+      "name": "Fill validation console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Fill no-form handling",
+      "status": "pass",
+      "detail": "fake fields=0, save disabled=true"
+    },
+    {
+      "name": "Fill no-form console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Fill XFA handling",
+      "status": "pass",
+      "detail": "XFA warning shown; save disabled=true"
+    },
+    {
+      "name": "Fill XFA console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Fill reports unsupported fields",
+      "status": "pass",
+      "detail": "Preserved but unsupported interests, resetButton. These fields are not edited or removed."
+    },
+    {
+      "name": "Fill preserves unsupported fields",
+      "status": "pass",
+      "detail": "3 fields; interests=option-list, resetButton=button"
+    },
+    {
+      "name": "Fill unsupported console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Fill encrypted PDF rejected",
+      "status": "pass",
+      "detail": "password/encryption guidance shown; no output"
+    },
+    {
+      "name": "Fill encrypted console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Fill malformed PDF rejected",
+      "status": "pass",
+      "detail": "invalid-PDF guidance shown; no output"
+    },
+    {
+      "name": "Fill malformed console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Fill mobile layout",
+      "status": "pass",
+      "detail": "overflow=0px; 0 console errors"
+    },
+    {
+      "name": "Create validates four field drafts",
+      "status": "pass",
+      "detail": "text, checkbox, radio and dropdown drafts ready"
+    },
+    {
+      "name": "Create writes real AcroForm fields",
+      "status": "pass",
+      "detail": "1 page, 4 fields, 6 widgets, 0 dangling annots"
+    },
+    {
+      "name": "Create field types and defaults",
+      "status": "pass",
+      "detail": "{\"customer\":\"Dana Example\",\"consent\":true,\"tier\":\"Pro\",\"country\":\"India\"}"
+    },
+    {
+      "name": "Create no external requests",
+      "status": "pass",
+      "detail": "no external origins"
+    },
+    {
+      "name": "Create blank console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Create on existing PDF preserves content",
+      "status": "pass",
+      "detail": "1 page, 1 field, text preserved=true"
+    },
+    {
+      "name": "Create existing PDF console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Create duplicate-name validation",
+      "status": "pass",
+      "detail": "duplicate name blocks creation"
+    },
+    {
+      "name": "Create page-bounds validation",
+      "status": "pass",
+      "detail": "out-of-bounds field blocks creation"
+    },
+    {
+      "name": "Create dotted-name validation and recovery",
+      "status": "pass",
+      "detail": "dotted name rejected; flat name re-enables creation"
+    },
+    {
+      "name": "Create validation console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Create XFA blocked",
+      "status": "pass",
+      "detail": "XFA warning shown; create disabled=true"
+    },
+    {
+      "name": "Create XFA console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Create mobile layout",
+      "status": "pass",
+      "detail": "overflow=0px; 0 console errors"
+    },
+    {
+      "name": "Edit initial radio/dropdown values",
+      "status": "pass",
+      "detail": "plan=Basic, country=India"
+    },
+    {
+      "name": "Edit supports rename, value, properties and removal",
+      "status": "pass",
+      "detail": "pending edits are valid"
+    },
+    {
+      "name": "Edit output structure",
+      "status": "pass",
+      "detail": "2 pages, 5 fields, 0 dangling annots; fullName/comments removed"
+    },
+    {
+      "name": "Edit rename, value and flags persist",
+      "status": "pass",
+      "detail": "{\"value\":\"Carol Example\",\"required\":false,\"readOnly\":true}"
+    },
+    {
+      "name": "Edit preserves other field values",
+      "status": "pass",
+      "detail": "plan/country/email preserved"
+    },
+    {
+      "name": "Edit preserves page content",
+      "status": "pass",
+      "detail": "APOS P1.3 Forms Fixture\nFull name\nEmail\nI agree\n..."
+    },
+    {
+      "name": "Edit source untouched",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Edit console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Edit duplicate rename validation",
+      "status": "pass",
+      "detail": "duplicate rename blocked; unique rename recovers"
+    },
+    {
+      "name": "Edit validation console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Edit reports unsupported fields",
+      "status": "pass",
+      "detail": "Preserved but unsupported interests (option-list), resetButton (button). These fields are carried through without modification and are not i"
+    },
+    {
+      "name": "Edit preserves unsupported fields",
+      "status": "pass",
+      "detail": "3 fields; interests/resetButton preserved"
+    },
+    {
+      "name": "Edit unsupported console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Edit no-form handling",
+      "status": "pass",
+      "detail": "no fake fields; save disabled=true"
+    },
+    {
+      "name": "Edit no-form console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Edit XFA blocked",
+      "status": "pass",
+      "detail": "XFA warning shown; save disabled=true"
+    },
+    {
+      "name": "Edit XFA console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Edit multi-page field filter",
+      "status": "pass",
+      "detail": "comments visible=true, fullName hidden=true"
+    },
+    {
+      "name": "Edit multi-page console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Edit mobile layout",
+      "status": "pass",
+      "detail": "overflow=0px; 0 console errors"
+    },
+    {
+      "name": "Network privacy",
+      "status": "pass",
+      "detail": "no external origins across all form workflows"
+    },
+    {
+      "name": "Console error sweep",
+      "status": "pass",
+      "detail": "no application console errors"
+    }
+  ]
+}

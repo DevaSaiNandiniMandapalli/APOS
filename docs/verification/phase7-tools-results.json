@@ -1,0 +1,703 @@
+{
+  "date": "2026-12-09T10:54:25.498Z",
+  "browser": "msedge",
+  "passed": 139,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Image Converter preserves PNG alpha and dimensions",
+      "status": "pass",
+      "detail": "PNG RGBA 420x240 alpha=0,160"
+    },
+    {
+      "name": "Image Converter source unchanged",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Image Converter is browser-local",
+      "status": "pass",
+      "detail": "no document upload endpoint contacted"
+    },
+    {
+      "name": "Image Converter has no external requests",
+      "status": "pass",
+      "detail": "0 external request(s)"
+    },
+    {
+      "name": "Image Converter has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "Image Converter rejects renamed input",
+      "status": "pass",
+      "detail": "PNG bytes named .jpg were rejected by signature validation"
+    },
+    {
+      "name": "Image Converter rejects oversized dimensions",
+      "status": "pass",
+      "detail": "7000×20 image rejected before processing"
+    },
+    {
+      "name": "Image Converter batch produces a ZIP",
+      "status": "pass",
+      "detail": "2 PNG entries: phase7-alpha-converted.png, phase7-photo-converted.png"
+    },
+    {
+      "name": "Image Converter batch entry is a valid image",
+      "status": "pass",
+      "detail": "PNG 420x240"
+    },
+    {
+      "name": "Image Converter accepts GIF and BMP input",
+      "status": "pass",
+      "detail": "PNG 180x120, PNG 180x120"
+    },
+    {
+      "name": "Image Compressor produces a smaller JPEG at the requested scale",
+      "status": "pass",
+      "detail": "JPEG 450x300 20007 bytes from 1272237 bytes"
+    },
+    {
+      "name": "Image Compressor reports actual size outcome",
+      "status": "pass",
+      "detail": "summary exposes measured bytes"
+    },
+    {
+      "name": "Image Compressor is browser-local",
+      "status": "pass",
+      "detail": "no document upload endpoint contacted"
+    },
+    {
+      "name": "Image Compressor has no external requests",
+      "status": "pass",
+      "detail": "0 external request(s)"
+    },
+    {
+      "name": "Image Compressor has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "Image Resize applies EXIF orientation",
+      "status": "pass",
+      "detail": "oriented 100×200 source resized with aspect lock to 30×60"
+    },
+    {
+      "name": "Image Resize supports percentage mode and WebP output",
+      "status": "pass",
+      "detail": "WEBP 450×300"
+    },
+    {
+      "name": "Image Resize is browser-local",
+      "status": "pass",
+      "detail": "no document upload endpoint contacted"
+    },
+    {
+      "name": "Image Resize has no external requests",
+      "status": "pass",
+      "detail": "0 external request(s)"
+    },
+    {
+      "name": "Image Resize has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "Extract Text downloads readable PDF text",
+      "status": "pass",
+      "detail": "988 characters extracted"
+    },
+    {
+      "name": "Extract Text preserves page markers and page count",
+      "status": "pass",
+      "detail": "three page markers present"
+    },
+    {
+      "name": "Extract Text source unchanged",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Extract Text is browser-local",
+      "status": "pass",
+      "detail": "no document upload endpoint contacted"
+    },
+    {
+      "name": "Extract Text has no external requests",
+      "status": "pass",
+      "detail": "0 external request(s)"
+    },
+    {
+      "name": "Extract Text has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "Extract Text rejects encrypted PDFs",
+      "status": "pass",
+      "detail": "encrypted PDF asks the user to unlock first; no text is fabricated"
+    },
+    {
+      "name": "Word to PDF renders headings, paragraphs, tables and appendix",
+      "status": "pass",
+      "detail": "2 pages; content checks passed"
+    },
+    {
+      "name": "Word to PDF source unchanged",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Word to PDF uses the local APOS service",
+      "status": "pass",
+      "detail": "single local conversion endpoint contacted"
+    },
+    {
+      "name": "Word to PDF has no external requests",
+      "status": "pass",
+      "detail": "0 external request(s)"
+    },
+    {
+      "name": "Word to PDF has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "Excel to PDF renders both sheets and formula text",
+      "status": "pass",
+      "detail": "2 pages; sheet and formula checks passed"
+    },
+    {
+      "name": "Excel to PDF reports no formula recalculation",
+      "status": "pass",
+      "detail": "formula limitation visible"
+    },
+    {
+      "name": "Excel to PDF source unchanged",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Excel to PDF uses the local APOS service",
+      "status": "pass",
+      "detail": "single local conversion endpoint contacted"
+    },
+    {
+      "name": "Excel to PDF has no external requests",
+      "status": "pass",
+      "detail": "0 external request(s)"
+    },
+    {
+      "name": "Excel to PDF has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "CSV to PDF parses quotes and embedded newlines",
+      "status": "pass",
+      "detail": "quoted fields and formula-like text rendered literally"
+    },
+    {
+      "name": "CSV to PDF repeats the header",
+      "status": "pass",
+      "detail": "header values present"
+    },
+    {
+      "name": "CSV to PDF source unchanged",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "CSV to PDF is browser-local",
+      "status": "pass",
+      "detail": "no document upload endpoint contacted"
+    },
+    {
+      "name": "CSV to PDF has no external requests",
+      "status": "pass",
+      "detail": "0 external request(s)"
+    },
+    {
+      "name": "CSV to PDF has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "CSV to PDF paginates long tables and repeats the header",
+      "status": "pass",
+      "detail": "7 pages, 4 header occurrences"
+    },
+    {
+      "name": "PowerPoint to PDF preserves slide order and content",
+      "status": "pass",
+      "detail": "2 pages; slide/text/table checks passed"
+    },
+    {
+      "name": "PowerPoint to PDF preserves slide aspect ratio",
+      "status": "pass",
+      "detail": "959.98×540 pt"
+    },
+    {
+      "name": "PowerPoint to PDF source unchanged",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "PowerPoint to PDF uses the local APOS service",
+      "status": "pass",
+      "detail": "single local conversion endpoint contacted"
+    },
+    {
+      "name": "PowerPoint to PDF has no external requests",
+      "status": "pass",
+      "detail": "0 external request(s)"
+    },
+    {
+      "name": "PowerPoint to PDF has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "light theme image-convert",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme image-compress",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme image-resize",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme word-to-pdf",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme extract-text",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme excel-to-pdf",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme csv-to-pdf",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme powerpoint-to-pdf",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "dark theme image-convert",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme image-compress",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme image-resize",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme word-to-pdf",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme extract-text",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme excel-to-pdf",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme csv-to-pdf",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme powerpoint-to-pdf",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "image-convert responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-convert responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-convert responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-convert responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-convert responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-convert responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-convert responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-convert responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-convert responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-compress responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-compress responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-compress responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-compress responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-compress responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-compress responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-compress responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-compress responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-compress responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-resize responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-resize responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-resize responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-resize responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-resize responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-resize responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-resize responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-resize responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "image-resize responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "word-to-pdf responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "word-to-pdf responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "word-to-pdf responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "word-to-pdf responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "word-to-pdf responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "word-to-pdf responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "word-to-pdf responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "word-to-pdf responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "word-to-pdf responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "extract-text responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "extract-text responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "extract-text responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "extract-text responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "extract-text responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "extract-text responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "extract-text responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "extract-text responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "extract-text responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "excel-to-pdf responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "excel-to-pdf responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "excel-to-pdf responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "excel-to-pdf responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "excel-to-pdf responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "excel-to-pdf responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "excel-to-pdf responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "excel-to-pdf responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "excel-to-pdf responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "csv-to-pdf responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "csv-to-pdf responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "csv-to-pdf responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "csv-to-pdf responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "csv-to-pdf responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "csv-to-pdf responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "csv-to-pdf responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "csv-to-pdf responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "csv-to-pdf responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "powerpoint-to-pdf responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "powerpoint-to-pdf responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "powerpoint-to-pdf responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "powerpoint-to-pdf responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "powerpoint-to-pdf responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "powerpoint-to-pdf responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "powerpoint-to-pdf responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "powerpoint-to-pdf responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "powerpoint-to-pdf responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    }
+  ]
+}

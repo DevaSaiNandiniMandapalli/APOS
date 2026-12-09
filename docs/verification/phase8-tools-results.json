@@ -1,0 +1,623 @@
+{
+  "date": "2026-12-09T10:56:36.044Z",
+  "browser": "msedge",
+  "passed": 123,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Summarize Document txt",
+      "status": "pass",
+      "detail": "792 characters; source sentences and labels present"
+    },
+    {
+      "name": "Summarize Document txt source unchanged",
+      "status": "pass",
+      "detail": "SHA-256 unchanged"
+    },
+    {
+      "name": "Summarize Document txt is browser-local",
+      "status": "pass",
+      "detail": "no upload or external request"
+    },
+    {
+      "name": "Summarize Document txt has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "Summarize Document pdf",
+      "status": "pass",
+      "detail": "868 characters; source sentences and labels present"
+    },
+    {
+      "name": "Summarize Document pdf source unchanged",
+      "status": "pass",
+      "detail": "SHA-256 unchanged"
+    },
+    {
+      "name": "Summarize Document pdf is browser-local",
+      "status": "pass",
+      "detail": "no upload or external request"
+    },
+    {
+      "name": "Summarize Document pdf has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "Summarize Document docx",
+      "status": "pass",
+      "detail": "539 characters; source sentences and labels present"
+    },
+    {
+      "name": "Summarize Document docx source unchanged",
+      "status": "pass",
+      "detail": "SHA-256 unchanged"
+    },
+    {
+      "name": "Summarize Document docx is browser-local",
+      "status": "pass",
+      "detail": "no upload or external request"
+    },
+    {
+      "name": "Summarize Document docx has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "Summarize Document rejects oversized text",
+      "status": "pass",
+      "detail": "600,000-character fixture rejected"
+    },
+    {
+      "name": "Summarize Document rejects encrypted PDFs",
+      "status": "pass",
+      "detail": "unlock-first error shown"
+    },
+    {
+      "name": "Batch Convert isolates failures and skips PDFs",
+      "status": "pass",
+      "detail": "3 converted, 1 failed, 1 skipped"
+    },
+    {
+      "name": "Batch Convert retries failed files without discarding successes",
+      "status": "pass",
+      "detail": "successful outputs remain after retry"
+    },
+    {
+      "name": "Batch Convert ZIP contains successful PDFs only",
+      "status": "pass",
+      "detail": "3 PDF entries"
+    },
+    {
+      "name": "Batch Convert source files unchanged",
+      "status": "pass",
+      "detail": "all source SHA-256 values unchanged"
+    },
+    {
+      "name": "Batch Convert has no external requests",
+      "status": "pass",
+      "detail": "0 external request(s)"
+    },
+    {
+      "name": "Batch Convert has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "Batch Convert cancellation restores retryable state",
+      "status": "pass",
+      "detail": "20 pending, 0 processing, convert enabled=true"
+    },
+    {
+      "name": "Batch Convert retries a cancelled queue",
+      "status": "pass",
+      "detail": "20 converted after cancellation and re-run"
+    },
+    {
+      "name": "Batch Convert cancellation has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "Workflow Builder executes ordered PDF steps",
+      "status": "pass",
+      "detail": "pages=2 rotation=90 crop=571.28/595.28"
+    },
+    {
+      "name": "Workflow Builder source unchanged",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Workflow Builder is browser-local",
+      "status": "pass",
+      "detail": "no upload or external request"
+    },
+    {
+      "name": "Workflow Builder has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "Verify & Compare creates a 3-page report",
+      "status": "pass",
+      "detail": "3 report pages; changed page stated"
+    },
+    {
+      "name": "Verify & Compare highlights changed pixels",
+      "status": "pass",
+      "detail": "page 2 has a nonzero changed percentage"
+    },
+    {
+      "name": "Verify & Compare source unchanged",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Verify & Compare is browser-local",
+      "status": "pass",
+      "detail": "no upload or external request"
+    },
+    {
+      "name": "Verify & Compare has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "PDF to JSON exports a versioned schema",
+      "status": "pass",
+      "detail": "schema v1, 3 pages"
+    },
+    {
+      "name": "PDF to JSON includes positioned text items",
+      "status": "pass",
+      "detail": "36 items on page 1"
+    },
+    {
+      "name": "PDF to JSON source unchanged",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "PDF to JSON is browser-local",
+      "status": "pass",
+      "detail": "no upload or external request"
+    },
+    {
+      "name": "PDF to JSON has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "PDF Inspector reports forms and structure",
+      "status": "pass",
+      "detail": "pages=1 forms=2"
+    },
+    {
+      "name": "PDF Inspector does not return document text",
+      "status": "pass",
+      "detail": "no fixture text in response"
+    },
+    {
+      "name": "PDF Inspector source unchanged",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "PDF Inspector uses the local service only",
+      "status": "pass",
+      "detail": "local inspection endpoint only"
+    },
+    {
+      "name": "PDF Inspector has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "API Playground performs an allowlisted GET",
+      "status": "pass",
+      "detail": "health endpoint returned status ok"
+    },
+    {
+      "name": "API Playground performs a bounded JSON echo",
+      "status": "pass",
+      "detail": "echo returned the submitted JSON"
+    },
+    {
+      "name": "API Playground rejects invalid JSON",
+      "status": "pass",
+      "detail": "invalid JSON is rejected before transmission"
+    },
+    {
+      "name": "API Playground has no console errors",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "name": "light theme summarize-document",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme batch-convert",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme workflow-builder",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme verify-compare",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme pdf-to-json",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme pdf-inspector",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "light theme api-playground",
+      "status": "pass",
+      "detail": "html.dark=false"
+    },
+    {
+      "name": "dark theme summarize-document",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme batch-convert",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme workflow-builder",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme verify-compare",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme pdf-to-json",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme pdf-inspector",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "dark theme api-playground",
+      "status": "pass",
+      "detail": "html.dark=true"
+    },
+    {
+      "name": "summarize-document responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "summarize-document responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "summarize-document responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "summarize-document responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "summarize-document responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "summarize-document responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "summarize-document responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "summarize-document responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "summarize-document responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "batch-convert responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "batch-convert responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "batch-convert responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "batch-convert responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "batch-convert responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "batch-convert responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "batch-convert responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "batch-convert responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "batch-convert responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "workflow-builder responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "workflow-builder responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "workflow-builder responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "workflow-builder responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "workflow-builder responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "workflow-builder responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "workflow-builder responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "workflow-builder responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "workflow-builder responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "verify-compare responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "verify-compare responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "verify-compare responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "verify-compare responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "verify-compare responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "verify-compare responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "verify-compare responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "verify-compare responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "verify-compare responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "pdf-to-json responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "pdf-to-json responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "pdf-to-json responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "pdf-to-json responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "pdf-to-json responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "pdf-to-json responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "pdf-to-json responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "pdf-to-json responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "pdf-to-json responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "pdf-inspector responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "pdf-inspector responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "pdf-inspector responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "pdf-inspector responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "pdf-inspector responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "pdf-inspector responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "pdf-inspector responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "pdf-inspector responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "pdf-inspector responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "api-playground responsive 360x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; API explorer uses form controls"
+    },
+    {
+      "name": "api-playground responsive 375x812",
+      "status": "pass",
+      "detail": "no horizontal overflow; API explorer uses form controls"
+    },
+    {
+      "name": "api-playground responsive 390x844",
+      "status": "pass",
+      "detail": "no horizontal overflow; API explorer uses form controls"
+    },
+    {
+      "name": "api-playground responsive 430x932",
+      "status": "pass",
+      "detail": "no horizontal overflow; API explorer uses form controls"
+    },
+    {
+      "name": "api-playground responsive 768x1024",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "api-playground responsive 1024x768",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "api-playground responsive 1280x800",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "api-playground responsive 1440x900",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    },
+    {
+      "name": "api-playground responsive 1920x1080",
+      "status": "pass",
+      "detail": "no horizontal overflow; mobile file picker present"
+    }
+  ]
+}

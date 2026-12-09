@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-27T12:51:16.461Z",
+  "base": "http://127.0.0.1:8090",
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Route and availability",
+      "status": "pass",
+      "detail": "PDF to HTML route loads with Available status"
+    },
+    {
+      "name": "Browser-local disclosure",
+      "status": "pass",
+      "detail": "browser-local disclosure visible"
+    },
+    {
+      "name": "Report conversion",
+      "status": "pass",
+      "detail": "3858 bytes; page section present"
+    },
+    {
+      "name": "Semantic structure",
+      "status": "pass",
+      "detail": "heading, table and page section present"
+    },
+    {
+      "name": "Safe output",
+      "status": "pass",
+      "detail": "no active content or unsafe links"
+    },
+    {
+      "name": "UTF-8 output",
+      "status": "pass",
+      "detail": "valid readable UTF-8 content"
+    },
+    {
+      "name": "Source preservation",
+      "status": "pass",
+      "detail": "source SHA-256 unchanged"
+    },
+    {
+      "name": "Network privacy",
+      "status": "pass",
+      "detail": "0 external request(s)"
+    },
+    {
+      "name": "Injection escaping",
+      "status": "pass",
+      "detail": "HTML/script injection escaped or removed"
+    },
+    {
+      "name": "Scanned PDF rejection",
+      "status": "pass",
+      "detail": "No selectable text guidance shown"
+    },
+    {
+      "name": "Encrypted PDF rejection",
+      "status": "pass",
+      "detail": "password-protected error shown"
+    },
+    {
+      "name": "Mobile layout",
+      "status": "pass",
+      "detail": "overflow=0px"
+    }
+  ]
+}

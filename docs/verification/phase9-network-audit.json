@@ -1,0 +1,500 @@
+{
+  "date": "2026-11-25T18:06:37.187Z",
+  "environment": {
+    "browser": "Microsoft Edge (Playwright, headless)",
+    "appOrigin": "http://127.0.0.1:8080",
+    "allowedLocalServices": [
+      "http://127.0.0.1:8000"
+    ]
+  },
+  "scope": {
+    "tools": 51,
+    "routes": 51,
+    "operations": 8,
+    "recordedRequests": 1155
+  },
+  "totals": {
+    "routePassed": 51,
+    "operationPassed": 8,
+    "externalRequests": 0,
+    "staticFindings": 0
+  },
+  "externalRequests": [],
+  "routeFailures": [],
+  "operationFailures": [],
+  "staticFindings": [],
+  "routes": [
+    {
+      "name": "route merge-pdf",
+      "status": "pass",
+      "requests": 17,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route split-pdf",
+      "status": "pass",
+      "requests": 17,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route compress-pdf",
+      "status": "pass",
+      "requests": 19,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route rotate-pdf",
+      "status": "pass",
+      "requests": 17,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route extract-pages",
+      "status": "pass",
+      "requests": 17,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route pdf-to-word",
+      "status": "pass",
+      "requests": 25,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route pdf-to-excel",
+      "status": "pass",
+      "requests": 25,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route pdf-to-powerpoint",
+      "status": "pass",
+      "requests": 25,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route pdf-to-images",
+      "status": "pass",
+      "requests": 24,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route pdf-to-markdown",
+      "status": "pass",
+      "requests": 24,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route images-to-pdf",
+      "status": "pass",
+      "requests": 18,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route office-to-pdf",
+      "status": "pass",
+      "requests": 17,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route edit-pdf-text",
+      "status": "pass",
+      "requests": 22,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route watermark-pdf",
+      "status": "pass",
+      "requests": 28,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route page-numbers",
+      "status": "pass",
+      "requests": 24,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route reorder-pages",
+      "status": "pass",
+      "requests": 22,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route delete-pages",
+      "status": "pass",
+      "requests": 19,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route duplicate-pages",
+      "status": "pass",
+      "requests": 20,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route add-blank-pages",
+      "status": "pass",
+      "requests": 20,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route nup-layout",
+      "status": "pass",
+      "requests": 21,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route crop-pdf",
+      "status": "pass",
+      "requests": 23,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route fill-pdf-form",
+      "status": "pass",
+      "requests": 21,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route create-pdf-form",
+      "status": "pass",
+      "requests": 21,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route edit-pdf-form",
+      "status": "pass",
+      "requests": 21,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route protect-pdf",
+      "status": "pass",
+      "requests": 19,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route unlock-pdf",
+      "status": "pass",
+      "requests": 15,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route sign-pdf",
+      "status": "pass",
+      "requests": 22,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route redact-pdf",
+      "status": "pass",
+      "requests": 20,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route repair-pdf",
+      "status": "pass",
+      "requests": 15,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route optimize-pdf",
+      "status": "pass",
+      "requests": 15,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route flatten-pdf",
+      "status": "pass",
+      "requests": 15,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route image-convert",
+      "status": "pass",
+      "requests": 18,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route image-compress",
+      "status": "pass",
+      "requests": 18,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route image-resize",
+      "status": "pass",
+      "requests": 18,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route ocr-pdf",
+      "status": "pass",
+      "requests": 27,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route word-to-pdf",
+      "status": "pass",
+      "requests": 16,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route markdown-to-pdf",
+      "status": "pass",
+      "requests": 18,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route extract-text",
+      "status": "pass",
+      "requests": 19,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route excel-to-pdf",
+      "status": "pass",
+      "requests": 16,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route csv-to-pdf",
+      "status": "pass",
+      "requests": 17,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route powerpoint-to-pdf",
+      "status": "pass",
+      "requests": 16,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route summarize-document",
+      "status": "pass",
+      "requests": 20,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route batch-convert",
+      "status": "pass",
+      "requests": 22,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route workflow-builder",
+      "status": "pass",
+      "requests": 18,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route pdf-metadata",
+      "status": "pass",
+      "requests": 17,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route verify-compare",
+      "status": "pass",
+      "requests": 19,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route document-passport",
+      "status": "pass",
+      "requests": 15,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route page-counter",
+      "status": "pass",
+      "requests": 17,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route pdf-to-json",
+      "status": "pass",
+      "requests": 16,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route pdf-inspector",
+      "status": "pass",
+      "requests": 12,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    },
+    {
+      "name": "route api-playground",
+      "status": "pass",
+      "requests": 10,
+      "external": [],
+      "localApiDocumentPosts": [],
+      "http": 200
+    }
+  ],
+  "operations": [
+    {
+      "name": "merge-pdf browser-local",
+      "status": "pass",
+      "requests": 3,
+      "external": [],
+      "localApiDocumentPosts": []
+    },
+    {
+      "name": "pdf-to-word local-service",
+      "status": "pass",
+      "requests": 3,
+      "external": [],
+      "localApiDocumentPosts": [
+        "POST /api/convert/pdf-to-word"
+      ]
+    },
+    {
+      "name": "ocr-pdf local Tesseract",
+      "status": "pass",
+      "requests": 6,
+      "external": [],
+      "localApiDocumentPosts": []
+    },
+    {
+      "name": "batch-convert hybrid",
+      "status": "pass",
+      "requests": 2,
+      "external": [],
+      "localApiDocumentPosts": [
+        "POST /api/convert/word-to-pdf"
+      ]
+    },
+    {
+      "name": "verify-compare browser-local",
+      "status": "pass",
+      "requests": 2,
+      "external": [],
+      "localApiDocumentPosts": []
+    },
+    {
+      "name": "protect-pdf local-service",
+      "status": "pass",
+      "requests": 2,
+      "external": [],
+      "localApiDocumentPosts": [
+        "POST /api/security/protect"
+      ]
+    },
+    {
+      "name": "summarize-document browser-local",
+      "status": "pass",
+      "requests": 0,
+      "external": [],
+      "localApiDocumentPosts": []
+    },
+    {
+      "name": "api-playground local allowlist",
+      "status": "pass",
+      "requests": 1,
+      "external": [],
+      "localApiDocumentPosts": []
+    }
+  ]
+}

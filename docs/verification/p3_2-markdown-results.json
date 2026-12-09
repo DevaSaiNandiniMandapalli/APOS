@@ -1,0 +1,179 @@
+{
+  "date": "2026-11-25T16:29:01.531Z",
+  "base": "http://127.0.0.1:8080",
+  "environment": {
+    "platform": "win32",
+    "node": "v24.21.0",
+    "browser": "Playwright Chromium/Edge"
+  },
+  "total": 33,
+  "passed": 33,
+  "failed": 0,
+  "results": [
+    {
+      "name": "PDF to Markdown route",
+      "status": "pass",
+      "detail": "PDF to Markdown; console errors=0"
+    },
+    {
+      "name": "Report conversion",
+      "status": "pass",
+      "detail": "562 ms; 1251 bytes; source unchanged=true"
+    },
+    {
+      "name": "Report page markers and structure",
+      "status": "pass",
+      "detail": "markers=3; headings/table/image present"
+    },
+    {
+      "name": "Report independent verification",
+      "status": "pass",
+      "detail": "token recall=1; tables=28"
+    },
+    {
+      "name": "Report preview",
+      "status": "pass",
+      "detail": "safe preview visible"
+    },
+    {
+      "name": "Report console",
+      "status": "pass",
+      "detail": "no errors"
+    },
+    {
+      "name": "Lists",
+      "status": "pass",
+      "detail": "ordered, unordered and nested lists"
+    },
+    {
+      "name": "Lists independent verification",
+      "status": "pass",
+      "detail": "token recall=1"
+    },
+    {
+      "name": "Safe links",
+      "status": "pass",
+      "detail": "https/mailto preserved; unsafe schemes dropped"
+    },
+    {
+      "name": "Injection escaping",
+      "status": "pass",
+      "detail": "HTML escaped; unsafe links not generated"
+    },
+    {
+      "name": "Unicode",
+      "status": "pass",
+      "detail": "accented Latin, Greek, Cyrillic and currency preserved"
+    },
+    {
+      "name": "Unicode independent verification",
+      "status": "pass",
+      "detail": "token recall=1"
+    },
+    {
+      "name": "Simple tables",
+      "status": "pass",
+      "detail": "ruled tables converted; cells preserved"
+    },
+    {
+      "name": "Table independent verification",
+      "status": "pass",
+      "detail": "token recall=1; cells=37"
+    },
+    {
+      "name": "Rotated page",
+      "status": "pass",
+      "detail": "viewport-normalized text and warning"
+    },
+    {
+      "name": "Ambiguous columns warning",
+      "status": "pass",
+      "detail": "three-column-like layout reported instead of false confidence"
+    },
+    {
+      "name": "Empty page placeholder",
+      "status": "pass",
+      "detail": "empty page reported without failing the document"
+    },
+    {
+      "name": "Header/footer preserve and flag",
+      "status": "pass",
+      "detail": "content preserved and warning shown"
+    },
+    {
+      "name": "Scanned PDF rejection",
+      "status": "pass",
+      "detail": "No selectable text"
+    },
+    {
+      "name": "Scanned PDF console",
+      "status": "pass",
+      "detail": "no application console errors"
+    },
+    {
+      "name": "Encrypted PDF rejection",
+      "status": "pass",
+      "detail": "password-protected"
+    },
+    {
+      "name": "Encrypted PDF console",
+      "status": "pass",
+      "detail": "no application console errors"
+    },
+    {
+      "name": "Malformed PDF rejection",
+      "status": "pass",
+      "detail": "could not be read"
+    },
+    {
+      "name": "Malformed PDF console",
+      "status": "pass",
+      "detail": "no application console errors"
+    },
+    {
+      "name": "Page range",
+      "status": "pass",
+      "detail": "single-page selection and visible marker"
+    },
+    {
+      "name": "Cancellation",
+      "status": "pass",
+      "detail": "conversion stopped and reported cancelled"
+    },
+    {
+      "name": "Mobile layout",
+      "status": "pass",
+      "detail": "overflow=0px; 0 console errors"
+    },
+    {
+      "name": "Keyboard focus",
+      "status": "pass",
+      "detail": "focus reached A"
+    },
+    {
+      "name": "3-page performance",
+      "status": "pass",
+      "detail": "498 ms (target <= 2000 ms)"
+    },
+    {
+      "name": "20-page performance",
+      "status": "pass",
+      "detail": "615 ms (target <= 5000 ms)"
+    },
+    {
+      "name": "300-page performance",
+      "status": "pass",
+      "detail": "1625 ms (target <= 30000 ms)"
+    },
+    {
+      "name": "Network privacy",
+      "status": "pass",
+      "detail": "no external origins during conversion or preview"
+    },
+    {
+      "name": "Console error sweep",
+      "status": "pass",
+      "detail": "no application page errors or console errors"
+    }
+  ]
+}

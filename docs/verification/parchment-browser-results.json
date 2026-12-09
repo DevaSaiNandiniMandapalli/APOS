@@ -1,0 +1,117 @@
+{
+  "generatedAt": "2026-11-23T06:19:52.172Z",
+  "browser": "msedge",
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "name": "Parchment libraries load",
+      "status": "pass",
+      "detail": "pdf-lib is available in the page"
+    },
+    {
+      "name": "Parchment Merge",
+      "status": "pass",
+      "detail": "5-page PDF, 2264 bytes"
+    },
+    {
+      "name": "Parchment Split / Extract",
+      "status": "pass",
+      "detail": "2-page PDF, 1345 bytes"
+    },
+    {
+      "name": "Parchment Rotate",
+      "status": "pass",
+      "detail": "PDF downloaded, 1630 bytes"
+    },
+    {
+      "name": "Parchment Password Protect",
+      "status": "pass",
+      "detail": "PDF downloaded, 2687 bytes"
+    },
+    {
+      "name": "Parchment does not successfully contact GoatCounter",
+      "status": "pass",
+      "detail": "4 script request(s) blocked by CSP, 0 successful responses",
+      "analyticsAttempts": [
+        "http://gc.zgo.at/count.js",
+        "http://gc.zgo.at/count.js",
+        "http://gc.zgo.at/count.js",
+        "http://gc.zgo.at/count.js"
+      ],
+      "analyticsFailures": [
+        {
+          "url": "http://gc.zgo.at/count.js",
+          "error": "csp"
+        },
+        {
+          "url": "http://gc.zgo.at/count.js",
+          "error": "csp"
+        },
+        {
+          "url": "http://gc.zgo.at/count.js",
+          "error": "csp"
+        },
+        {
+          "url": "http://gc.zgo.at/count.js",
+          "error": "csp"
+        }
+      ]
+    },
+    {
+      "name": "Parchment external dependencies observed",
+      "status": "pass",
+      "detail": "18 request(s), 9 response(s); CDNs/analytics documented, not vendored",
+      "externalRequests": [
+        "https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js",
+        "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+        "http://gc.zgo.at/count.js",
+        "https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js",
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+        "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+        "http://gc.zgo.at/count.js",
+        "blob:http://127.0.0.1:5175/c3877255-703e-448e-989a-2750e583426b",
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",
+        "https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js",
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+        "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      ],
+      "failedRequests": [
+        {
+          "url": "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+          "error": "csp"
+        },
+        {
+          "url": "http://gc.zgo.at/count.js",
+          "error": "csp"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+          "error": "csp"
+        },
+        {
+          "url": "http://gc.zgo.at/count.js",
+          "error": "csp"
+        },
+        {
+          "url": "blob:http://127.0.0.1:5175/c3877255-703e-448e-989a-2750e583426b",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+          "error": "csp"
+        },
+        {
+          "url": "http://gc.zgo.at/count.js",
+          "error": "csp"
+        }
+      ]
+    }
+  ]
+}

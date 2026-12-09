@@ -1,0 +1,353 @@
+{
+  "date": "2026-11-22T18:39:07.786Z",
+  "environment": {
+    "platform": "win32",
+    "node": "v24.21.0",
+    "browser": "Microsoft Edge (Playwright, headless)",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "tempRoot": "C:\\Users\\devas\\AppData\\Local\\Temp"
+  },
+  "results": [
+    {
+      "id": "batch-convert-20-images",
+      "mode": "browser-local",
+      "status": "pass",
+      "inputBytes": 14440,
+      "outputBytes": 73197,
+      "durationMs": 2971,
+      "peakHeapMb": 24.3,
+      "tempOutputDirsBefore": 4,
+      "tempOutputDirsAfter": 4,
+      "validation": {
+        "ok": true,
+        "zipEntries": 20,
+        "sample": [
+          "phase9-batch-01-image.pdf",
+          "phase9-batch-02-image.pdf",
+          "phase9-batch-03-image.pdf"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "compare-100-page",
+      "mode": "browser-local",
+      "status": "pass",
+      "inputBytes": 121573,
+      "outputBytes": 454364,
+      "durationMs": 35604,
+      "peakHeapMb": 17.2,
+      "tempOutputDirsBefore": 4,
+      "tempOutputDirsAfter": 4,
+      "validation": {
+        "ok": true,
+        "bytes": 454364,
+        "pdfHeader": true
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "pdf-to-json-300-page",
+      "mode": "browser-local",
+      "status": "pass",
+      "inputBytes": 160113,
+      "outputBytes": 182676,
+      "durationMs": 4134,
+      "peakHeapMb": 19.4,
+      "tempOutputDirsBefore": 4,
+      "tempOutputDirsAfter": 4,
+      "validation": {
+        "ok": true,
+        "pages": 300,
+        "bytes": 182676
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "ocr-25-page",
+      "mode": "browser-local",
+      "status": "pass",
+      "inputBytes": 57653,
+      "outputBytes": 5208940,
+      "durationMs": 17238,
+      "peakHeapMb": 19.1,
+      "tempOutputDirsBefore": 4,
+      "tempOutputDirsAfter": 4,
+      "validation": {
+        "ok": true,
+        "bytes": 5208940
+      },
+      "pageErrors": []
+    },
+    {
+      "id": "word-to-pdf-large-docx",
+      "mode": "browser-local",
+      "status": "pass",
+      "inputBytes": 37286,
+      "outputBytes": 46929,
+      "durationMs": 2057,
+      "peakHeapMb": 11.3,
+      "tempOutputDirsBefore": 4,
+      "tempOutputDirsAfter": 4,
+      "validation": null,
+      "pageErrors": []
+    },
+    {
+      "id": "excel-to-pdf-large-xlsx",
+      "mode": "browser-local",
+      "status": "pass",
+      "inputBytes": 43840,
+      "outputBytes": 155491,
+      "durationMs": 6799,
+      "peakHeapMb": 11.2,
+      "tempOutputDirsBefore": 4,
+      "tempOutputDirsAfter": 4,
+      "validation": null,
+      "pageErrors": []
+    },
+    {
+      "id": "powerpoint-to-pdf-large-pptx",
+      "mode": "browser-local",
+      "status": "pass",
+      "inputBytes": 47525,
+      "outputBytes": 33320,
+      "durationMs": 2136,
+      "peakHeapMb": 11.2,
+      "tempOutputDirsBefore": 4,
+      "tempOutputDirsAfter": 4,
+      "validation": null,
+      "pageErrors": []
+    },
+    {
+      "id": "concurrent-api-word-to-pdf-6",
+      "mode": "local-service",
+      "status": "pass",
+      "inputBytes": 229434,
+      "outputBytes": 395154,
+      "durationMs": 5107,
+      "concurrency": 6,
+      "details": [
+        {
+          "request": 1,
+          "status": 200,
+          "durationMs": 371,
+          "outputBytes": 65859,
+          "outputValid": true,
+          "code": null
+        },
+        {
+          "request": 2,
+          "status": 200,
+          "durationMs": 448,
+          "outputBytes": 65859,
+          "outputValid": true,
+          "code": null
+        },
+        {
+          "request": 3,
+          "status": 200,
+          "durationMs": 590,
+          "outputBytes": 65859,
+          "outputValid": true,
+          "code": null
+        },
+        {
+          "request": 4,
+          "status": 200,
+          "durationMs": 655,
+          "outputBytes": 65859,
+          "outputValid": true,
+          "code": null
+        },
+        {
+          "request": 5,
+          "status": 200,
+          "durationMs": 777,
+          "outputBytes": 65859,
+          "outputValid": true,
+          "code": null
+        },
+        {
+          "request": 6,
+          "status": 200,
+          "durationMs": 859,
+          "outputBytes": 65859,
+          "outputValid": true,
+          "code": null
+        }
+      ],
+      "healthLatencies": [
+        {
+          "ms": 154,
+          "status": 200
+        },
+        {
+          "ms": 4,
+          "status": 200
+        },
+        {
+          "ms": 9,
+          "status": 200
+        }
+      ],
+      "apiMemoryMbBefore": 122.8,
+      "apiMemoryMbAfter": 142.4,
+      "tempOutputDirsBefore": 4,
+      "tempOutputDirsAfter": 4
+    },
+    {
+      "id": "source-fixture-integrity",
+      "mode": "filesystem",
+      "status": "pass",
+      "durationMs": 0,
+      "fixtures": 28,
+      "details": [
+        {
+          "file": "phase9-compare-100-a.pdf",
+          "unchanged": true,
+          "sha256": "54258d73da8f3dec953834e840c91e030da19f38b7f52247c19b7372a87bcf3e"
+        },
+        {
+          "file": "phase9-compare-100-b.pdf",
+          "unchanged": true,
+          "sha256": "424fd19d17544e2125c184aaf6de1f8a9025723715154f80d8af7900b005ab18"
+        },
+        {
+          "file": "phase9-json-300.pdf",
+          "unchanged": true,
+          "sha256": "0a382c44eaba6f1927cd13b89898787244c7fbe40d7144e85cc2abcaeafc7b63"
+        },
+        {
+          "file": "phase9-ocr-25.pdf",
+          "unchanged": true,
+          "sha256": "fcdd1de97572642a1b4b709b58eaab4a650c64d8a066b03cfdbee8a881c91062"
+        },
+        {
+          "file": "phase9-large.docx",
+          "unchanged": true,
+          "sha256": "626c615dd679d3efa70d42ca0a4cceb8de97bd11e831b9b4d47f97b79a970353"
+        },
+        {
+          "file": "phase9-large.xlsx",
+          "unchanged": true,
+          "sha256": "ab0ad2b599d8d19928a1b2e7cd9b8c0773c2b75bc70fd1c990aa058a906a8ee5"
+        },
+        {
+          "file": "phase9-large.pptx",
+          "unchanged": true,
+          "sha256": "e6d12dca8728fd743b34eb7b769708b80bac0e2d1f2b66aa060f034dc81d961f"
+        },
+        {
+          "file": "phase7-sample.docx",
+          "unchanged": true,
+          "sha256": "0952265ff990f48f718fb568c2daa31886686048a4a15cc4dbc54b317b45ebff"
+        },
+        {
+          "file": "phase9-batch-01.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-02.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-03.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-04.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-05.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-06.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-07.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-08.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-09.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-10.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-11.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-12.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-13.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-14.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-15.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-16.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-17.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-18.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-19.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        },
+        {
+          "file": "phase9-batch-20.png",
+          "unchanged": true,
+          "sha256": "ceae50373d7a0d92c1ca0fa25f6ffeea86b304a4debacc18818d2f29807ded2b"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "scenarios": 9,
+    "passed": 9,
+    "failed": 0
+  }
+}
