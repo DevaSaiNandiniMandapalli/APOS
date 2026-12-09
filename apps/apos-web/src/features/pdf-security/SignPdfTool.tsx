@@ -414,9 +414,9 @@ export function SignPdfTool() {
               Certificate password
             </h2>
             <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
-              The PFX password and private key are used only in the isolated
-              local service workspace and are cleared from this form after
-              signing. APOS does not persist them.
+              The PFX password and private key are used only inside the isolated
+              APOS service workspace while signing and are cleared from this
+              form afterwards. APOS does not persist them.
             </p>
           </Card>
         </>

@@ -73,7 +73,7 @@ export function useServerConversion() {
       setProgress({
         phase: "preparing",
         percent: 0,
-        message: "Preparing the local service request…",
+        message: "Preparing the conversion request…",
       });
       try {
         const next = await convertOnLocalService(target, file, options, {

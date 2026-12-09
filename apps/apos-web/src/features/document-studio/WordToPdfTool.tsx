@@ -129,7 +129,7 @@ export function WordToPdfTool() {
       mode="local-service"
       limits={
         <>
-          Up to {formatBytes(50 * 1024 * 1024)} per DOCX. The local service
+          Up to {formatBytes(50 * 1024 * 1024)} per DOCX. The APOS conversion service
           isolates the upload, enforces a 120-second timeout and deletes the
           temporary files.
         </>
@@ -188,14 +188,14 @@ export function WordToPdfTool() {
         <ToolStep
           step={1}
           title="Choose a DOCX document"
-          description="The file is opened by python-docx inside the local APOS service; macro-enabled and legacy formats are rejected."
+          description="The file is converted on the APOS conversion service; macro-enabled and legacy formats are rejected."
         >
           <ConversionDropzone
             accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
             onFiles={(files) => void addFile(files)}
             disabled={running}
             title="Drop a DOCX document"
-            hint="DOCX only · local APOS service"
+            hint="DOCX only · online service"
             note="Content-focused renderer, not a layout clone."
             icon="FileType2"
             inputLabel="Choose a DOCX document"
@@ -211,7 +211,7 @@ export function WordToPdfTool() {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[14px] font-medium text-text">{file.name}</p>
                 <p className="mt-0.5 text-[12.5px] text-muted">
-                  {formatBytes(file.size)} · DOCX · local content render
+                  {formatBytes(file.size)} · DOCX · converted online
                 </p>
                 <Badge tone="warning" className="mt-1.5">
                   APOS renderer, not LibreOffice
@@ -264,7 +264,7 @@ export function WordToPdfTool() {
               <div>
                 <p className="text-[14px] font-medium text-text">Render DOCX to PDF</p>
                 <p className="mt-0.5 text-[12.5px] text-muted">
-                  Source unchanged · validated PDF · local service
+                  Source unchanged · validated PDF · online service
                 </p>
               </div>
               <button

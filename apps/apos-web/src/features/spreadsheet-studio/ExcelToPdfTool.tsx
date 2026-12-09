@@ -125,7 +125,7 @@ export function ExcelToPdfTool() {
       mode="local-service"
       limits={
         <>
-          Up to {formatBytes(50 * 1024 * 1024)} per workbook. The local service
+          Up to {formatBytes(50 * 1024 * 1024)} per workbook. The APOS conversion service
           limits processing to 300 seconds and deletes temporary files after the
           single-use download.
         </>
@@ -188,7 +188,7 @@ export function ExcelToPdfTool() {
             onFiles={(files) => void addFile(files)}
             disabled={running}
             title="Drop an XLSX workbook"
-            hint="XLSX only · local APOS service"
+            hint="XLSX only · online service"
             note="No macros are executed. CSV has its own browser-local tool."
             icon="Table2"
             inputLabel="Choose an XLSX workbook"
@@ -235,7 +235,7 @@ export function ExcelToPdfTool() {
               <div>
                 <p className="text-[14px] font-medium text-text">Render XLSX to PDF</p>
                 <p className="mt-0.5 text-[12.5px] text-muted">
-                  Source unchanged · validated PDF · local service
+                  Source unchanged · validated PDF · online service
                 </p>
               </div>
               <button

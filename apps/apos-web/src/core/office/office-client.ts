@@ -72,7 +72,7 @@ export async function renderOfficeOnLocalService(
   if (file.size > CONVERSION_LIMITS.localServiceMaxBytes) {
     throw new ConversionError(
       "file-too-large",
-      `This file is ${(file.size / (1024 * 1024)).toFixed(1)} MB. The local service limit is 50 MB.`,
+      `This file is ${(file.size / (1024 * 1024)).toFixed(1)} MB. The conversion service limit is 50 MB.`,
     );
   }
   const started = performance.now();
@@ -126,8 +126,8 @@ export async function renderOfficeOnLocalService(
       fail(
         new ConversionError(
           "service-unavailable",
-          "The local APOS document service could not be reached.",
-          "Start it with `npm run dev:api`, then retry.",
+          "The APOS conversion service could not be reached.",
+          "Please try again in a few minutes.",
         ),
       );
     xhr.ontimeout = () =>
@@ -174,7 +174,7 @@ export async function renderOfficeOnLocalService(
       onProgress?.({
         phase: "finalizing",
         percent: 88,
-        message: "Downloading the rendered PDF from the local service.",
+        message: "Downloading the rendered PDF from the APOS conversion service…",
       });
       fetch(serviceApiUrl(payload.downloadUrl), { signal, cache: "no-store" })
         .then(async (response) => {
@@ -183,7 +183,7 @@ export async function renderOfficeOnLocalService(
           if (blob.size === 0) {
             throw new ConversionError(
               "output-invalid",
-              "The local service returned an empty output file.",
+              "The conversion service returned an empty output file.",
             );
           }
           const name = safeDownloadName(

@@ -185,7 +185,7 @@ export function FlattenPdfTool() {
         <ToolStep
           step={1}
           title="Choose a PDF with form fields"
-          description="The local service detects AcroForm fields, flattens their current appearance and verifies the output."
+          description="The APOS conversion service detects AcroForm fields, flattens their current appearance and verifies the output."
         >
           <ConversionDropzone
             accept=".pdf,application/pdf"

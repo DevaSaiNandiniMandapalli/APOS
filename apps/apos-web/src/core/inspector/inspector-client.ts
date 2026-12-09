@@ -33,8 +33,8 @@ export async function inspectPdfOnLocalService(
     }
     throw new ConversionError(
       "service-unavailable",
-      "The local APOS inspection service is not running.",
-      "Start it with `npm run dev:api`, then retry.",
+      "The APOS inspection service is not responding.",
+      "Please try again in a few minutes.",
     );
   }
   if (!response.ok) {

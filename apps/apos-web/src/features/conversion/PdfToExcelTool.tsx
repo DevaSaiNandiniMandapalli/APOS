@@ -26,7 +26,6 @@ export function PdfToExcelTool() {
   const [acknowledged, setAcknowledged] = useState(false);
   const {
     capabilities,
-    error: capabilityError,
     loading: capabilityLoading,
     refresh,
   } = useConversionCapabilities();
@@ -80,26 +79,24 @@ export function PdfToExcelTool() {
           />
           <Card>
             <h2 className="text-[14px] font-semibold text-text">
-              Local service status
+              Conversion service status
             </h2>
             {capabilityLoading ? (
               <p className="mt-1.5 text-[12.5px] text-muted">
-                Checking 127.0.0.1:8000…
+                Checking the conversion service…
               </p>
             ) : serviceReady ? (
               <div className="mt-1.5 flex items-center gap-1.5">
-                <Badge tone="success">Connected</Badge>
-                <span className="text-[12px] text-muted">Local only</span>
+                <Badge tone="success">Online</Badge>
               </div>
             ) : (
               <>
                 <div className="mt-1.5">
-                  <Badge tone="danger">Unavailable</Badge>
+                  <Badge tone="warning">Temporarily unavailable</Badge>
                 </div>
                 <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
-                  {capabilityError?.message ??
-                    capability?.reason ??
-                    "Start the local API with `npm run dev:api`."}
+                  The conversion service is not responding right now. Please try
+                  again in a few minutes.
                 </p>
                 <button
                   type="button"
@@ -107,7 +104,7 @@ export function PdfToExcelTool() {
                   className={buttonClasses("secondary", "sm", "mt-2")}
                 >
                   <Icon name="RefreshCw" className="size-3.5" />
-                  Retry connection
+                  Check again
                 </button>
               </>
             )}

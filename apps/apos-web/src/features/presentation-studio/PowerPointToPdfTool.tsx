@@ -125,7 +125,7 @@ export function PowerPointToPdfTool() {
       mode="local-service"
       limits={
         <>
-          Up to {formatBytes(50 * 1024 * 1024)} per deck. The local service
+          Up to {formatBytes(50 * 1024 * 1024)} per deck. The APOS conversion service
           validates the OOXML container, enforces a 120-second timeout and
           provides a single-use download.
         </>
@@ -181,14 +181,14 @@ export function PowerPointToPdfTool() {
         <ToolStep
           step={1}
           title="Choose a PPTX deck"
-          description="The local APOS service parses slide geometry, text, pictures and tables with python-pptx."
+          description="The APOS conversion service parses slide geometry, text, pictures and tables."
         >
           <ConversionDropzone
             accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"
             onFiles={(files) => void addFile(files)}
             disabled={running}
             title="Drop a PPTX presentation"
-            hint="PPTX only · local APOS service"
+            hint="PPTX only · online service"
             note="No animations, media or external links are fetched."
             icon="Presentation"
             inputLabel="Choose a PPTX presentation"
@@ -235,7 +235,7 @@ export function PowerPointToPdfTool() {
               <div>
                 <p className="text-[14px] font-medium text-text">Render PPTX to PDF</p>
                 <p className="mt-0.5 text-[12.5px] text-muted">
-                  Source unchanged · validated PDF · local service
+                  Source unchanged · validated PDF · online service
                 </p>
               </div>
               <button

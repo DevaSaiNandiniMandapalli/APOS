@@ -109,71 +109,51 @@ export function OfficeToPdfTool() {
   return (
     <ToolShell
       title="Office to PDF"
-      description="Convert Word, Excel, PowerPoint and OpenDocument files through a conditional headless LibreOffice adapter."
+      description="Convert Word, Excel, PowerPoint and OpenDocument files to PDF on the APOS online conversion service."
       icon="FileType2"
       status="conditional"
       mode="local-service"
       limits={
         <>
-          Requires a locally installed LibreOffice and an explicitly enabled
-          adapter. Up to {formatBytes(CONVERSION_LIMITS.localServiceMaxBytes)} per
-          file.
+          Up to {formatBytes(CONVERSION_LIMITS.localServiceMaxBytes)} per file.
+          Files are uploaded over an encrypted connection and deleted right
+          after processing.
         </>
       }
       aside={
-        <>
-          <Card>
-            <h2 className="text-[14px] font-semibold text-text">
-              Why this is conditional
-            </h2>
-            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
-              APOS does not bundle LibreOffice and does not send Office documents
-              to an online converter. The local adapter is disabled until the
-              runtime is installed, reviewed and tested.
+        <Card>
+          <h2 className="text-[14px] font-semibold text-text">
+            Conversion service status
+          </h2>
+          {capabilityLoading ? (
+            <p className="mt-1.5 text-[12.5px] text-muted">
+              Checking the conversion service…
             </p>
-            <p className="mt-2 text-[12px] leading-relaxed text-muted">
-              Activation requires:
-            </p>
-            <ol className="mt-1 list-decimal space-y-1 pl-4 text-[12px] leading-relaxed text-muted">
-              <li>Install LibreOffice locally.</li>
-              <li>Review MPL-2.0 and deployment implications.</li>
-              <li>Set <code className="font-mono">APOS_ENABLE_LIBREOFFICE=1</code>.</li>
-              <li>Pass real DOCX, XLSX and PPTX conversion tests.</li>
-            </ol>
-          </Card>
-          <Card>
-            <h2 className="text-[14px] font-semibold text-text">Engine status</h2>
-            {capabilityLoading ? (
-              <p className="mt-1.5 text-[12.5px] text-muted">
-                Checking the local service…
+          ) : (
+            <>
+              <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                {available ? null : (
+                  <Badge tone="warning">Final checks in progress</Badge>
+                )}
+              </div>
+              <p className="mt-2 text-[12px] leading-relaxed text-muted">
+                {capabilityError?.message ??
+                  office?.reason ??
+                  (available
+                    ? "The conversion service is ready for Office documents."
+                    : "Office-to-PDF conversion is being finalized and is not open yet.")}
               </p>
-            ) : (
-              <>
-                <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                  <Badge tone={available ? "success" : "warning"}>
-                    {available ? "Available" : "Conditional"}
-                  </Badge>
-                  <Badge tone="neutral">
-                    {office?.detected ? "LibreOffice detected" : "Not detected"}
-                  </Badge>
-                </div>
-                <p className="mt-2 text-[12px] leading-relaxed text-muted">
-                  {capabilityError?.message ??
-                    office?.reason ??
-                    "The local service did not report an Office engine."}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => void refresh()}
-                  className={buttonClasses("secondary", "sm", "mt-2")}
-                >
-                  <Icon name="RefreshCw" className="size-3.5" />
-                  Recheck capability
-                </button>
-              </>
-            )}
-          </Card>
-        </>
+              <button
+                type="button"
+                onClick={() => void refresh()}
+                className={buttonClasses("secondary", "sm", "mt-2")}
+              >
+                <Icon name="RefreshCw" className="size-3.5" />
+                Check again
+              </button>
+            </>
+          )}
+        </Card>
       }
     >
       {result ? (
@@ -197,7 +177,7 @@ export function OfficeToPdfTool() {
           <ToolStep
             step={1}
             title="Choose an Office document"
-            description="The file signature is checked locally. The file is uploaded only if the adapter is enabled and you start the conversion."
+            description="The file is uploaded to the APOS conversion service only when you start the conversion, and deleted right after."
           >
             {!file ? (
               <ConversionDropzone
@@ -206,7 +186,7 @@ export function OfficeToPdfTool() {
                 disabled={running}
                 title="Drop an Office document"
                 hint="DOC, DOCX, XLS, XLSX, PPT, PPTX, ODT, ODS or ODP"
-                note="Conditional · local service only · no online converter"
+                note="Final checks in progress — conversion opens shortly"
                 icon="FileType2"
                 inputLabel="Choose an Office document"
               />

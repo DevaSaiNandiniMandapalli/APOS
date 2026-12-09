@@ -370,15 +370,15 @@ export function ToolDetailPage() {
             <h1 className="text-[27px] font-semibold leading-tight text-text sm:text-[31px]">
               {tool.name}
             </h1>
-            <Badge tone={statusTone[tool.status]}>
-              {tool.status === "planned"
-                ? "Planned"
-                : tool.status === "in-development"
-                  ? "In development"
-                  : tool.status === "conditional"
-                    ? "Conditional"
-                    : "Available"}
-            </Badge>
+            {tool.status !== "available" ? (
+              <Badge tone={statusTone[tool.status]}>
+                {tool.status === "planned"
+                  ? "Planned"
+                  : tool.status === "in-development"
+                    ? "In development"
+                    : "Coming soon"}
+              </Badge>
+            ) : null}
           </div>
           <p className="mt-1.5 text-[15px] leading-relaxed text-muted">
             {tool.summary}

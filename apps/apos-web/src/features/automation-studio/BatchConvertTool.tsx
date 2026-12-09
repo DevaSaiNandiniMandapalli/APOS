@@ -398,7 +398,7 @@ export function BatchConvertTool() {
                     <p className="mt-0.5 text-[11.5px] text-faint">
                       {formatBytes(item.size)} · {item.kind.toUpperCase()} ·{" "}
                       {item.mode === "local-service"
-                        ? "local service"
+                        ? "online service"
                         : item.mode === "browser"
                           ? "browser"
                           : "skipped"}

@@ -57,14 +57,14 @@ export function apiError(payload: unknown): ConversionError {
     };
     return new ConversionError(
       record.code ?? "security-failed",
-      record.message ?? "The local APOS security service rejected the request.",
+      record.message ?? "The APOS service rejected the request.",
       undefined,
       Array.isArray(record.warnings) ? record.warnings : [],
     );
   }
   return new ConversionError(
     "security-failed",
-    "The local APOS security service returned an unexpected response.",
+    "The APOS service returned an unexpected response.",
   );
 }
 
@@ -74,7 +74,7 @@ async function readError(response: Response): Promise<ConversionError> {
   } catch {
     return new ConversionError(
       "security-failed",
-      "The local APOS security service rejected the request.",
+      "The APOS service rejected the request.",
       `HTTP ${response.status}`,
     );
   }
@@ -105,7 +105,7 @@ export async function performSecurityOperation(
   if (file.size > CONVERSION_LIMITS.localServiceMaxBytes) {
     throw new ConversionError(
       "file-too-large",
-      `This file is ${(file.size / (1024 * 1024)).toFixed(1)} MB. The local service limit is 50 MB.`,
+      `This file is ${(file.size / (1024 * 1024)).toFixed(1)} MB. The service limit is 50 MB.`,
     );
   }
   if (operation === "sign" && !certificate) {
@@ -169,8 +169,8 @@ export async function performSecurityOperation(
       fail(
         new ConversionError(
           "service-unavailable",
-          "The local APOS security service could not be reached.",
-          "Start it with `npm run dev:api`, then retry.",
+          "The APOS service could not be reached.",
+          "Please try again in a few minutes.",
         ),
       );
     xhr.ontimeout = () =>
@@ -195,7 +195,7 @@ export async function performSecurityOperation(
           fail(
             new ConversionError(
               "security-failed",
-              "The local APOS security service rejected the request.",
+              "The APOS service rejected the request.",
               `HTTP ${xhr.status}`,
             ),
           );
@@ -209,7 +209,7 @@ export async function performSecurityOperation(
         fail(
           new ConversionError(
             "security-failed",
-            "The local APOS security service returned unreadable data.",
+            "The APOS service returned unreadable data.",
           ),
         );
         return;
@@ -218,7 +218,7 @@ export async function performSecurityOperation(
       onProgress?.({
         phase: "finalizing",
         percent: 88,
-        message: "Downloading the processed file from the local service.",
+        message: "Downloading the processed file from the APOS service…",
       });
 
       fetch(serviceApiUrl(payload.downloadUrl), { signal, cache: "no-store" })
@@ -228,7 +228,7 @@ export async function performSecurityOperation(
           if (blob.size === 0) {
             throw new ConversionError(
               "output-invalid",
-              "The local service returned an empty output file.",
+              "The service returned an empty output file.",
             );
           }
           const name = safeDownloadName(
@@ -297,8 +297,8 @@ export async function inspectCertificate(
     }
     throw new ConversionError(
       "service-unavailable",
-      "The local APOS security service is not running.",
-      "Start it with `npm run dev:api`, then retry.",
+      "The APOS service is not responding.",
+      "Please try again in a few minutes.",
     );
   }
   if (!response.ok) throw await readError(response);
@@ -326,8 +326,8 @@ export async function verifyPdfSignatures(
     }
     throw new ConversionError(
       "service-unavailable",
-      "The local APOS security service is not running.",
-      "Start it with `npm run dev:api`, then retry.",
+      "The APOS service is not responding.",
+      "Please try again in a few minutes.",
     );
   }
   if (!response.ok) throw await readError(response);

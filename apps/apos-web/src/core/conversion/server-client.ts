@@ -85,14 +85,14 @@ export async function fetchConversionCapabilities(
     }
     throw new ConversionError(
       "service-unavailable",
-      "The local APOS conversion service is not running.",
-      "Start it with `npm run dev:api`, then reopen this tool.",
+      "The APOS conversion service is not responding.",
+      "Please try again in a few minutes.",
     );
   }
   if (!response.ok) {
     throw new ConversionError(
       "service-unavailable",
-      "The local APOS conversion service did not return its capabilities.",
+      "The APOS conversion service did not return its capabilities.",
       `HTTP ${response.status}`,
     );
   }
@@ -124,7 +124,7 @@ export async function convertOnLocalService(
   if (file.size > CONVERSION_LIMITS.localServiceMaxBytes) {
     throw new ConversionError(
       "file-too-large",
-      `This file is ${(file.size / (1024 * 1024)).toFixed(1)} MB. The local service limit is 50 MB.`,
+      `This file is ${(file.size / (1024 * 1024)).toFixed(1)} MB. The conversion service limit is 50 MB.`,
     );
   }
 
@@ -181,15 +181,15 @@ export async function convertOnLocalService(
       fail(
         new ConversionError(
           "service-unavailable",
-          "The local APOS conversion service could not be reached.",
-          "Confirm that the service is running on 127.0.0.1:8000.",
+          "The APOS conversion service could not be reached.",
+          "Please try again in a few minutes.",
         ),
       );
     xhr.ontimeout = () =>
       fail(
         new ConversionError(
           "conversion-timeout",
-          "The local conversion took too long and was stopped.",
+          "The conversion took too long and was stopped.",
         ),
       );
     xhr.onabort = () =>
@@ -230,7 +230,7 @@ export async function convertOnLocalService(
       onProgress?.({
         phase: "finalizing",
         percent: 88,
-        message: "Downloading the converted file from the local service…",
+        message: "Downloading the converted file from the APOS conversion service…",
       });
 
       fetch(serviceApiUrl(payload.downloadUrl), { signal, cache: "no-store" })
@@ -248,7 +248,7 @@ export async function convertOnLocalService(
           if (blob.size === 0) {
             throw new ConversionError(
               "output-invalid",
-              "The local service returned an empty output file.",
+              "The conversion service returned an empty output file.",
             );
           }
           const name = safeDownloadName(

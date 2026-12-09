@@ -194,7 +194,7 @@ export function Sidebar({
         )}
         {!isCollapsed ? (
           <p className="mt-2 px-1 text-[11px] leading-relaxed text-faint">
-            Local-first. No document leaves this machine.
+            Free · No account · Temporary files are deleted automatically
           </p>
         ) : null}
       </div>

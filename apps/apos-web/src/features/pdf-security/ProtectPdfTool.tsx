@@ -234,7 +234,7 @@ export function ProtectPdfTool() {
             disabled={reading || running}
             title="Drop a PDF to encrypt"
             hint="PDF only · original file is not changed"
-            note="The password is sent only to the local service, never to the internet."
+            note="The password is sent over an encrypted connection to the APOS service and is never stored."
             icon="ShieldCheck"
             inputLabel="Choose a PDF to protect"
           />

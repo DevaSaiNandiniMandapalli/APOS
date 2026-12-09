@@ -55,17 +55,15 @@ export function ToolShell({
             {title}
           </h1>
           <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-faint">
-            <span className="inline-flex items-center gap-1">
-              <span
-                className={cn(
-                  "size-1.5 rounded-full",
-                  status === "available" ? "bg-success" : "bg-warning",
-                )}
-                aria-hidden="true"
-              />
-              {status === "available" ? "Available" : "Conditional"}
-            </span>
-            <span aria-hidden="true">·</span>
+            {status !== "available" ? (
+              <>
+                <span className="inline-flex items-center gap-1">
+                  <span className="size-1.5 rounded-full bg-warning" aria-hidden="true" />
+                  Coming soon
+                </span>
+                <span aria-hidden="true">·</span>
+              </>
+            ) : null}
             <span>{processingLabel}</span>
             <span aria-hidden="true">·</span>
             <span>{shortLimits}</span>

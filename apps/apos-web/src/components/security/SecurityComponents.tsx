@@ -126,7 +126,7 @@ export function SecurityResult({
         <div className="flex items-start gap-2.5">
           <Icon name="Info" className="mt-0.5 size-4 shrink-0 text-muted" />
           <p className="text-[12.5px] leading-relaxed text-muted">
-            The source file was not modified. The local service wrote a new
+            The source file was not modified. The APOS service wrote a new
             output in an isolated temporary workspace and deletes it after the
             single-use download. This is not guaranteed forensic erasure of
             files managed by your operating system or backups.

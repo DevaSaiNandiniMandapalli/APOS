@@ -68,12 +68,12 @@ async function request<T>(path: string, signal?: AbortSignal): Promise<T> {
     });
   } catch {
     throw new ApiUnavailableError(
-      "The local APOS API is not reachable on 127.0.0.1:8000.",
+      "The APOS service is not responding. Please try again in a few minutes.",
     );
   }
   if (!response.ok) {
     throw new ApiUnavailableError(
-      `The local APOS API returned HTTP ${response.status}.`,
+      `The APOS service returned an error (HTTP ${response.status}).`,
     );
   }
   return (await response.json()) as T;
