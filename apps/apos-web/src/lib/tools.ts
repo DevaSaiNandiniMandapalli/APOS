@@ -419,9 +419,9 @@ export const tools: Tool[] = [
     id: "edit-pdf-text",
     name: "Edit PDF Text",
     studioId: "pdf-editor",
-    summary: "Add editable text overlays and style them.",
+    summary: "Click any text to edit it in place, or add new text.",
     description:
-      "Add, move, resize and style new text overlays on a PDF. Existing embedded PDF text is preserved but not replaced in this phase.",
+      "Click text on the page to change or remove it in place, or click empty space to add new text. Existing text is replaced visually with a background-matched cover and redrawn standard-font text.",
     inputFormats: ["PDF"],
     outputFormats: ["PDF"],
     status: "available",

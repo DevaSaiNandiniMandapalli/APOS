@@ -74,6 +74,61 @@ describe("PDF editor processor", () => {
     ).rejects.toMatchObject({ code: "no-overlays" });
   });
 
+  it("allows empty text when a cover rect hides the original text", async () => {
+    const source = await makePdf(1);
+    const result = await addTextOverlays(
+      { name: "source.pdf", bytes: source },
+      [
+        {
+          id: "overlay-remove",
+          pageIndex: 0,
+          x: 20,
+          y: 20,
+          width: 140,
+          height: 18,
+          text: "",
+          font: "helvetica",
+          fontSize: 12,
+          color: "#111111",
+          opacity: 1,
+          rotation: 0,
+          align: "left",
+          bold: false,
+          italic: false,
+          lineHeight: 1.2,
+          cover: "#ffffff",
+        },
+      ],
+    );
+    const output = await open(result.files[0].bytes);
+    expect(output.getPageCount()).toBe(1);
+  });
+
+  it("still rejects empty text without a cover", async () => {
+    await expect(
+      addTextOverlays({ name: "source.pdf", bytes: await makePdf(1) }, [
+        {
+          id: "overlay-empty",
+          pageIndex: 0,
+          x: 20,
+          y: 20,
+          width: 140,
+          height: 18,
+          text: "   ",
+          font: "helvetica",
+          fontSize: 12,
+          color: "#111111",
+          opacity: 1,
+          rotation: 0,
+          align: "left",
+          bold: false,
+          italic: false,
+          lineHeight: 1.2,
+        },
+      ]),
+    ).rejects.toMatchObject({ code: "invalid-options" });
+  });
+
   it("reports unsupported characters instead of corrupting text", async () => {
     await expect(
       addTextOverlays(

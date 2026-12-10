@@ -31,6 +31,14 @@ export interface TextOverlay {
   bold: boolean;
   italic: boolean;
   lineHeight: number;
+  /**
+   * Opaque background colour painted over the overlay rectangle before the
+   * text is drawn. Used by click-to-edit to visually hide the original text
+   * it replaces. When set, empty text is allowed (pure text removal).
+   */
+  cover?: string;
+  /** Stable id of the source text line when the overlay edits existing text. */
+  lineId?: string;
 }
 
 export interface WatermarkTextOptions {

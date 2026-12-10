@@ -22,6 +22,7 @@ import { safeOutputName } from "../files/file-naming";
 import {
   cropBoxFromDisplayInsets,
   displayPointToPdf,
+  displayRectToPdf,
   geometryForPage,
   normalizeRotation,
   pdfTextRotation,
@@ -365,11 +366,36 @@ export async function addTextOverlays(
     const page = pages[pageIndex];
     const geometry = geometryForPage(page);
     for (const overlay of pageOverlays) {
-      if (!overlay.text.trim()) {
+      if (!overlay.text.trim() && !overlay.cover) {
         throw new ProcessingError(
           "invalid-options",
           "An overlay has no text. Delete it or enter text before exporting.",
         );
+      }
+      if (overlay.cover) {
+        // Hide the original text under an opaque, background-matched
+        // rectangle before the replacement text is drawn on top.
+        const rect = displayRectToPdf(
+          {
+            x: overlay.x,
+            y: overlay.y,
+            width: overlay.width,
+            height: overlay.height,
+          },
+          geometry,
+        );
+        page.drawRectangle({
+          x: rect.x,
+          y: rect.y,
+          width: rect.width,
+          height: rect.height,
+          color: parseColor(overlay.cover),
+          opacity: clampOpacity(overlay.opacity),
+        });
+      }
+      if (!overlay.text.trim()) {
+        index += 1;
+        continue;
       }
       const font = await getFont(
         document,

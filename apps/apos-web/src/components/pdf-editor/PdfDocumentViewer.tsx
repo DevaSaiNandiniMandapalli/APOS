@@ -19,6 +19,8 @@ interface PdfDocumentViewerProps {
   fitWidth?: boolean;
   onPageCount?: (pageCount: number) => void;
   onMetrics?: (metrics: PdfViewMetrics) => void;
+  /** Receives the rendered page canvas (for pixel sampling); null on unmount. */
+  onCanvas?: (canvas: HTMLCanvasElement | null) => void;
   renderOverlay?: (metrics: PdfViewMetrics) => ReactNode;
   className?: string;
   ariaLabel?: string;
@@ -31,6 +33,7 @@ export function PdfDocumentViewer({
   fitWidth = false,
   onPageCount,
   onMetrics,
+  onCanvas,
   renderOverlay,
   className,
   ariaLabel = "PDF page preview",
@@ -42,11 +45,15 @@ export function PdfDocumentViewer({
   const [metrics, setMetrics] = useState<PdfViewMetrics | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [error, setError] = useState<string | null>(null);
-  const callbacksRef = useRef({ onPageCount, onMetrics });
+  const callbacksRef = useRef({ onPageCount, onMetrics, onCanvas });
 
   useEffect(() => {
-    callbacksRef.current = { onPageCount, onMetrics };
-  }, [onPageCount, onMetrics]);
+    callbacksRef.current = { onPageCount, onMetrics, onCanvas };
+  }, [onPageCount, onMetrics, onCanvas]);
+
+  useEffect(() => {
+    return () => callbacksRef.current.onCanvas?.(null);
+  }, []);
 
   useEffect(() => {
     const element = containerRef.current;
@@ -128,6 +135,7 @@ export function PdfDocumentViewer({
         };
         setMetrics(nextMetrics);
         callbacksRef.current.onMetrics?.(nextMetrics);
+        callbacksRef.current.onCanvas?.(canvas);
         setStatus("ready");
       } catch (cause) {
         if (cancelled) return;
