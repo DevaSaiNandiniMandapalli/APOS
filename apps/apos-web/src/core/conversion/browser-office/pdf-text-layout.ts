@@ -29,6 +29,8 @@ export interface LayoutItem {
   color?: string;
   /** Target URL when a link annotation covers this item. */
   link?: string;
+  /** True when the item's font is bold (weight >= 600 or bold flag). */
+  bold?: boolean;
 }
 
 /** One styled stretch of a line, as rendered in the Word output. */
@@ -38,6 +40,8 @@ export interface RunSegment {
   link?: string;
   /** Source font size in points, preserved in the Word run. */
   size?: number;
+  /** Bold weight from the source font. */
+  bold?: boolean;
 }
 
 export interface LayoutLine {
@@ -59,6 +63,27 @@ export interface LayoutLine {
   rightText?: string;
   /** Right edge of the line's main text in PDF points. */
   endX: number;
+  /** A horizontal rule (section underline) was drawn just below this line. */
+  ruleAfter?: boolean;
+  /** Line is horizontally centred on the page (title/contact blocks). */
+  centered?: boolean;
+}
+
+/** An embedded raster image placed on a page (top-down point coordinates). */
+export interface PageImage {
+  /** PNG-encoded bytes. */
+  bytes: Uint8Array;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/** A horizontal rule (thin line) detected on a page. */
+export interface PageRule {
+  y: number;
+  x0: number;
+  x1: number;
 }
 
 export interface LayoutPage {
@@ -66,6 +91,10 @@ export interface LayoutPage {
   width: number;
   height: number;
   lines: LayoutLine[];
+  /** Raster images placed on the page, in top-down page coordinates. */
+  images: PageImage[];
+  /** Horizontal rules detected on the page (rendered canvas scan). */
+  rules: PageRule[];
 }
 
 export interface LayoutDocument {
@@ -87,6 +116,8 @@ interface RawItem {
   color?: string;
   /** Target URL when a link annotation covers this item. */
   link?: string;
+  /** True when the item's font is bold. */
+  bold?: boolean;
 }
 
 const ESCAPES: Record<string, string> = {
@@ -110,7 +141,11 @@ export async function extractLayoutDocument(
   onProgress?: (percent: number, message: string) => void,
 ): Promise<LayoutDocument> {
   const buffer = new Uint8Array(await file.arrayBuffer());
-  const document = await getDocument({ data: buffer }).promise;
+  const document = await getDocument({
+    data: buffer,
+    // Keep translated font data available so bold weights can be recovered.
+    fontExtraProperties: true,
+  }).promise;
   const pageCount = Math.min(
     document.numPages,
     CONVERSION_LIMITS.localServiceMaxPages,
@@ -130,8 +165,12 @@ export async function extractLayoutDocument(
     const strItems = content.items.filter(
       (item): item is PdfTextItem => "str" in item,
     );
-    const itemColors = await extractItemColors(page, strItems);
+    const opList = await page.getOperatorList();
+    const fontBold = extractFontBold(opList, page);
+    const itemColors = extractItemColors(opList, strItems);
     const links = await extractLinks(page, viewport.height);
+    const images = await extractImages(page, opList, viewport.height);
+    const rules = await extractRules(page, viewport);
     const raw: RawItem[] = [];
 
     for (let itemIndex = 0; itemIndex < strItems.length; itemIndex += 1) {
@@ -144,6 +183,7 @@ export async function extractLayoutDocument(
       if (item.str.trim().length === 0) continue;
       const color = itemColors[itemIndex];
       const link = itemLink(links, x, x + (item.width ?? 0), y, size);
+      const bold = fontBold.get(item.fontName) === true;
       raw.push({
         x,
         y,
@@ -153,6 +193,7 @@ export async function extractLayoutDocument(
         seq: raw.length,
         ...(color ? { color } : {}),
         ...(link ? { link } : {}),
+        ...(bold ? { bold } : {}),
       });
       totalCharacters += item.str.trim().length;
       const rounded = Math.round(size * 2) / 2;
@@ -160,11 +201,30 @@ export async function extractLayoutDocument(
     }
 
     raw.sort((a, b) => a.y - b.y || a.x - b.x);
+    const lines = clusterLines(dedupeOverlayItems(raw), viewport.width);
+    // Attach each detected rule to the closest line whose text sits just
+    // above it (section underlines hug their heading; glow-effect layers
+    // jitter baselines by a few points, hence the wide window).
+    for (const rule of rules) {
+      let best: LayoutLine | null = null;
+      let bestDistance = Number.POSITIVE_INFINITY;
+      for (const line of lines) {
+        const anchor = line.y + line.size * 0.5;
+        const distance = rule.y - anchor;
+        if (distance >= -9 && distance <= 13 && Math.abs(distance) < Math.abs(bestDistance)) {
+          bestDistance = distance;
+          best = line;
+        }
+      }
+      if (best) best.ruleAfter = true;
+    }
     pages.push({
       pageNumber,
       width: viewport.width,
       height: viewport.height,
-      lines: clusterLines(dedupeOverlayItems(raw), viewport.width),
+      lines,
+      images,
+      rules,
     });
     page.cleanup();
   }
@@ -254,20 +314,12 @@ function itemLink(
  * streams disagree the document keeps default colouring - never wrong
  * colours.
  */
-async function extractItemColors(
-  page: { getOperatorList: () => Promise<{ fnArray: number[]; argsArray: unknown[][] }> },
+function extractItemColors(
+  opList: { fnArray: number[]; argsArray: unknown[][] },
   items: PdfTextItem[],
-): Promise<Array<string | undefined>> {
+): Array<string | undefined> {
   const none = new Array<string | undefined>(items.length).fill(undefined);
-  let opList;
-  try {
-    opList = await page.getOperatorList();
-  } catch {
-    return none;
-  }
-  const opNames: Record<number, string> = {};
-  for (const [name, code] of Object.entries(OPS)) opNames[code as number] = name;
-
+  const opNames = operatorNames();
   const ops: { text: string; color: string }[] = [];
   let fill = "000000";
   for (let i = 0; i < opList.fnArray.length; i += 1) {
@@ -314,12 +366,337 @@ async function extractItemColors(
   return colors;
 }
 
+/** Inverted pdf.js OPS map (numeric op code -> name), computed once. */
+let operatorNameMap: Record<number, string> | null = null;
+function operatorNames(): Record<number, string> {
+  if (!operatorNameMap) {
+    operatorNameMap = {};
+    for (const [name, code] of Object.entries(OPS)) {
+      operatorNameMap[code as number] = name;
+    }
+  }
+  return operatorNameMap;
+}
+
+/**
+ * Map loaded font name -> bold weight. pdf.js keeps the translated font data
+ * in the page's common objects; the embedded font binary's OS/2 fsSelection
+ * flag, usWeightClass and the head table's macStyle bit give the definitive
+ * answer. Fonts that cannot be parsed stay regular - never fake-bold.
+ */
+function extractFontBold(
+  opList: { fnArray: number[]; argsArray: unknown[][] },
+  page: { commonObjs?: { get: (id: string) => unknown } },
+): Map<string, boolean> {
+  const map = new Map<string, boolean>();
+  if (!page.commonObjs) return map;
+  const opNames = operatorNames();
+  for (let i = 0; i < opList.fnArray.length; i += 1) {
+    if (opNames[opList.fnArray[i]] !== "setFont") continue;
+    const id = opList.argsArray[i]?.[0];
+    if (typeof id !== "string" || map.has(id)) continue;
+    let bold = false;
+    try {
+      const font = page.commonObjs.get(id) as { data?: Uint8Array } | undefined;
+      const data = font?.data;
+      if (data && data.length > 12) {
+        bold = fontIsBold(data);
+      }
+    } catch {
+      // Font data unavailable - keep regular.
+    }
+    map.set(id, bold);
+  }
+  return map;
+}
+
+/** Parse an embedded SFNT font binary for a bold weight indication. */
+function fontIsBold(data: Uint8Array): boolean {
+  const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  if (view.getUint32(0) !== 0x00010000 && view.getUint32(0) !== 0x74727565) {
+    return false; // not a plain sfnt (ttcf collections are skipped)
+  }
+  const numTables = view.getUint16(4);
+  let os2Offset = -1;
+  let headOffset = -1;
+  for (let t = 0; t < numTables && t < 64; t += 1) {
+    const off = 12 + t * 16;
+    if (off + 16 > data.length) break;
+    const tag = String.fromCharCode(data[off], data[off + 1], data[off + 2], data[off + 3]);
+    const tableOffset = view.getUint32(off + 8);
+    if (tag === "OS/2") os2Offset = tableOffset;
+    else if (tag === "head") headOffset = tableOffset;
+  }
+  if (os2Offset >= 0 && os2Offset + 64 <= data.length) {
+    const fsSelection = view.getUint16(os2Offset + 62);
+    const weight = view.getUint16(os2Offset + 4);
+    if (fsSelection & 0x20) return true;
+    if (weight >= 600) return true;
+  }
+  if (headOffset >= 0 && headOffset + 46 <= data.length) {
+    // macStyle bit 0 = bold
+    return (view.getUint16(headOffset + 44) & 1) === 1;
+  }
+  return false;
+}
+
 /** Normalise a pdf.js colour argument ("#1f3a93" or 0..1 triple) to hex. */
 function normalizeColorHex(arg: unknown): string | undefined {
   if (typeof arg === "string" && /^#[0-9a-fA-F]{6}$/.test(arg)) {
     return arg.slice(1).toUpperCase();
   }
   return undefined;
+}
+
+interface OpList {
+  fnArray: number[];
+  argsArray: unknown[][];
+}
+
+/** Multiply two 3x2 affine matrices ([a b c d e f]). */
+function mulMatrix(m1: number[], m2: number[]): number[] {
+  return [
+    m1[0] * m2[0] + m1[2] * m2[1],
+    m1[1] * m2[0] + m1[3] * m2[1],
+    m1[0] * m2[2] + m1[2] * m2[3],
+    m1[1] * m2[2] + m1[3] * m2[3],
+    m1[0] * m2[4] + m1[2] * m2[5] + m1[4],
+    m1[1] * m2[4] + m1[3] * m2[5] + m1[5],
+  ];
+}
+
+function isMatrix(value: unknown): value is number[] {
+  return (
+    Array.isArray(value) &&
+    value.length === 6 &&
+    value.every((n) => typeof n === "number" && Number.isFinite(n))
+  );
+}
+
+/**
+ * Extract raster images with their placed rectangles. The operator list is
+ * walked with a full save/restore/transform stack (designer exports repaint
+ * the same image many times in sweeping effect passes - the last paint in
+ * stream order is the rendered state). Bitmaps are pulled from the resolved
+ * image objects and re-encoded as PNG.
+ */
+async function extractImages(
+  page: {
+    objs?: { get: (id: string) => unknown };
+    commonObjs?: { get: (id: string) => unknown };
+  },
+  opList: OpList,
+  pageHeight: number,
+): Promise<PageImage[]> {
+  const opNames = operatorNames();
+  const identity = [1, 0, 0, 1, 0, 0];
+  let ctm = identity;
+  const stack: number[][] = [];
+  const lastPaint = new Map<string, number[]>();
+  for (let i = 0; i < opList.fnArray.length; i += 1) {
+    const name = opNames[opList.fnArray[i]];
+    const args = opList.argsArray[i] ?? [];
+    if (name === "save") {
+      stack.push(ctm);
+    } else if (name === "restore") {
+      ctm = stack.pop() ?? ctm;
+    } else if (name === "transform") {
+      const matrix = args.length === 6 && typeof args[0] === "number" ? args : args[0];
+      if (isMatrix(matrix)) ctm = mulMatrix(ctm, matrix);
+    } else if (name === "paintFormXObjectBegin") {
+      stack.push(ctm);
+      if (isMatrix(args[1])) ctm = mulMatrix(ctm, args[1]);
+    } else if (name === "paintFormXObjectEnd") {
+      ctm = stack.pop() ?? ctm;
+    } else if (name === "paintImageXObject" || name === "paintJpegXObject") {
+      if (typeof args[0] === "string") lastPaint.set(args[0], ctm);
+    }
+  }
+
+  const images: PageImage[] = [];
+  for (const [id, matrix] of lastPaint) {
+    try {
+      const obj = page.objs?.get(id) ?? page.commonObjs?.get(id);
+      if (!obj || typeof obj !== "object") continue;
+      const source = obj as {
+        width?: number;
+        height?: number;
+        bitmap?: ImageBitmap;
+        data?: Uint8Array;
+      };
+      const width = source.width ?? 0;
+      const height = source.height ?? 0;
+      if (width < 8 || height < 8) continue;
+      const bytes = imageToPng(source);
+      if (!bytes) continue;
+      const xs = [
+        matrix[0] * 0 + matrix[2] * 0 + matrix[4],
+        matrix[0] * 1 + matrix[2] * 0 + matrix[4],
+        matrix[0] * 1 + matrix[2] * 1 + matrix[4],
+        matrix[0] * 0 + matrix[2] * 1 + matrix[4],
+      ];
+      const ys = [
+        matrix[1] * 0 + matrix[3] * 0 + matrix[5],
+        matrix[1] * 1 + matrix[3] * 0 + matrix[5],
+        matrix[1] * 1 + matrix[3] * 1 + matrix[5],
+        matrix[1] * 0 + matrix[3] * 1 + matrix[5],
+      ];
+      const x = Math.min(...xs);
+      const placedWidth = Math.max(...xs) - x;
+      const yTop = pageHeight - Math.max(...ys);
+      const placedHeight = Math.max(...ys) - Math.min(...ys);
+      if (placedWidth < 6 || placedHeight < 6) continue;
+      images.push({
+        bytes,
+        x: Math.round(x * 10) / 10,
+        y: Math.round(yTop * 10) / 10,
+        width: Math.round(placedWidth * 10) / 10,
+        height: Math.round(placedHeight * 10) / 10,
+      });
+    } catch {
+      // Skip images that cannot be resolved or re-encoded.
+    }
+  }
+  return images;
+}
+
+/** Re-encode a resolved pdf.js image object (bitmap or raw data) as PNG. */
+function imageToPng(source: {
+  width?: number;
+  height?: number;
+  bitmap?: ImageBitmap;
+  data?: Uint8Array;
+}): Uint8Array | null {
+  const width = source.width ?? 0;
+  const height = source.height ?? 0;
+  if (width <= 0 || height <= 0) return null;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (!context) return null;
+  if (source.bitmap) {
+    context.drawImage(source.bitmap, 0, 0);
+  } else if (source.data && source.data.length >= width * height * 3) {
+    const imageData = context.createImageData(width, height);
+    const rgba = imageData.data;
+    const raw = source.data;
+    if (raw.length >= width * height * 4) {
+      rgba.set(raw.subarray(0, width * height * 4));
+    } else {
+      for (let p = 0; p < width * height; p += 1) {
+        rgba[p * 4] = raw[p * 3];
+        rgba[p * 4 + 1] = raw[p * 3 + 1];
+        rgba[p * 4 + 2] = raw[p * 3 + 2];
+        rgba[p * 4 + 3] = 255;
+      }
+    }
+    context.putImageData(imageData, 0, 0);
+  } else {
+    return null;
+  }
+  const dataUrl = canvas.toDataURL("image/png");
+  const base64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+/**
+ * Detect horizontal rules (section underlines, divider lines) by scanning a
+ * low-resolution render of the page for thin rows of continuous dark pixels
+ * spanning a large part of the content width. This catches rules drawn as
+ * strokes or fills, including ones hidden inside form XObjects that the
+ * operator list does not expose.
+ */
+async function extractRules(
+  page: object,
+  viewport: { width: number; height: number },
+): Promise<PageRule[]> {
+  const renderable = page as {
+    render: (params: {
+      canvasContext: CanvasRenderingContext2D;
+      canvas: HTMLCanvasElement;
+      viewport: unknown;
+    }) => { promise: Promise<unknown> };
+    getViewport: (params: { scale: number }) => { width: number; height: number };
+  };
+  try {
+    const scale = 1.5;
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.ceil(viewport.width * scale);
+    canvas.height = Math.ceil(viewport.height * scale);
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (!context) return [];
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    await renderable.render({
+      canvasContext: context,
+      canvas,
+      viewport: renderable.getViewport({ scale }),
+    }).promise;
+    const data = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    const width = canvas.width;
+    const height = canvas.height;
+    const isDark = (x: number, y: number): boolean => {
+      const offset = (y * width + x) * 4;
+      return (
+        data[offset] < 130 && data[offset + 1] < 130 && data[offset + 2] < 130
+      );
+    };
+
+    const minWidth = Math.max(width * 0.35, 120);
+    const rules: PageRule[] = [];
+    let y = 0;
+    while (y < height) {
+      // Longest dark run in this pixel row.
+      let runStart = -1;
+      let runLength = 0;
+      let bestStart = -1;
+      let bestLength = 0;
+      for (let x = 0; x < width; x += 1) {
+        if (isDark(x, y)) {
+          if (runStart < 0) runStart = x;
+          runLength += 1;
+          if (runLength > bestLength) {
+            bestLength = runLength;
+            bestStart = runStart;
+          }
+        } else {
+          runLength = 0;
+        }
+      }
+      if (bestLength >= minWidth) {
+        const middleX = bestStart + Math.floor(bestLength / 2);
+        let thickness = 1;
+        while (
+          y + thickness < height &&
+          isDark(middleX, y + thickness) &&
+          thickness <= 4
+        ) {
+          thickness += 1;
+        }
+        // Isolation: the rows just outside the band must be light at the
+        // middle (rules are thin lines, not text or filled areas).
+        const aboveLight = y === 0 || !isDark(middleX, y - 1);
+        const belowLight = y + thickness >= height || !isDark(middleX, y + thickness);
+        if (thickness <= 4 && aboveLight && belowLight) {
+          rules.push({
+            y: Math.round((y / scale) * 10) / 10,
+            x0: Math.round((bestStart / scale) * 10) / 10,
+            x1: Math.round(((bestStart + bestLength) / scale) * 10) / 10,
+          });
+        }
+        y += thickness;
+      } else {
+        y += 1;
+      }
+    }
+    return rules;
+  } catch {
+    return [];
+  }
 }
 
 /**
@@ -457,6 +834,7 @@ function clusterLines(items: RawItem[], pageWidth: number): LayoutLine[] {
         size: item.size,
         ...(item.color ? { color: item.color } : {}),
         ...(item.link ? { link: item.link } : {}),
+        ...(item.bold ? { bold: true } : {}),
       });
       previous = item;
     }
@@ -470,6 +848,20 @@ function clusterLines(items: RawItem[], pageWidth: number): LayoutLine[] {
       endX: main.length > 0 ? Math.max(...main.map((item) => item.endX)) : 0,
     };
     if (rightText) line.rightText = rightText;
+    // Title/contact blocks are centred on the page in the source: their
+    // midpoint sits on the page centre and they span a moderate width
+    // (full-width body lines that happen to straddle the centre are not
+    // centred, and short wrapped fragments are not either).
+    const midX = (line.x + line.endX) / 2;
+    const lineWidth = line.endX - line.x;
+    if (
+      !rightText &&
+      Math.abs(midX - pageWidth / 2) <= 6 &&
+      lineWidth >= pageWidth * 0.3 &&
+      lineWidth <= pageWidth * 0.65
+    ) {
+      line.centered = true;
+    }
     lines.push(line);
     current = [];
   };

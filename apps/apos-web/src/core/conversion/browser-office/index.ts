@@ -213,6 +213,8 @@ export function mergeLinesIntoParagraphs(
         Math.abs(line.x - textStartX(active)) <= 8 &&
         fragment.lastLineEndX >= pageWidth * 0.75 &&
         !bullet &&
+        !line.centered &&
+        !fragment.centered &&
         !LABELLED_LINE.test(text) &&
         !startsLabelled(fragment.text);
       if (!continuation) flushCurrent();
@@ -316,6 +318,8 @@ async function convertWithOcr(
         endX: line.endX,
       }),
     ),
+    images: [],
+    rules: [],
   }));
   const characters = pages.reduce(
     (sum, page) =>

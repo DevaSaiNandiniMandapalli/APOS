@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T05:13:29.963Z",
+  "generatedAt": "2026-12-10T06:21:00.489Z",
   "environment": {
     "node": "v24.21.0",
     "pdfLib": "1.17.1",
@@ -13,27 +13,27 @@
   "results": [
     {
       "operation": "merge 200 pages",
-      "ms": 302.99,
+      "ms": 305.38,
       "outputFiles": 1
     },
     {
       "operation": "split 100 pages / 10 per file",
-      "ms": 104.06,
+      "ms": 104.14,
       "outputFiles": 10
     },
     {
       "operation": "rotate 100 pages",
-      "ms": 158.33,
+      "ms": 173.26,
       "outputFiles": 1
     },
     {
       "operation": "extract 50 pages",
-      "ms": 99.84,
+      "ms": 101.02,
       "outputFiles": 1
     },
     {
       "operation": "inspect 100 pages",
-      "ms": 43.21,
+      "ms": 55.85,
       "outputFiles": 1
     }
   ]

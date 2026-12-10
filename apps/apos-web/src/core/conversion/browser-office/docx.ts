@@ -18,6 +18,8 @@ export interface DocxBuildResult {
   headings: number;
   /** External hyperlink targets collected from the layout, in rel-id order. */
   links: string[];
+  /** Embedded raster images written into word/media. */
+  images: number;
 }
 
 const DOCX_CONTENT_TYPE =
@@ -49,6 +51,10 @@ export function buildDocx(
     }
     return id;
   };
+  // Embedded images become word/media parts referenced by anchored drawings.
+  const mediaFiles: Record<string, Uint8Array> = {};
+  const imageRels: Array<[string, string, string]> = [];
+  let imageCount = 0;
 
   document.pages.forEach((page, pageIndex) => {
     const pageParagraphs: string[] = [];
@@ -95,6 +101,17 @@ export function buildDocx(
       );
       paragraphs += 1;
     }
+    // Floating images are anchored to the page, hosted in a dedicated tiny
+    // paragraph at the top of the page content.
+    for (const image of page.images) {
+      imageCount += 1;
+      const relId = `rIdImg${imageCount}`;
+      const fileName = `image${imageCount}.png`;
+      mediaFiles[`word/media/${fileName}`] = image.bytes;
+      imageRels.push([relId, "image", `media/${fileName}`]);
+      pageParagraphs.unshift(imageParagraph(image, relId));
+      paragraphs += 1;
+    }
     if (pageParagraphs.length === 0) pageParagraphs.push(emptyParagraph());
 
     if (options.mode === "pages" && pageIndex > 0) {
@@ -125,12 +142,18 @@ export function buildDocx(
   for (const [url, id] of linkIds) {
     relEntries.push([id, "hyperlink", url, true]);
   }
+  relEntries.push(...imageRels);
 
-  const files: Record<string, string> = {
-    "[Content_Types].xml": contentTypesXml([
-      `<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>`,
-      `<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>`,
-    ]),
+  const contentTypes: string[] = [
+    `<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>`,
+    `<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>`,
+  ];
+  if (imageCount > 0) {
+    contentTypes.push(`<Default Extension="png" ContentType="image/png"/>`);
+  }
+
+  const files: Record<string, string | Uint8Array> = {
+    "[Content_Types].xml": contentTypesXml(contentTypes),
     "_rels/.rels": rootRelsXml("word/document.xml"),
     "word/_rels/document.xml.rels": relationshipsXml(relEntries),
     "word/styles.xml": stylesXml(body),
@@ -138,9 +161,10 @@ export function buildDocx(
       `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
       `<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">` +
       `<w:body>${blocks.join("")}</w:body></w:document>`,
+    ...mediaFiles,
   };
 
-  return { bytes: packageOoxml(files), paragraphs, headings, links };
+  return { bytes: packageOoxml(files), paragraphs, headings, links, images: imageCount };
 }
 
 /** Page margin in twips (0.75"), matching typical resume/document margins. */
@@ -170,8 +194,10 @@ function paragraphFor(
 
   let style = "";
   let numbering = "";
+  let border = "";
   let tabs = "";
   let spacing = "";
+  let alignment = "";
   const run = runsXml(runs, linkIdOf);
 
   if (line.size >= body * 1.4) {
@@ -194,24 +220,70 @@ function paragraphFor(
   );
   spacing = `<w:spacing w:before="0" w:after="0" w:line="${lineTwips}" w:lineRule="exact"/>`;
 
+  if (line.ruleAfter) {
+    // Section underline drawn just below this line in the source.
+    border = `<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="1" w:color="000000"/></w:pBdr>`;
+  }
+
   if (line.rightText) {
     // Right-aligned dates/durations get a right tab stop at the content
     // width, exactly like the source layout.
     tabs = `<w:tabs><w:tab w:val="right" w:pos="${contentWidth}"/></w:tabs>`;
+  } else if (line.centered) {
+    alignment = `<w:jc w:val="center"/>`;
   }
 
   const rightRun = line.rightText
     ? `<w:r><w:tab/><w:t xml:space="preserve">${escapeXml(line.rightText)}</w:t></w:r>`
     : "";
-  const properties = style + numbering + tabs + spacing;
+  // OOXML pPr child order: pStyle, numPr, pBdr, tabs, spacing, jc.
+  const properties = style + numbering + border + tabs + spacing + alignment;
   return `<w:p>${properties ? `<w:pPr>${properties}</w:pPr>` : ""}${run}${rightRun}</w:p>`;
 }
 
-/** Remove a leading list marker ("• ", "- ") from the first run(s). */
+/**
+ * A floating (anchored) image positioned absolutely on the page, matching
+ * the source placement. Hosted in its own tiny paragraph at the top of the
+ * page content.
+ */
+function imageParagraph(
+  image: { x: number; y: number; width: number; height: number },
+  relId: string,
+): string {
+  // EMU: 1 point = 12700 EMU.
+  const emu = (pt: number): number => Math.round(pt * 12700);
+  const docPrId = Math.max(1, Math.round(image.x + image.y) % 100000 + 1);
+  return (
+    `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="14" w:lineRule="exact"/></w:pPr>` +
+    `<w:r><w:drawing>` +
+    `<wp:anchor xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="0" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">` +
+    `<wp:simplePos x="0" y="0"/>` +
+    `<wp:positionH relativeFrom="page"><wp:posOffset>${emu(image.x)}</wp:posOffset></wp:positionH>` +
+    `<wp:positionV relativeFrom="page"><wp:posOffset>${emu(image.y)}</wp:posOffset></wp:positionV>` +
+    `<wp:extent cx="${emu(image.width)}" cy="${emu(image.height)}"/>` +
+    `<wp:effectExtent l="0" t="0" r="0" b="0"/>` +
+    `<wp:wrapNone/>` +
+    `<wp:docPr id="${docPrId}" name="Picture ${docPrId}"/>` +
+    `<wp:cNvGraphicFramePr/>` +
+    `<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">` +
+    `<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">` +
+    `<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">` +
+    `<pic:nvPicPr><pic:cNvPr id="${docPrId}" name="Picture ${docPrId}"/><pic:cNvPicPr/></pic:nvPicPr>` +
+    `<pic:blipFill><a:blip r:embed="${relId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>` +
+    `<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${emu(image.width)}" cy="${emu(image.height)}"/></a:xfrm>` +
+    `<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>` +
+    `</pic:pic></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r></w:p>`
+  );
+}
+
+/** Remove a leading list marker ("• ", "-", or a bare "•") from the first run(s). */
 function stripLeadingMarker(runs: RunSegment[]): RunSegment[] {
   if (runs.length === 0) return runs;
   const [first, ...rest] = runs;
-  const stripped = first.text.replace(/^[•▪◦‣·]\s+|^[-–—]\s+/, "");
+  const stripped = first.text.replace(
+    /^(?:[•▪◦‣·](?:\s+|$)|[-–—]\s+)/,
+    "",
+  );
   if (stripped.length > 0) return [{ ...first, text: stripped }, ...rest];
   return rest;
 }
@@ -232,6 +304,7 @@ function runsXml(
       segment.size && segment.size > 0
         ? `<w:sz w:val="${Math.round(segment.size * 2)}"/>`
         : "";
+    const boldPr = segment.bold ? `<w:b/>` : "";
     const colorPr =
       segment.color && segment.color !== "000000"
         ? `<w:color w:val="${segment.color}"/>`
@@ -240,12 +313,12 @@ function runsXml(
     if (linkId) {
       parts.push(
         `<w:hyperlink r:id="${linkId}" w:history="1">` +
-          `<w:r><w:rPr>${sizePr}${colorPr}<w:u w:val="single"/></w:rPr>` +
+          `<w:r><w:rPr>${boldPr}${sizePr}${colorPr}<w:u w:val="single"/></w:rPr>` +
           `<w:t xml:space="preserve">${text}</w:t></w:r></w:hyperlink>`,
       );
     } else {
       parts.push(
-        `<w:r>${sizePr || colorPr ? `<w:rPr>${sizePr}${colorPr}</w:rPr>` : ""}` +
+        `<w:r>${boldPr || sizePr || colorPr ? `<w:rPr>${boldPr}${sizePr}${colorPr}</w:rPr>` : ""}` +
           `<w:t xml:space="preserve">${text}</w:t></w:r>`,
       );
     }

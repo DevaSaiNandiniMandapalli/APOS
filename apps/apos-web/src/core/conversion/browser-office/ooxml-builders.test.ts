@@ -14,6 +14,8 @@ function sampleDocument(): LayoutDocument {
         pageNumber: 1,
         width: 612,
         height: 792,
+        images: [],
+        rules: [],
         lines: [
           { y: 70, x: 70, endX: 200, items: [{ text: "Quarterly Report", x: 70, endX: 200, size: 16 }], runs: [{ text: "Quarterly Report" }], text: "Quarterly Report", size: 16 },
           {
@@ -35,6 +37,8 @@ function sampleDocument(): LayoutDocument {
         pageNumber: 2,
         width: 612,
         height: 792,
+        images: [],
+        rules: [],
         lines: [
           { y: 70, x: 70, endX: 150, items: [{ text: "Appendix", x: 70, endX: 150, size: 10 }], runs: [{ text: "Appendix" }], text: "Appendix", size: 10 },
         ],
@@ -120,6 +124,70 @@ describe("buildDocx", () => {
     expect(rels).toContain('Target="https://apos.nxtgensec.org/"');
     expect(rels).toContain('TargetMode="External"');
     expect(result.links).toEqual(["https://apos.nxtgensec.org/"]);
+  });
+
+  it("emits bold run properties for bold runs", () => {
+    const document = sampleDocument();
+    document.pages[0].lines[0].runs = [
+      { text: "Revenue:", bold: true },
+      { text: " 1,200" },
+    ];
+    const result = buildDocx(document, { mode: "flow" });
+    const documentXml = new TextDecoder().decode(
+      unzipSync(result.bytes)["word/document.xml"],
+    );
+    expect(documentXml).toContain("<w:b/>");
+  });
+
+  it("renders a rule below the paragraph when the source draws one", () => {
+    const document = sampleDocument();
+    document.pages[0].lines[0].ruleAfter = true;
+    const result = buildDocx(document, { mode: "flow" });
+    const documentXml = new TextDecoder().decode(
+      unzipSync(result.bytes)["word/document.xml"],
+    );
+    expect(documentXml).toContain(
+      '<w:bottom w:val="single" w:sz="8" w:space="1" w:color="000000"/>',
+    );
+  });
+
+  it("embeds page images as anchored pictures with media parts", () => {
+    const document = sampleDocument();
+    document.pages[0].images = [
+      {
+        bytes: new Uint8Array([137, 80, 78, 71, 1, 2, 3]),
+        x: 511.8,
+        y: 20.4,
+        width: 55.5,
+        height: 72,
+      },
+    ];
+    const result = buildDocx(document, { mode: "flow" });
+    const files = unzipSync(result.bytes);
+    expect(Object.keys(files)).toContain("word/media/image1.png");
+    const documentXml = new TextDecoder().decode(files["word/document.xml"]);
+    expect(documentXml).toContain("<wp:anchor");
+    expect(documentXml).toContain('r:embed="rIdImg1"');
+    const rels = new TextDecoder().decode(files["word/_rels/document.xml.rels"]);
+    expect(rels).toContain('Target="media/image1.png"');
+    expect(result.images).toBe(1);
+  });
+
+  it("strips bare bullet markers without doubling them", () => {
+    const document = sampleDocument();
+    document.pages[0].lines[0].text = "• Led the team";
+    document.pages[0].lines[0].runs = [
+      { text: "•" },
+      { text: " " },
+      { text: "Led the team" },
+    ];
+    const result = buildDocx(document, { mode: "flow" });
+    const documentXml = new TextDecoder().decode(
+      unzipSync(result.bytes)["word/document.xml"],
+    );
+    expect(documentXml).not.toContain("• •");
+    expect(documentXml).toContain("<w:t xml:space=\"preserve\">• </w:t>");
+    expect(documentXml).toContain("Led the team");
   });
 });
 

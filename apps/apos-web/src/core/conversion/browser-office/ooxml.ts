@@ -1,10 +1,15 @@
 import { zipSync, type Zippable } from "fflate";
 
 /** Package files into a ZIP-backed OOXML document (docx/xlsx/pptx). */
-export function packageOoxml(files: Record<string, string>): Uint8Array {
+export function packageOoxml(
+  files: Record<string, string | Uint8Array>,
+): Uint8Array {
   const encoded: Zippable = {};
   for (const [path, contents] of Object.entries(files)) {
-    encoded[path] = new TextEncoder().encode(contents);
+    encoded[path] =
+      typeof contents === "string"
+        ? new TextEncoder().encode(contents)
+        : contents;
   }
   return zipSync(encoded, { level: 6 });
 }
