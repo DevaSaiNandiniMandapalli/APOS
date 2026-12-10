@@ -372,7 +372,12 @@ export async function buildXlsxDefinition(
       normalized.push(Math.min(45, Math.max(4, declared ?? Math.min(30, longest + 2))));
     }
     const total = normalized.reduce((sum, value) => sum + value, 0) || 1;
-    const widths = normalized.map((value) => (value / total) * contentWidth);
+    // pdfmake widths are content widths; its default layout adds 9pt of
+    // padding/border per column plus 1pt on top, so leave room for them.
+    const offsetsTotal = 9 * normalized.length + 1;
+    const widths = normalized.map(
+      (value) => ((value / total) * (contentWidth - offsetsTotal)),
+    );
 
     content.push({
       table: {

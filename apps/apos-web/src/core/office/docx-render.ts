@@ -88,8 +88,12 @@ interface ParagraphModel {
 interface CellModel {
   span: number;
   rowSpan: number;
-  /** A vertical-merge continuation cell; removed from the final grid. */
+  /** A vertical-merge continuation cell; replaced by a placeholder. */
   continuation: boolean;
+  /** Set once this cell has been folded into an opening cell's rowSpan. */
+  consumed: boolean;
+  /** Zero-based grid column this cell starts at (assigned in parseTable). */
+  column: number;
   paragraphs: ParagraphModel[];
 }
 
@@ -392,7 +396,14 @@ function parseCell(
   const mergeElement = child(properties, "vMerge");
   const isRestart = mergeElement ? attr(mergeElement, "val") === "restart" : false;
   const continuation = Boolean(mergeElement) && !isRestart;
-  const model: CellModel = { span, rowSpan: 1, continuation, paragraphs: [] };
+  const model: CellModel = {
+    span,
+    rowSpan: 1,
+    continuation,
+    consumed: false,
+    column: 0,
+    paragraphs: [],
+  };
   for (const paragraphElement of childAll(element, "p")) {
     const extras: ParagraphModel[] = [];
     const paragraph = parseParagraph(paragraphElement, context, extras);
@@ -423,15 +434,24 @@ function parseTable(
   const rawRows: CellModel[][] = childAll(element, "tr").map((row) =>
     childAll(row, "tc").map((cell) => parseCell(cell, context)),
   );
+  // Assign every cell its starting grid column so short rows, spans and
+  // merges can later be laid out into a fixed-width pdfmake grid.
+  for (const row of rawRows) {
+    let cursor = 0;
+    for (const cell of row) {
+      cell.column = cursor;
+      cursor += cell.span;
+    }
+  }
 
   // Resolve vertical merges. For every cell that opens a merge, count the
   // consecutive continuation cells directly below it in the same grid
-  // column; the continuation cells are then dropped from the grid and the
-  // opening cell receives a rowSpan (pdfmake semantics).
+  // column; the continuation cells are then replaced by placeholders and
+  // the opening cell receives a rowSpan (pdfmake semantics).
   for (let rowIndex = 0; rowIndex < rawRows.length; rowIndex += 1) {
     let columnIndex = 0;
     for (const cell of rawRows[rowIndex]) {
-      if (!cell.continuation && cell.rowSpan >= 1) {
+      if (!cell.consumed && !cell.continuation && cell.rowSpan >= 1) {
         let span = 1;
         for (let below = rowIndex + 1; below < rawRows.length; below += 1) {
           let position = 0;
@@ -445,7 +465,7 @@ function parseTable(
           }
           if (!continuationCell || !continuationCell.continuation) break;
           continuationCell.continuation = false;
-          continuationCell.rowSpan = -1; // consumed
+          continuationCell.consumed = true; // becomes a grid placeholder
           span += 1;
         }
         cell.rowSpan = span;
@@ -453,9 +473,7 @@ function parseTable(
       columnIndex += cell.span;
     }
   }
-  const rows = rawRows
-    .map((row) => row.filter((cell) => cell.rowSpan !== -1))
-    .filter((row) => row.length > 0);
+  const rows = rawRows;
 
   const headerRows = childAll(element, "tr").filter((row) =>
     child(child(row, "trPr"), "tblHeader"),
@@ -641,40 +659,47 @@ function tableToNode(
   context: BuildContext,
   defaultFontSize: number,
 ): PdfNode {
-  const body: PdfNode[][] = model.rows.map((row) =>
-    row.map((cell) => {
+  // pdfmake's table model requires every row to be a full-width array with
+  // one entry per grid column: markSpans overwrites the colSpan-1 entries
+  // after a spanning cell and markVSpans overwrites the cell below a
+  // rowSpan cell in place. Real cells are therefore placed at their exact
+  // grid column and every other position stays a replaceable placeholder.
+  const gridColumns = Math.max(
+    1,
+    model.widthsPt.length,
+    ...model.rows.map((row) =>
+      row.reduce((max, cell) => Math.max(max, cell.column + cell.span), 0),
+    ),
+  );
+  const body: PdfNode[][] = model.rows.map((row) => {
+    const cells: PdfNode[] = [];
+    for (let index = 0; index < gridColumns; index += 1) {
+      cells.push({ text: "" });
+    }
+    for (const cell of row) {
+      if (cell.consumed) continue; // vertical-merge placeholder stays
       const node = cellToNode(cell, context, defaultFontSize);
       if (cell.span > 1) node.colSpan = cell.span;
       if (cell.rowSpan > 1) node.rowSpan = cell.rowSpan;
-      return node;
-    }),
-  );
-  // pdfmake requires every row to account for the same number of columns.
-  // Vertical-merge continuation cells were already removed during parsing,
-  // so short rows are padded with empty cells to the grid width.
-  const maxColumns =
-    model.widthsPt.length ||
-    Math.max(
-      1,
-      ...body.map((row) =>
-        row.reduce((sum, node) => sum + (Number(node.colSpan) || 1), 0),
-      ),
-    );
-  for (const row of body) {
-    const covered = row.reduce(
-      (sum, node) => sum + (Number(node.colSpan) || 1),
-      0,
-    );
-    for (let pad = covered; pad < maxColumns; pad += 1) {
-      row.push({ text: "" });
+      cells[Math.min(cell.column, gridColumns - 1)] = node;
     }
-  }
+    return cells;
+  });
   let widths: number[] | "auto" = "auto";
-  if (model.widthsPt.length >= maxColumns) {
-    widths = model.widthsPt.slice(0, maxColumns).map((width) => Math.max(8, width));
+  if (model.widthsPt.length >= gridColumns) {
+    // pdfmake column widths are *content* widths: the default table layout
+    // adds paddingLeft/right (4pt each) and a 1pt vertical border per column
+    // boundary on top (_offsets). Fixed-width columns are never shrunk to
+    // fit, so the sum must stay within contentWidth minus those offsets
+    // (9pt per column + 1pt for the final border with the default layout).
+    const offsetsTotal = 9 * gridColumns + 1;
+    const target = Math.max(40, context.contentWidth - offsetsTotal);
+    widths = model.widthsPt
+      .slice(0, gridColumns)
+      .map((width) => Math.max(8, width));
     const total = widths.reduce((sum, width) => sum + width, 0);
-    if (total > context.contentWidth * 1.02) {
-      widths = widths.map((width) => (width * context.contentWidth) / total);
+    if (total > target) {
+      widths = widths.map((width) => (width * target) / total);
     }
   }
   return {

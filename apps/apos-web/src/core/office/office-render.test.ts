@@ -17,6 +17,22 @@ const W_NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/m
 const R_NS = 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
 const RELS_NS = 'xmlns="http://schemas.openxmlformats.org/package/2006/relationships"';
 
+/** Zip a minimal DOCX from string parts (document.xml is required). */
+function zipOfficeContainer(parts: Record<string, string>): Uint8Array {
+  const files: Zippable = {
+    "[Content_Types].xml": new TextEncoder().encode(
+      `<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+        <Default Extension="xml" ContentType="application/xml"/>
+        <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+      </Types>`,
+    ),
+  };
+  for (const [path, content] of Object.entries(parts)) {
+    files[path] = new TextEncoder().encode(content);
+  }
+  return zipSync(files);
+}
+
 /** A structurally minimal 3x2 PNG (signature + IHDR), enough for sniffing. */
 function tinyPng(width = 3, height = 2): Uint8Array {
   const bytes = new Uint8Array(8 + 25);
@@ -28,6 +44,31 @@ function tinyPng(width = 3, height = 2): Uint8Array {
   view.setUint32(20, height);
   bytes.set([8, 6, 0, 0, 0], 24);
   return bytes;
+}
+
+/** DOCX container with a configurable body table (rows XML + grid cols). */
+function docxContainerWithTable(rowsXml: string, gridCols: number): Uint8Array {
+  const grid = Array.from({ length: gridCols }, () => '<w:gridCol w:w="1440"/>').join("");
+  const document_ = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document ${W_NS} ${R_NS}
+  xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+  xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+  xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<w:body>
+  <w:p><w:r><w:t>Table document</w:t></w:r></w:p>
+  <w:tbl>
+    <w:tblGrid>${grid}</w:tblGrid>
+    ${rowsXml}
+  </w:tbl>
+  <w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr>
+</w:body>
+</w:document>`;
+  return zipOfficeContainer({
+    "word/document.xml": document_,
+    "word/styles.xml": `<?xml version="1.0"?><w:styles ${W_NS}>
+      <w:docDefaults><w:rPrDefault><w:rPr><w:sz w:val="22"/></w:rPr></w:rPrDefault></w:docDefaults>
+    </w:styles>`,
+  });
 }
 
 function docxContainer(): Uint8Array {
@@ -262,6 +303,74 @@ describe("DOCX definition builder", () => {
     });
     const serialized = JSON.stringify(result.definition.content);
     expect(serialized).not.toContain('"table"');
+  });
+
+  it("lays spanned and vertically merged tables out as a full grid", async () => {
+    // Exam-paper pattern: a 6-column grid where rows mix gridSpan cells,
+    // a 10-row vertical merge, and short rows that only cover part of the
+    // grid. pdfmake crashes with "a cell is undefined" unless every row
+    // array physically carries one entry per grid column.
+    const rowsXml = [
+      `<w:tr>
+        <w:tc><w:tcPr><w:gridSpan w:val="2"/></w:tcPr><w:p><w:r><w:t>Header</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>a</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>b</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>c</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>d</w:t></w:r></w:p></w:tc>
+      </w:tr>`,
+      `<w:tr>
+        <w:tc><w:p><w:r><w:t>r1c0</w:t></w:r></w:p></w:tc>
+        <w:tc><w:tcPr><w:vMerge w:val="restart"/></w:tcPr><w:p><w:r><w:t>merged</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>x</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>y</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>z</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>w</w:t></w:r></w:p></w:tc>
+      </w:tr>`,
+      ...Array.from({ length: 9 }, () =>
+        `<w:tr>
+          <w:tc><w:p><w:r><w:t>row</w:t></w:r></w:p></w:tc>
+          <w:tc><w:tcPr><w:vMerge/></w:tcPr><w:p/></w:tc>
+          <w:tc><w:p><w:r><w:t>x</w:t></w:r></w:p></w:tc>
+          <w:tc><w:p><w:r><w:t>y</w:t></w:r></w:p></w:tc>
+          <w:tc><w:p><w:r><w:t>z</w:t></w:r></w:p></w:tc>
+          <w:tc><w:p><w:r><w:t>w</w:t></w:r></w:p></w:tc>
+        </w:tr>`,
+      ),
+      // The crash shape: a gridSpan-4 cell followed by only two cells.
+      `<w:tr>
+        <w:tc><w:tcPr><w:gridSpan w:val="4"/></w:tcPr><w:p><w:r><w:t>wide</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>tail1</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>tail2</w:t></w:r></w:p></w:tc>
+      </w:tr>`,
+    ].join("");
+    const container = docxContainerWithTable(rowsXml, 6);
+    const result = await buildDocxDefinition(container, {
+      includeImages: true,
+      includeTables: true,
+    });
+    const table = (result.definition.content as Array<Record<string, unknown>>).find(
+      (node) => "table" in node,
+    ) as { table: { body: Array<Array<Record<string, unknown>>>; widths: number[] } };
+    expect(table).toBeDefined();
+    const { body, widths } = table.table;
+    expect(body).toHaveLength(12);
+    for (const row of body) {
+      expect(row).toHaveLength(6);
+      for (const cell of row) expect(cell).toBeDefined();
+    }
+    expect(widths).toHaveLength(6);
+    // The colSpan cell keeps its real neighbours at their grid columns.
+    const lastRow = body[11];
+    expect((lastRow[0] as { colSpan?: number }).colSpan).toBe(4);
+    expect(JSON.stringify(lastRow[4])).toContain("tail1");
+    expect(JSON.stringify(lastRow[5])).toContain("tail2");
+    // The vertical merge: the opening cell spans 10 rows, continuations are
+    // placeholders at the merged column.
+    expect((body[1][1] as { rowSpan?: number }).rowSpan).toBe(10);
+    for (let rowIndex = 2; rowIndex <= 10; rowIndex += 1) {
+      const cell = body[rowIndex][1];
+      expect("colSpan" in cell && Boolean(cell.colSpan)).toBe(false);
+    }
   });
 });
 

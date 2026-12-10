@@ -99,6 +99,23 @@ const NO_GROUP: GroupTransform = { offsetX: 0, offsetY: 0, scaleX: 1, scaleY: 1 
 
 type PdfNode = Record<string, unknown>;
 
+/**
+ * pdfmake column widths are *content* widths: its default table layout adds
+ * 4pt padding on each side plus a 1pt vertical border per column boundary on
+ * top, and fixed-width columns are never shrunk to fit the page. Scale the
+ * PowerPoint grid widths so the drawn table stays inside the shape width.
+ */
+function fitTableWidths(widths: number[], availableWidth: number): number[] {
+  const offsetsTotal = 9 * widths.length + 1;
+  const target = Math.max(40, availableWidth - offsetsTotal);
+  const scaled = widths.map((width) => Math.max(8, width));
+  const total = scaled.reduce((sum, width) => sum + width, 0);
+  if (total > target) {
+    return scaled.map((width) => (width * target) / total);
+  }
+  return scaled;
+}
+
 function resolveColor(element: Element | null | undefined): string | undefined {
   if (!element) return undefined;
   const srgb = descendant(element, "srgbClr");
@@ -295,19 +312,31 @@ function parseSlide(
         const gridWidths = grid
           ? childAll(grid, "gridCol").map((column) => emuToPt(intAttr(column, "w", 0)))
           : [];
+        // pdfmake needs one array entry per grid column; a:tc gridSpan
+        // covers extra columns that become replaceable placeholders.
+        const columnCount = Math.max(1, gridWidths.length);
         const rows: PdfNode[][] = [];
         for (const rowElement of childAll(table, "tr")) {
           const cells: PdfNode[] = [];
+          let cursor = 0;
           for (const cell of childAll(rowElement, "tc")) {
+            const span = Math.max(1, intAttr(cell, "gridSpan", 1));
             const paragraphs = parseParagraphs(child(cell, "txBody"));
-            cells.push({
-              stack: paragraphs.map((paragraph) =>
-                paragraphNode(paragraph, 9, false),
-              ),
-            });
+            if (cursor < columnCount) {
+              cells[cursor] = {
+                stack: paragraphs.map((paragraph) =>
+                  paragraphNode(paragraph, 9, false),
+                ),
+                ...(span > 1 ? { colSpan: Math.min(span, columnCount - cursor) } : {}),
+              };
+            }
+            cursor += span;
             stats.paragraphs += paragraphs.length;
           }
-          rows.push(cells);
+          for (let index = 0; index < columnCount; index += 1) {
+            if (!cells[index]) cells[index] = { text: "" };
+          }
+          rows.push(cells.slice(0, columnCount));
         }
         shapes.push({
           kind: "table",
@@ -316,7 +345,13 @@ function parseSlide(
           width,
           height,
           paragraphs: [],
-          table: { widths: gridWidths.length > 0 ? gridWidths : [width], rows },
+          table: {
+            widths:
+              gridWidths.length > 0
+                ? fitTableWidths(gridWidths, width)
+                : [Math.max(8, width - 10)],
+            rows,
+          },
           onDarkFill: false,
           isTitle: false,
         });
