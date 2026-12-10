@@ -42,6 +42,35 @@ const OUTPUT_MIME: Record<OfficeBrowserTarget, string> = {
   "pdf-to-powerpoint": PPTX_CONTENT_TYPE,
 };
 
+/**
+ * Merge consecutive OCR lines into paragraph blocks: lines with a tight
+ * vertical gap that start at a similar left edge belong to the same
+ * paragraph. Column clusters stay separate because their x differs.
+ */
+function mergeIntoParagraphs(
+  lines: { text: string; x: number; endX: number; size: number; y: number }[],
+): { text: string; x: number; endX: number; size: number; y: number }[] {
+  const sorted = [...lines].sort((a, b) => a.y - b.y || a.x - b.x);
+  const merged: typeof sorted = [];
+  for (const line of sorted) {
+    const previous = merged[merged.length - 1];
+    const gap = previous ? line.y - (previous.y + previous.size) : Number.POSITIVE_INFINITY;
+    const leftDrift = previous ? Math.abs(line.x - previous.x) : Number.POSITIVE_INFINITY;
+    // Columns must also overlap horizontally, so a stray fragment from a
+    // neighbouring column never joins this paragraph.
+    const overlaps =
+      previous && line.x < previous.endX + previous.size * 0.25;
+    if (previous && overlaps && gap <= previous.size * 0.8 && leftDrift <= Math.max(24, previous.size * 2)) {
+      previous.text = `${previous.text} ${line.text}`;
+      previous.endX = Math.max(previous.endX, line.endX);
+      previous.size = Math.max(previous.size, line.size);
+    } else {
+      merged.push({ ...line });
+    }
+  }
+  return merged;
+}
+
 /** OCR branch: recognized lines become the layout for the DOCX builder. */
 async function convertWithOcr(
   file: File,
@@ -55,11 +84,16 @@ async function convertWithOcr(
       message: progress.message,
     }),
   );
-  const pages: LayoutPage[] = ocr.pages.map((page) => ({
+  // Merge tight consecutive lines into paragraphs so the Word document
+  // flows naturally instead of one paragraph per recognized line.
+  const paragraphsPerPage = ocr.pages.map((page) =>
+    mergeIntoParagraphs(page.lines),
+  );
+  const pages: LayoutPage[] = ocr.pages.map((page, index) => ({
     pageNumber: page.pageNumber,
     width: page.widthPt,
     height: page.heightPt,
-    lines: page.lines.map(
+    lines: paragraphsPerPage[index].map(
       (line): LayoutLine => ({
         y: line.y,
         items: [
@@ -75,9 +109,23 @@ async function convertWithOcr(
       sum + page.lines.reduce((lineSum, line) => lineSum + line.text.length, 0),
     0,
   );
+  // The body size is the text-length-weighted median line size, so heading
+  // detection in the DOCX builder reflects the document's real text scale.
+  const allSizes: number[] = [];
+  for (const lines of paragraphsPerPage) {
+    for (const line of lines) {
+      for (let i = 0; i < Math.max(1, Math.round(line.text.length / 12)); i += 1) {
+        allSizes.push(line.size);
+      }
+    }
+  }
+  allSizes.sort((a, b) => a - b);
+  const bodySize = allSizes.length
+    ? Math.max(6, Math.round(allSizes[Math.floor(allSizes.length / 2)] * 2) / 2)
+    : 10;
   const layout: LayoutDocument = {
     pages,
-    bodySize: 10,
+    bodySize,
     totalCharacters: characters,
   };
 

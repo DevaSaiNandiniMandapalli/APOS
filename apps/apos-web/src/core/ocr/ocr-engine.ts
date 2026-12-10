@@ -400,6 +400,117 @@ export interface OcrLayoutPage {
   lines: OcrLayoutLine[];
 }
 
+/**
+ * Rebuild positioned text lines from recognized words.
+ *
+ * Tesseract's own line boxes span the full row, so on cards and two-column
+ * layouts unrelated text is interleaved ("Name | = Verify identity...").
+ * Grouping words by vertical centre and splitting at large horizontal gaps
+ * keeps columns separate and gives each column cluster a real position,
+ * which the Excel builder also needs to detect columns.
+ */
+function buildLayoutLines(
+  words: OcrWord[],
+  scaleX: number,
+  scaleY: number,
+): OcrLayoutLine[] {
+  const kept = words.filter(
+    (word) => word.confidence >= 30 && word.text.trim().length > 0,
+  );
+  if (kept.length === 0) return [];
+
+  const heights = kept
+    .map((word) => word.y1 - word.y0)
+    .sort((a, b) => a - b);
+  const medianHeight = heights[Math.floor(heights.length / 2)] || 12;
+
+  // 1. Group words into visual lines by vertical centre proximity.
+  const sorted = [...kept].sort(
+    (a, b) => (a.y0 + a.y1) / 2 - (b.y0 + b.y1) / 2,
+  );
+  const lineGroups: OcrWord[][] = [];
+  let current: OcrWord[] = [];
+  let currentCenter = Number.NaN;
+  for (const word of sorted) {
+    const center = (word.y0 + word.y1) / 2;
+    if (
+      Number.isFinite(currentCenter) &&
+      Math.abs(center - currentCenter) <= medianHeight * 0.6
+    ) {
+      current.push(word);
+      currentCenter += (center - currentCenter) * 0.3;
+    } else {
+      if (current.length > 0) lineGroups.push(current);
+      current = [word];
+      currentCenter = center;
+    }
+  }
+  if (current.length > 0) lineGroups.push(current);
+
+  // 2. Split each line into column clusters at large horizontal gaps and
+  //    emit one positioned line per cluster, left to right.
+  const lines: OcrLayoutLine[] = [];
+  for (const group of lineGroups) {
+    group.sort((a, b) => a.x0 - b.x0);
+    const clusters: OcrWord[][] = [];
+    for (const word of group) {
+      const last = clusters[clusters.length - 1];
+      const previous = last?.[last.length - 1];
+      const gap = previous ? word.x0 - previous.x1 : 0;
+      if (previous && gap > medianHeight * 1.2) {
+        clusters.push([word]);
+      } else if (last) {
+        last.push(word);
+      } else {
+        clusters.push([word]);
+      }
+    }
+
+    for (const cluster of clusters) {
+      const text = cluster
+        .map((word) => word.text)
+        .join(" ")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!text) continue;
+      const confidence =
+        cluster.reduce((sum, word) => sum + word.confidence, 0) /
+        cluster.length;
+      const x0 = Math.min(...cluster.map((word) => word.x0));
+      const x1 = Math.max(...cluster.map((word) => word.x1));
+      const y0 = Math.min(...cluster.map((word) => word.y0));
+      const y1 = Math.max(...cluster.map((word) => word.y1));
+      // 3. Drop glyph garbage: low confidence text that is mostly symbols.
+      if (!isPlausibleText(text, confidence)) continue;
+      lines.push({
+        text,
+        x: x0 * scaleX,
+        endX: x1 * scaleX,
+        size: Math.max(6, (y1 - y0) * scaleY * 0.9),
+        y: y0 * scaleY,
+      });
+    }
+  }
+  return lines.sort((a, b) => a.y - b.y || a.x - b.x);
+}
+
+/** Common punctuation that is legitimate even at lower confidence. */
+const PUNCTUATION = /[.,;:!?()\-–—'"’“”/\\|&@#%*+=<>\[\]{}$_°€£¥]/;
+
+function isPlausibleText(text: string, confidence: number): boolean {
+  // Pure punctuation/symbols ("|", ":", "°") are card decorations that
+  // Tesseract recognizes confidently but are never useful content.
+  if (!/[A-Za-z0-9]/.test(text)) return false;
+  if (confidence >= 60) return true;
+  if (confidence < 35) return false;
+  // Very short low-confidence fragments are glyph noise.
+  if (text.trim().length <= 2 && confidence < 70) return false;
+  const useful = [...text].filter(
+    (char) => /[A-Za-z0-9]/.test(char) || PUNCTUATION.test(char),
+  ).length;
+  return useful / Math.max(1, text.length) >= 0.6;
+}
+
 export interface OcrLayoutResult {
   pages: OcrLayoutPage[];
   averageConfidence: number;
@@ -468,16 +579,9 @@ export async function runOcrLayout(
       rendered.canvas.width = 0;
       rendered.canvas.height = 0;
 
-      // Tesseract bounding boxes are already top-down (image coordinates).
-      const lines: OcrLayoutLine[] = ocr.lines
-        .filter((line) => line.confidence >= 35)
-        .map((line) => ({
-          text: line.text,
-          x: line.x0 * scaleX,
-          endX: line.x1 * scaleX,
-          size: Math.max(6, (line.y1 - line.y0) * scaleY * 0.9),
-          y: line.y0 * scaleY,
-        }));
+      // Rebuild lines from recognized WORDS (not Tesseract's line boxes,
+      // which span columns on cards and merge unrelated text).
+      const lines = buildLayoutLines(ocr.words, scaleX, scaleY);
       pages.push({
         pageNumber,
         widthPt: rendered.widthPt,

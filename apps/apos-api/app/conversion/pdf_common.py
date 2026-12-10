@@ -212,6 +212,29 @@ def _heading_level(
     return None
 
 
+def _single_cell_row_spill(rows: list[list[str]]) -> tuple[int, int]:
+    """Count leading/trailing rows that carry text in a single cell.
+
+    pdfplumber often absorbs page titles above a ruled table into the grid;
+    those rows appear as degenerate one-cell rows. They belong in the
+    paragraph flow, so the caller moves them out of the table.
+    """
+
+    def filled_cells(row: list[str]) -> int:
+        return sum(1 for cell in row if str(cell or "").strip())
+
+    lead = 0
+    while lead < len(rows) and filled_cells(rows[lead]) <= 1:
+        lead += 1
+    trail = 0
+    while (
+        trail < len(rows) - lead
+        and filled_cells(rows[len(rows) - 1 - trail]) <= 1
+    ):
+        trail += 1
+    return lead, trail
+
+
 def _table_rows(table) -> list[list[str]]:
     try:
         raw_rows = table.extract()
@@ -1518,14 +1541,61 @@ def extract_page_structure(
             # "tables" spanning the whole page; keeping their words in the
             # paragraph flow avoids swallowing the page into one cell.
             continue
+
+        # Page titles above a ruled table are often absorbed into the grid as
+        # rows whose text sits in a single cell. They read as degenerate
+        # one-cell rows in Word/Excel, so return them to the paragraph flow.
+        lead, trail = _single_cell_row_spill(rows)
+        if lead + trail >= len(rows):
+            # Every detected row holds at most one text line: this is a text
+            # frame, not a data grid.
+            continue
+        if lead or trail:
+            keep_until = len(rows) - trail if trail else len(rows)
+            rows = rows[lead:keep_until]
+            warnings.append(
+                ConversionWarning(
+                    "table-title-rows-recovered",
+                    f"Page {page_number}: {lead + trail} absorbed title line(s) were "
+                    "moved out of the detected table into the text flow.",
+                )
+            )
+
         try:
             x0, top, x1, bottom = table.bbox
         except Exception:  # noqa: BLE001
             x0 = top = x1 = bottom = 0.0
+
+        plumber_rows = table.rows
+        if lead or trail:
+            keep_until = len(plumber_rows) - trail if trail else len(plumber_rows)
+            kept_plumber_rows = plumber_rows[lead:keep_until]
+            try:
+                kept_tops = [
+                    float(cell[1])
+                    for row in kept_plumber_rows
+                    for cell in row.cells
+                    if cell is not None
+                ]
+                kept_bottoms = [
+                    float(cell[3])
+                    for row in kept_plumber_rows
+                    for cell in row.cells
+                    if cell is not None
+                ]
+                if kept_tops:
+                    top = min(kept_tops)
+                if kept_bottoms:
+                    bottom = max(kept_bottoms)
+            except Exception:  # noqa: BLE001 - geometry nicety only
+                pass
+        else:
+            kept_plumber_rows = plumber_rows
+
         boxes.append((float(x0), float(top), float(x1), float(bottom)))
         coverage: list[tuple[tuple[float, float, float, float], str]] = []
         try:
-            for row_index, plumber_row in enumerate(table.rows):
+            for row_index, plumber_row in enumerate(kept_plumber_rows):
                 for column_index, plumber_cell in enumerate(plumber_row.cells):
                     if plumber_cell is None:
                         continue
@@ -1549,6 +1619,10 @@ def extract_page_structure(
             coverage = []
         table_coverage.append(coverage)
         all_coverage.extend(coverage)
+        cell_colors = _table_cell_colors(table, words)
+        if cell_colors and (lead or trail):
+            keep_until = len(cell_colors) - trail if trail else len(cell_colors)
+            cell_colors = cell_colors[lead:keep_until]
         tables.append(
             PageTable(
                 rows=rows,
@@ -1556,7 +1630,7 @@ def extract_page_structure(
                 row_count=len(rows),
                 column_count=max(len(row) for row in rows),
                 column_widths=_table_column_widths(table),
-                cell_colors=_table_cell_colors(table, words),
+                cell_colors=cell_colors,
                 x0=float(x0),
                 x1=float(x1),
                 bottom=float(bottom),
