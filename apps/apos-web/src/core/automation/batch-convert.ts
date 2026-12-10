@@ -6,7 +6,7 @@ import { renderMarkdownToPdf } from "@/core/conversion/markdown-to-pdf";
 import { renderTextToPdf } from "@/core/conversion/text-to-pdf";
 import { sanitizeBaseName, uniqueName } from "@/core/files/file-naming";
 import { detectImageFormat } from "@/core/image/image-engine";
-import { renderOfficeOnLocalService } from "@/core/office/office-client";
+import { renderOfficeToPdf } from "@/core/office/office-to-pdf";
 
 export type BatchKind =
   | "image"
@@ -189,14 +189,14 @@ async function convertItem(
         : item.kind === "xlsx"
           ? "excel-to-pdf"
           : "powerpoint-to-pdf";
-    const result = await renderOfficeOnLocalService(target, item.file, {}, { signal });
+    const result = await renderOfficeToPdf(item.file, target, {}, { signal });
     const bytes = new Uint8Array(await result.output.blob.arrayBuffer());
     return {
       name: result.output.name,
       bytes,
       mimeType: "application/pdf",
       pages: await validatePdfBytes(bytes),
-      mode: "local-service",
+      mode: "browser",
       warnings: result.warnings.map((warning) => warning.message),
       sourceName: item.name,
       sourceId: item.id,

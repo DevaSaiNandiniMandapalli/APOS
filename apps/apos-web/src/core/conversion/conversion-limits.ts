@@ -47,6 +47,12 @@ export const CONVERSION_LIMITS = {
   htmlMaxCharacters: 400_000,
   htmlMaxElements: 50_000,
   htmlPreviewCharacters: 120_000,
+
+  officeMaxBytes: 50 * 1024 * 1024,
+  officeMaxPages: 300,
+  officeMaxSlides: 300,
+  xlsxMaxRows: 20_000,
+  xlsxMaxColumns: 100,
 } as const;
 
 export function pdfToImagesWarning(pageCount: number): string | null {

@@ -17,7 +17,7 @@ import {
 } from "@/core/conversion/conversion-errors";
 import type { ConversionProgress } from "@/core/conversion/conversion-types";
 import { formatBytes } from "@/core/engine/processing-limits";
-import { renderOfficeOnLocalService } from "@/core/office/office-client";
+import { renderOfficeToPdf } from "@/core/office/office-to-pdf";
 import type { OfficeResult } from "@/core/office/office-types";
 
 export function PowerPointToPdfTool() {
@@ -54,7 +54,7 @@ export function PowerPointToPdfTool() {
       if (!/\.pptx$/i.test(next.name)) {
         throw new ConversionError(
           "unsupported-format",
-          "PowerPoint to PDF accepts .pptx files only. Legacy .ppt and ODP require a separate engine.",
+          "PowerPoint to PDF accepts .pptx files only. Legacy .ppt and ODP are not supported by this renderer.",
         );
       }
       const head = new Uint8Array(await next.slice(0, 4).arrayBuffer());
@@ -95,7 +95,7 @@ export function PowerPointToPdfTool() {
     const controller = new AbortController();
     abortRef.current = controller;
     try {
-      const next = await renderOfficeOnLocalService("powerpoint-to-pdf", file, {}, {
+      const next = await renderOfficeToPdf(file, "powerpoint-to-pdf", {}, {
         signal: controller.signal,
         onProgress: setProgress,
       });
@@ -120,14 +120,13 @@ export function PowerPointToPdfTool() {
   return (
     <ToolShell
       title="PowerPoint to PDF"
-      description="Render PPTX slides at their native aspect ratio, preserving text, pictures and simple tables. Animations, transitions, charts, SmartArt and notes are not preserved."
+      description="Render PPTX slides at their native aspect ratio entirely in your browser, placing text, pictures and tables at their slide positions. Animations, transitions, charts, SmartArt and notes are not preserved."
       icon="Presentation"
-      mode="local-service"
+      mode="browser"
       limits={
         <>
-          Up to {formatBytes(50 * 1024 * 1024)} per deck. The APOS conversion service
-          validates the OOXML container, enforces a 120-second timeout and
-          provides a single-use download.
+          Up to {formatBytes(50 * 1024 * 1024)} and 300 slides per deck. The
+          presentation never leaves this browser tab.
         </>
       }
       aside={
@@ -138,8 +137,8 @@ export function PowerPointToPdfTool() {
             </h2>
             <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>Slide order and native slide dimensions.</li>
-              <li>Text boxes and basic run styling.</li>
-              <li>Pictures and simple tables.</li>
+              <li>Text boxes with run styling at their positions.</li>
+              <li>Pictures and simple tables at their positions.</li>
               <li>Output page count equal to slide count.</li>
             </ul>
           </Card>
@@ -150,7 +149,7 @@ export function PowerPointToPdfTool() {
             <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
               Animations, transitions, SmartArt, charts, embedded media, speaker
               notes and exact theme typography are not rendered. Charts and
-              unsupported shapes are counted and reported.
+              unsupported shapes are reported as warnings.
             </p>
           </Card>
         </>
@@ -181,14 +180,14 @@ export function PowerPointToPdfTool() {
         <ToolStep
           step={1}
           title="Choose a PPTX deck"
-          description="The APOS conversion service parses slide geometry, text, pictures and tables."
+          description="APOS parses slide geometry, text, pictures and tables and renders them locally."
         >
           <ConversionDropzone
             accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"
             onFiles={(files) => void addFile(files)}
             disabled={running}
             title="Drop a PPTX presentation"
-            hint="PPTX only · online service"
+            hint="PPTX only · processed in your browser"
             note="No animations, media or external links are fetched."
             icon="Presentation"
             inputLabel="Choose a PPTX presentation"
@@ -204,10 +203,10 @@ export function PowerPointToPdfTool() {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[14px] font-medium text-text">{file.name}</p>
                 <p className="mt-0.5 text-[12.5px] text-muted">
-                  {formatBytes(file.size)} · PPTX · local slide render
+                  {formatBytes(file.size)} · PPTX · rendered in your browser
                 </p>
-                <Badge tone="warning" className="mt-1.5">
-                  APOS renderer, not LibreOffice
+                <Badge tone="success" className="mt-1.5">
+                  No upload · APOS browser renderer
                 </Badge>
               </div>
               <button
@@ -226,8 +225,8 @@ export function PowerPointToPdfTool() {
           >
             <ConversionNote>
               The renderer intentionally avoids claiming PowerPoint fidelity.
-              Unsupported charts, SmartArt, groups, media and notes are reported
-              in the result warnings.
+              Unsupported charts, SmartArt, media and notes are reported in the
+              result warnings, never silently dropped.
             </ConversionNote>
           </ToolStep>
           <Card>
@@ -235,7 +234,7 @@ export function PowerPointToPdfTool() {
               <div>
                 <p className="text-[14px] font-medium text-text">Render PPTX to PDF</p>
                 <p className="mt-0.5 text-[12.5px] text-muted">
-                  Source unchanged · validated PDF · online service
+                  Source unchanged · validated PDF · stays in your browser
                 </p>
               </div>
               <button

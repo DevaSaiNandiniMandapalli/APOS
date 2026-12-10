@@ -15,27 +15,26 @@ export interface OfficeWarning {
 
 export interface OfficeResult {
   target: OfficeTarget;
-  mode: "local-service";
+  mode: "browser";
   output: OfficeOutput;
   warnings: OfficeWarning[];
   summary: Record<string, unknown>;
   durationMs: number;
-  serverDurationMs: number;
 }
 
 export interface OfficeProgress {
-  phase: "preparing" | "uploading" | "processing" | "finalizing";
+  phase: "preparing" | "processing" | "finalizing";
   percent: number;
   message: string;
 }
 
 export interface WordRenderOptions {
-  include_images: boolean;
-  include_tables: boolean;
+  includeImages: boolean;
+  includeTables: boolean;
 }
 
 export interface WorkbookRenderOptions {
-  [key: string]: never;
+  repeatHeaderRow: boolean;
 }
 
 export interface DeckRenderOptions {

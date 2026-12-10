@@ -15,9 +15,9 @@ import {
   ConversionError,
   toConversionError,
 } from "@/core/conversion/conversion-errors";
-import type { ConversionProgress } from "@/core/conversion/conversion-types";
 import { formatBytes } from "@/core/engine/processing-limits";
-import { renderOfficeOnLocalService } from "@/core/office/office-client";
+import { renderOfficeToPdf } from "@/core/office/office-to-pdf";
+import type { ConversionProgress } from "@/core/conversion/conversion-types";
 import type { OfficeResult } from "@/core/office/office-types";
 
 export function WordToPdfTool() {
@@ -56,7 +56,7 @@ export function WordToPdfTool() {
       if (!/\.docx$/i.test(next.name)) {
         throw new ConversionError(
           "unsupported-format",
-          "Word to PDF accepts .docx files only. Legacy .doc and ODT/RTF require a separate engine.",
+          "Word to PDF accepts .docx files only. Legacy .doc and ODT/RTF are not supported by this renderer.",
         );
       }
       const head = new Uint8Array(await next.slice(0, 4).arrayBuffer());
@@ -97,10 +97,10 @@ export function WordToPdfTool() {
     const controller = new AbortController();
     abortRef.current = controller;
     try {
-      const next = await renderOfficeOnLocalService(
-        "word-to-pdf",
+      const next = await renderOfficeToPdf(
         file,
-        { include_images: includeImages, include_tables: includeTables },
+        "word-to-pdf",
+        { includeImages, includeTables },
         { signal: controller.signal, onProgress: setProgress },
       );
       objectUrlRef.current = next.output.objectUrl;
@@ -124,14 +124,14 @@ export function WordToPdfTool() {
   return (
     <ToolShell
       title="Word to PDF"
-      description="Render DOCX text, headings, simple lists, tables and inline images to PDF using the APOS content renderer. This is not a Word-identical layout clone."
+      description="Render DOCX headings, text, lists, tables and inline images to a paginated PDF entirely in your browser. This is a content renderer, not a Word-identical layout clone."
       icon="FileType2"
-      mode="local-service"
+      mode="browser"
       limits={
         <>
-          Up to {formatBytes(50 * 1024 * 1024)} per DOCX. The APOS conversion service
-          isolates the upload, enforces a 120-second timeout and deletes the
-          temporary files.
+          Up to {formatBytes(50 * 1024 * 1024)} per DOCX. The document never
+          leaves this browser tab; rendering uses the bundled APOS engine and
+          fonts, and the result is validated before download.
         </>
       }
       aside={
@@ -143,9 +143,9 @@ export function WordToPdfTool() {
             <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
               <li>Headings and paragraph text.</li>
               <li>Basic bold, italic and underline runs.</li>
-              <li>Simple bullet/numbered lists.</li>
-              <li>Tables with basic cell content and grid.</li>
-              <li>Inline images and page breaks.</li>
+              <li>Bullet and numbered lists, including nesting.</li>
+              <li>Tables with merged cells and a repeating header.</li>
+              <li>Inline images, page breaks, headers and footers.</li>
             </ul>
           </Card>
           <Card className="border-warning/30 bg-warning-soft/40">
@@ -153,10 +153,9 @@ export function WordToPdfTool() {
               Not layout-identical
             </h2>
             <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
-              Exact Word pagination, columns, headers/footers, text boxes,
-              footnotes, fields, tracked changes and advanced numbering are not
-              preserved. LibreOffice is not installed; Office to PDF remains
-              Conditional.
+              Exact Word pagination, columns, text-box positioning, footnotes,
+              fields and tracked changes are approximated and reported as
+              warnings, never silently dropped.
             </p>
           </Card>
         </>
@@ -188,14 +187,14 @@ export function WordToPdfTool() {
         <ToolStep
           step={1}
           title="Choose a DOCX document"
-          description="The file is converted on the APOS conversion service; macro-enabled and legacy formats are rejected."
+          description="The file is rendered locally in your browser; macro-enabled and legacy formats are rejected."
         >
           <ConversionDropzone
             accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
             onFiles={(files) => void addFile(files)}
             disabled={running}
             title="Drop a DOCX document"
-            hint="DOCX only · online service"
+            hint="DOCX only · processed in your browser"
             note="Content-focused renderer, not a layout clone."
             icon="FileType2"
             inputLabel="Choose a DOCX document"
@@ -211,10 +210,10 @@ export function WordToPdfTool() {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[14px] font-medium text-text">{file.name}</p>
                 <p className="mt-0.5 text-[12.5px] text-muted">
-                  {formatBytes(file.size)} · DOCX · converted online
+                  {formatBytes(file.size)} · DOCX · rendered in your browser
                 </p>
-                <Badge tone="warning" className="mt-1.5">
-                  APOS renderer, not LibreOffice
+                <Badge tone="success" className="mt-1.5">
+                  No upload · APOS browser renderer
                 </Badge>
               </div>
               <button
@@ -254,9 +253,9 @@ export function WordToPdfTool() {
               </label>
             </div>
             <ConversionNote>
-              The output is validated by reopening it with pypdf and checking
-              page count and extractable text. Unsupported features are reported
-              as warnings, not silently promised.
+              The output is validated by reopening it and checking page count
+              before download. Unsupported features are reported as warnings,
+              not silently promised.
             </ConversionNote>
           </ToolStep>
           <Card>
@@ -264,7 +263,7 @@ export function WordToPdfTool() {
               <div>
                 <p className="text-[14px] font-medium text-text">Render DOCX to PDF</p>
                 <p className="mt-0.5 text-[12.5px] text-muted">
-                  Source unchanged · validated PDF · online service
+                  Source unchanged · validated PDF · stays in your browser
                 </p>
               </div>
               <button

@@ -2,14 +2,15 @@
  * APOS Chat Convert - intent executor.
  *
  * Runs a parsed ChatIntent against the real APOS processing cores (the same
- * code paths the individual tool pages use): browser-local PDF/image cores
- * where possible, the APOS online conversion service for Office and PDF->Office
- * conversions. Nothing is simulated; failures surface as honest errors.
+ * code paths the individual tool pages use): browser-local PDF/image cores,
+ * the browser-side Office renderer, and the APOS online conversion service
+ * for PDF->Office conversions. Nothing is simulated; failures surface as
+ * honest errors.
  */
 
 import { ConversionError } from "@/core/conversion/conversion-errors";
 import { convertOnLocalService } from "@/core/conversion/server-client";
-import { renderOfficeOnLocalService } from "@/core/office/office-client";
+import { renderOfficeToPdf } from "@/core/office/office-to-pdf";
 import { createPdfFromImages } from "@/core/conversion/images-to-pdf";
 import { renderTextToPdf } from "@/core/conversion/text-to-pdf";
 import { renderMarkdownToPdf } from "@/core/conversion/markdown-to-pdf";
@@ -106,7 +107,6 @@ async function pageCountOf(bytes: Uint8Array): Promise<number> {
 async function runConvertToPdf(files: File[]): Promise<ChatRunResult> {
   const outputs: ChatOutputFile[] = [];
   const warnings: string[] = [];
-  let serviceUsed = false;
 
   const images = files.filter((file) => chatFileKind(file.name, file.type) === "image");
   if (images.length > 0) {
@@ -140,8 +140,7 @@ async function runConvertToPdf(files: File[]): Promise<ChatRunResult> {
       if (kind === "word" || kind === "excel" || kind === "powerpoint") {
         const target =
           kind === "word" ? "word-to-pdf" : kind === "excel" ? "excel-to-pdf" : "powerpoint-to-pdf";
-        const result = await renderOfficeOnLocalService(target, file, {});
-        serviceUsed = true;
+        const result = await renderOfficeToPdf(file, target, {});
         outputs.push({
           name: result.output.name,
           mimeType: result.output.mimeType,
@@ -181,8 +180,8 @@ async function runConvertToPdf(files: File[]): Promise<ChatRunResult> {
     operation: "Convert to PDF",
     outputs,
     warnings,
-    summary: `${outputs.length} PDF${outputs.length === 1 ? "" : "s"} created${serviceUsed ? " (Office files rendered on the APOS online conversion service)" : " locally in your browser"}.`,
-    serviceUsed,
+    summary: `${outputs.length} PDF${outputs.length === 1 ? "" : "s"} created locally in your browser.`,
+    serviceUsed: false,
   };
 }
 
