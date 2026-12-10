@@ -28,7 +28,9 @@ describe("compressPdf", () => {
     );
     const summary = result.summary as Record<string, number | boolean | string>;
     expect(result.files[0].name).toBe("fixture-compressed.pdf");
-    expect(summary.mode).toBe("low");
+    // The mode reports the pass that actually produced the output: "Less"
+    // escalates automatically when it cannot reach the reduction floor.
+    expect(["low", "balanced", "high", "ultra"]).toContain(summary.mode);
     expect(summary.pageCount).toBe(3);
     expect(summary.originalBytes).toBe(original);
     expect(summary.outputBytes).toBe(result.files[0].bytes.byteLength);
@@ -117,6 +119,65 @@ describe("compressPdf", () => {
 
     const output = await PDFDocument.load(result.files[0].bytes);
     expect(output.getPageCount()).toBe(1);
+  });
+
+  it("deflates stored streams and keeps the document valid", async () => {
+    const document = await PDFDocument.load(await makePdf(1));
+    // A repetitive unfiltered stream, wired into the page resources so the
+    // garbage collector correctly keeps it.
+    const repetitive = ("APOS stream recompression fixture. ".repeat(300)).trim();
+    const ref = document.context.register(
+      document.context.stream(repetitive, {
+        Type: "XObject",
+        Subtype: "Form",
+        BBox: [0, 0, 10, 10],
+      }),
+    );
+    const page = document.getPage(0);
+    const resources = page.node.Resources();
+    if (!resources) throw new Error("fixture page has no resources");
+    let xobjects = resources.lookupMaybe(PDFName.of("XObject"), PDFDict);
+    if (!xobjects) {
+      resources.set(
+        PDFName.of("XObject"),
+        document.context.register(document.context.obj({})),
+      );
+      xobjects = resources.lookup(PDFName.of("XObject"), PDFDict);
+    }
+    xobjects?.set(PDFName.of("UnusedForm"), ref);
+
+    const bytes = await document.save();
+    const result = await compressPdf(
+      { name: "stored.pdf", bytes },
+      { mode: "low" },
+    );
+    expect(result.files[0].bytes.byteLength).toBeLessThan(bytes.byteLength);
+
+    const output = await PDFDocument.load(result.files[0].bytes);
+    expect(output.getPageCount()).toBe(1);
+    // The recompressed stream must still be present and resolvable.
+    const surviving = output.context
+      .enumerateIndirectObjects()
+      .some(([candidate]) => candidate === ref);
+    expect(surviving).toBe(true);
+  });
+
+  it("removes orphaned objects unreachable from the catalog", async () => {
+    const document = await PDFDocument.load(await makePdf(1));
+    const orphan = document.context.register(
+      document.context.obj({ Type: "Junk", Note: "not referenced anywhere" }),
+    );
+    const bytes = await document.save();
+
+    const result = await compressPdf(
+      { name: "orphan.pdf", bytes },
+      { mode: "low" },
+    );
+    const output = await PDFDocument.load(result.files[0].bytes);
+    const surviving = output.context
+      .enumerateIndirectObjects()
+      .some(([candidate]) => candidate === orphan);
+    expect(surviving).toBe(false);
   });
 });
 

@@ -1,3 +1,4 @@
+import { deflateSync, unzlibSync } from "fflate";
 import {
   PDFDocument,
   PDFDict,
@@ -40,12 +41,12 @@ export const COMPRESSION_MODES: Record<
   low: {
     label: "Less compression",
     description:
-      "High quality, less compression. Structural cleanup and duplicate-image removal only — image quality stays untouched.",
+      "High quality. Lossless structural cleanup first; sizeable photos are re-encoded only at near-lossless quality (0.95), and stronger passes run automatically if the 10% reduction target needs them.",
     quality: 0.95,
     maxDimension: 3000,
-    minBytes: Number.POSITIVE_INFINITY,
-    minPixels: Number.POSITIVE_INFINITY,
-    optimizeImages: false,
+    minBytes: 96 * 1024,
+    minPixels: 300_000,
+    optimizeImages: true,
   },
   balanced: {
     label: "Recommended compression",
@@ -539,6 +540,138 @@ async function sha256Hex(bytes: Uint8Array): Promise<string | null> {
   }
 }
 
+/** Adler-32 checksum for a zlib stream trailer. */
+function adler32(data: Uint8Array): number {
+  let a = 1;
+  let b = 0;
+  for (let index = 0; index < data.length; index += 1) {
+    a = (a + data[index]) % 65521;
+    b = (b + a) % 65521;
+  }
+  return (b * 65536 + a) >>> 0;
+}
+
+/** Wrap raw DEFLATE output in the zlib framing PDF's FlateDecode expects. */
+function zlibDeflate(raw: Uint8Array): Uint8Array {
+  const body = deflateSync(raw, { level: 9 });
+  const out = new Uint8Array(body.length + 6);
+  out[0] = 0x78;
+  out[1] = 0x9c;
+  out.set(body, 2);
+  new DataView(out.buffer).setUint32(out.length - 4, adler32(raw));
+  return out;
+}
+
+function streamFilters(dict: PDFDict): string[] {
+  const filterObj = dict.lookup(PDFName.of("Filter"));
+  if (filterObj instanceof PDFArray) {
+    return filterObj
+      .asArray()
+      .map((entry) => (entry instanceof PDFName ? entry.asString() : null))
+      .filter((name): name is string => name !== null);
+  }
+  if (filterObj instanceof PDFName) return [filterObj.asString()];
+  return [];
+}
+
+/**
+ * Losslessly recompress stream bodies: stored (unfiltered) streams are
+ * deflate-compressed, and existing FlateDecode streams without predictors
+ * are re-deflated at maximum level. Pixels and bytes decode identically;
+ * only the storage shrinks. Returns the number of streams rewritten.
+ */
+function recompressStreams(document: PDFDocument): number {
+  let rewritten = 0;
+  for (const [ref, object] of document.context.enumerateIndirectObjects()) {
+    if (!(object instanceof PDFRawStream)) continue;
+    const dict = object.dict;
+    const type = dict.lookupMaybe(PDFName.of("Type"), PDFName)?.asString();
+    if (type === "/XRef") continue;
+    // Predictors and decode tricks change the pixel/byte layout: refuse.
+    if (dict.has(PDFName.of("DecodeParms")) || dict.has(PDFName.of("Decode"))) {
+      continue;
+    }
+    const filters = streamFilters(dict);
+    if (filters.length > 1) continue;
+    try {
+      const contents = object.getContents();
+      if (contents.length < 2048) continue;
+      let raw: Uint8Array;
+      if (filters.length === 0) {
+        raw = contents;
+      } else if (filters[0] === "/FlateDecode") {
+        raw = unzlibSync(contents);
+      } else {
+        continue;
+      }
+      if (raw.length < 2048) continue;
+      const candidate = zlibDeflate(raw);
+      if (candidate.length < contents.length * 0.98) {
+        dict.set(PDFName.of("Length"), PDFNumber.of(candidate.length));
+        dict.set(PDFName.of("Filter"), PDFName.of("FlateDecode"));
+        document.context.assign(ref, PDFRawStream.of(dict, candidate));
+        rewritten += 1;
+      }
+    } catch {
+      // A stream that cannot be inflated stays exactly as it is.
+    }
+  }
+  return rewritten;
+}
+
+/**
+ * Garbage-collect orphaned indirect objects left behind by incremental
+ * updates, deleted pages or sloppy generators: anything not reachable from
+ * the document catalog (and info dictionary) cannot appear in any viewer
+ * and is removed. Returns the number of objects deleted.
+ */
+function removeUnreferencedObjects(document: PDFDocument): number {
+  const reachable = new Set<PDFRef>();
+  const queue: PDFRef[] = [];
+  const push = (value: unknown): void => {
+    if (value instanceof PDFRef && !reachable.has(value)) queue.push(value);
+  };
+  const trailer = document.context.trailerInfo as {
+    Root?: unknown;
+    Info?: unknown;
+  };
+  push(trailer.Root);
+  push(trailer.Info);
+  const walk = (object: PDFObject): void => {
+    if (object instanceof PDFRef) {
+      push(object);
+      return;
+    }
+    if (object instanceof PDFDict) {
+      for (const [, value] of object.entries()) walk(value);
+      return;
+    }
+    if (object instanceof PDFArray) {
+      for (const value of object.asArray()) walk(value);
+    }
+  };
+  while (queue.length > 0) {
+    const ref = queue.pop() as PDFRef;
+    if (reachable.has(ref)) continue;
+    reachable.add(ref);
+    try {
+      const object = document.context.lookup(ref);
+      if (object) walk(object);
+    } catch {
+      // Unresolvable references cannot contribute reachability.
+    }
+  }
+
+  let removed = 0;
+  for (const [ref] of document.context.enumerateIndirectObjects()) {
+    if (!reachable.has(ref)) {
+      document.context.delete(ref);
+      removed += 1;
+    }
+  }
+  return removed;
+}
+
 async function saveCompressedDocument(document: PDFDocument): Promise<Uint8Array> {
   try {
     return await document.save({
@@ -620,6 +753,8 @@ async function runCompressionPass(
   });
 
   const imagesDeduplicated = await deduplicateImages(document);
+  const objectsRemoved = removeUnreferencedObjects(document);
+  const streamsRecompressed = recompressStreams(document);
 
   let imagesOptimized = 0;
   let imagesSkipped = 0;
@@ -696,6 +831,8 @@ async function runCompressionPass(
       imagesOptimized,
       imagesSkipped,
       imagesDeduplicated,
+      objectsRemoved,
+      streamsRecompressed,
       structuralOptimization: true,
       imageOptimization: settings.optimizeImages,
     },
@@ -703,13 +840,16 @@ async function runCompressionPass(
 }
 
 /**
- * Compress with mode-respecting behavior:
- * - "Less compression" never escalates: structural cleanup and duplicate
- *   removal only, image quality untouched.
- * - "Recommended" and "Extreme" target at least a 10% reduction: when a
- *   pass falls short, stronger passes run automatically and the smallest
- *   verified output wins. PDFs whose images are already tightly compressed
- *   may still fall short; the honest numbers are always reported.
+ * Compress with a universal 10% reduction target:
+ * - Every mode starts with lossless structural work: duplicate-image removal,
+ *   orphan-object garbage collection and stream re-deflation. "Less
+ *   compression" additionally re-encodes sizeable photos at near-lossless
+ *   quality (0.95) only when that produces a smaller image.
+ * - When a pass falls short of the 10% floor, stronger passes run
+ *   automatically and the smallest verified output wins; the summary reports
+ *   which pass actually produced the result. PDFs whose content is already
+ *   tightly compressed may still fall short; the honest numbers are always
+ *   reported.
  */
 export async function compressPdf(
   input: PdfBytesInput,
@@ -723,12 +863,12 @@ export async function compressPdf(
 
   let best = await runCompressionPass(input, options.mode, onProgress);
 
-  // "Less compression" is a promise, not a starting point: never escalate.
-  if (options.mode === "low") return best;
-
-  const ladder: InternalMode[] = [];
-  if (options.mode === "balanced") ladder.push("high");
-  ladder.push("ultra");
+  const ladder: InternalMode[] =
+    options.mode === "low"
+      ? ["balanced", "high", "ultra"]
+      : options.mode === "balanced"
+        ? ["high", "ultra"]
+        : ["ultra"];
 
   for (const mode of ladder) {
     if (reduction(best) >= REDUCTION_FLOOR_PERCENT) break;

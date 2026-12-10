@@ -174,7 +174,7 @@ export const inventories: ProjectInventory[] = [
       { name: "Split / extract", source: "split.html", engine: "pdf-lib", input: "PDF", output: "PDF", mode: "browser", status: "verified" },
       { name: "Rotate", source: "rotate.html", engine: "pdf-lib", input: "PDF", output: "PDF", mode: "browser", status: "verified" },
       { name: "Protect", source: "protect.html", engine: "custom RC4-128 (pdf-lib)", input: "PDF", output: "PDF", mode: "browser", status: "verified", note: "Legacy RC4-128; cryptographically weak by current standards." },
-      { name: "Compress", source: "compress.html", engine: "pdf-lib + PDF.js", input: "PDF", output: "PDF", mode: "browser", status: "runs-unverified", note: "Medium/heavy modes rasterize pages; text and links are lost." },
+      { name: "Compress", source: "compress.html", engine: "pdf-lib + PDF.js", input: "PDF", output: "PDF", mode: "browser", status: "runs-unverified", note: "Lossless cleanup + image re-encode; text, links and forms stay intact." },
       { name: "Reorder", source: "reorder.html", engine: "pdf-lib", input: "PDF", output: "PDF", mode: "browser", status: "runs-unverified" },
       { name: "Image to PDF", source: "image-to-pdf.html", engine: "pdf-lib", input: "Images", output: "PDF", mode: "browser", status: "runs-unverified" },
       { name: "PDF to image", source: "pdf-to-image.html", engine: "PDF.js + JSZip", input: "PDF", output: "PNG/JPEG", mode: "browser", status: "runs-unverified" },

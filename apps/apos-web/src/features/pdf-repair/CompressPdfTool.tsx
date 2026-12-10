@@ -78,7 +78,7 @@ export function CompressPdfTool() {
   }> = [
     { id: "high", title: "Extreme compression", subtitle: "Less quality, high compression" },
     { id: "balanced", title: "Recommended compression", subtitle: "Good quality, good compression" },
-    { id: "low", title: "Less compression", subtitle: "High quality, less compression" },
+    { id: "low", title: "Less compression", subtitle: "High quality, targets 10%+" },
   ];
 
   return (
@@ -90,9 +90,9 @@ export function CompressPdfTool() {
       limits={
         <>
           Up to {formatBytes(PROCESSING_LIMITS.maxFileBytes)} and{" "}
-          {PROCESSING_LIMITS.maxPagesPerFile} pages. Recommended and Extreme
-          target at least 10% reduction with automatic stronger passes; Less
-          compression keeps every image pixel untouched.
+          {PROCESSING_LIMITS.maxPagesPerFile} pages. Every mode targets at
+          least 10% reduction: lossless cleanup first, with automatic stronger
+          passes when needed and the smallest verified result wins.
         </>
       }
     >
