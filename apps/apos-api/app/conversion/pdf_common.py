@@ -235,6 +235,50 @@ def _single_cell_row_spill(rows: list[list[str]]) -> tuple[int, int]:
     return lead, trail
 
 
+def _dedupe_glyph_copies(
+    chars: list[dict], y_window: float = 8.0, x_grid: float = 0.6
+) -> tuple[list[dict], int]:
+    """Collapse glyphs re-painted on top of each other by text-effect layers.
+
+    Designer exports (Canva, Word glow/shadow effects) often fake bold or
+    glow by painting every glyph several to dozens of times at (nearly) the
+    same x with sub-point vertical offsets. The copies poison extraction with
+    tripled letters, shredded words and interleaved lines. The first paint in
+    stream order is the real text; later paints of the same glyph at the same
+    position within a small vertical window are effect copies and are dropped.
+    The window chains through the stack so an entire glow column collapses.
+    """
+    last_seen_y: dict[tuple[str, int, float], float] = {}
+    kept: list[dict] = []
+    removed = 0
+    for char in chars:
+        text = str(char.get("text") or "")
+        if not text.strip():
+            kept.append(char)
+            continue
+        try:
+            x = float(char.get("x0") or 0.0)
+            y = float(char.get("top") or 0.0)
+            size = round(float(char.get("size") or 0.0), 1)
+        except (TypeError, ValueError):
+            kept.append(char)
+            continue
+        bucket = round(x / x_grid)
+        duplicate = False
+        for offset in (-1, 0, 1):
+            previous_y = last_seen_y.get((text, bucket + offset, size))
+            if previous_y is not None and abs(y - previous_y) < y_window:
+                duplicate = True
+                last_seen_y[(text, bucket + offset, size)] = y
+                break
+        if duplicate:
+            removed += 1
+            continue
+        last_seen_y[(text, bucket, size)] = y
+        kept.append(char)
+    return kept, removed
+
+
 def _table_rows(table) -> list[list[str]]:
     try:
         raw_rows = table.extract()
@@ -1501,8 +1545,27 @@ def extract_page_structure(
     height = float(plumber_page.height)
     structure = PageStructure(page_number=page_number, width=width, height=height)
 
+    # Collapse glow/shadow glyph copies before word extraction so effect
+    # layers never reach the text reconstruction.
+    deduped_chars = plumber_page.chars
+    if deduped_chars:
+        deduped_chars, removed_paints = _dedupe_glyph_copies(deduped_chars)
+        if removed_paints > 0:
+            warnings.append(
+                ConversionWarning(
+                    "overlay-layers-removed",
+                    f"Page {page_number}: {removed_paints} duplicate glyph paints "
+                    "from text effect layers (bold/glow copies) were removed "
+                    "before reconstruction.",
+                )
+            )
+
     try:
-        words = plumber_page.extract_words(
+        # Page.extract_words always feeds the page's own (undeduped) chars to
+        # pdfplumber.utils.extract_words, so call the utility directly with
+        # the deduped glyph list.
+        words = pdfplumber.utils.extract_words(
+            deduped_chars,
             extra_attrs=["size", "fontname", "non_stroking_color"],
             keep_blank_chars=False,
         )

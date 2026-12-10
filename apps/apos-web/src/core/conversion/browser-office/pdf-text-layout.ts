@@ -107,7 +107,7 @@ export async function extractLayoutDocument(
       pageNumber,
       width: viewport.width,
       height: viewport.height,
-      lines: clusterLines(raw),
+      lines: clusterLines(dedupeOverlayItems(raw)),
     });
     page.cleanup();
   }
@@ -124,9 +124,48 @@ export async function extractLayoutDocument(
   return { pages, bodySize, totalCharacters };
 }
 
+/**
+ * Collapse glyphs re-painted on top of each other by text-effect layers.
+ * Designer exports (Canva, Word glow/shadow effects) paint every glyph
+ * several to dozens of times at (nearly) the same x with sub-point vertical
+ * offsets, which would otherwise shred the extracted text into tripled
+ * letters and interleaved lines. The first paint in stream order is the real
+ * text; later paints of the same glyph within a small vertical window are
+ * effect copies and are dropped. The window chains through the stack so an
+ * entire glow column collapses.
+ */
+function dedupeOverlayItems(items: RawItem[]): RawItem[] {
+  const Y_WINDOW = 8;
+  const X_GRID = 0.6;
+  const lastSeenY = new Map<string, number>();
+  const kept: RawItem[] = [];
+  for (const item of items) {
+    if (item.text.trim().length === 0) {
+      kept.push(item);
+      continue;
+    }
+    const sizeKey = item.size.toFixed(1);
+    const bucket = Math.round(item.x / X_GRID);
+    let duplicate = false;
+    for (let offset = -1; offset <= 1; offset += 1) {
+      const key = `${item.text}|${bucket + offset}|${sizeKey}`;
+      const previousY = lastSeenY.get(key);
+      if (previousY !== undefined && Math.abs(item.y - previousY) < Y_WINDOW) {
+        // Update the anchor so a whole glow stack chains into one drop.
+        lastSeenY.set(key, item.y);
+        duplicate = true;
+        break;
+      }
+    }
+    if (duplicate) continue;
+    lastSeenY.set(`${item.text}|${bucket}|${sizeKey}`, item.y);
+    kept.push(item);
+  }
+  return kept;
+}
+
 /** Group raw items into visual lines by vertical proximity. */
-function clusterLines(items: RawItem[]): LayoutLine[] {
-  const lines: LayoutLine[] = [];
+function clusterLines(items: RawItem[]): LayoutLine[] {  const lines: LayoutLine[] = [];
   let current: RawItem[] = [];
   let currentY = Number.NaN;
   let tolerance = 3;
