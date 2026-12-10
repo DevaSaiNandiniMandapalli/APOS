@@ -6,6 +6,7 @@ import { buildMarkdownBlocks } from "@/core/markdown/pdf-structure";
 import { extractPdfPages } from "@/core/markdown/pdf-text-model";
 import { safeLinkUrl } from "@/core/markdown/pdf-markdown";
 import type {
+  PdfImageReference,
   PdfMarkdownBlock,
   PdfMarkdownOptions,
   PdfMarkdownProgress,
@@ -113,7 +114,29 @@ function imageReference(page: number, image: { index: number; width?: number; he
       : "dimensions unavailable";
   return `<figure class="image-ref" data-page="${page}"><figcaption>Image reference: page ${page}, image ${image.index}, ${escapeHtml(
     dimensions,
-  )}. Binary image export is not available in this phase.</figcaption></figure>`;
+  )}. The image could not be decoded in this browser.</figcaption></figure>`;
+}
+
+/**
+ * Render an image block. Decoded images become real <img> elements; a
+ * header photo (upper part of the page, right of centre) floats right so
+ * the section reads like the source layout. Undecoded images fall back to
+ * a positioned reference note.
+ */
+function imageBlock(page: PdfPageModel, image: PdfImageReference): string {
+  if (!image.dataUrl) return imageReference(page.pageNumber, image);
+  const dimensions =
+    image.width && image.height
+      ? ` width="${image.width}" height="${image.height}"`
+      : "";
+  const floatsRight =
+    image.y1 !== undefined &&
+    image.x0 !== undefined &&
+    page.width > 0 &&
+    image.y1 <= page.height * 0.35 &&
+    image.x0 >= page.width * 0.45;
+  const classes = floatsRight ? "image-embed image-side" : "image-embed";
+  return `<figure class="${classes}" data-page="${page.pageNumber}"><img src="${image.dataUrl}" alt="Image from page ${page.pageNumber}"${dimensions} loading="lazy" /></figure>`;
 }
 
 function pageMarker(page: number, mode: PdfMarkdownOptions["pageMarkerMode"]): string {
@@ -164,7 +187,7 @@ function renderPage(
       const table = renderTable(block.table);
       if (table) content.push(table);
     } else if (block.kind === "image") {
-      content.push(imageReference(page.pageNumber, block.image));
+      content.push(imageBlock(page, block.image));
     } else if (block.kind === "heading") {
       const level = Math.min(3, Math.max(1, block.level ?? 1));
       content.push(
@@ -215,6 +238,11 @@ table { width: 100%; border-collapse: collapse; margin: .8rem 0; font-size: .92r
 th, td { border: 1px solid #cfd4dc; padding: .4rem .5rem; text-align: left; vertical-align: top; }
 th { background: #f2f4f7; font-weight: 650; }
 .image-ref { margin: .8rem 0; padding: .6rem .75rem; border-left: 3px solid #b42318; background: #fff5f4; color: #5f2b25; font-size: .85rem; }
+.image-embed { margin: .8rem 0; }
+.image-embed img { max-width: 100%; height: auto; border-radius: 4px; }
+.image-embed.image-side { float: right; margin: 0 0 .75rem .9rem; }
+.page { overflow-wrap: break-word; }
+.page::after { content: ""; display: block; clear: both; }
 .empty-page { color: #6b7280; font-style: italic; }
 @media print {
   html, body { background: #fff; }

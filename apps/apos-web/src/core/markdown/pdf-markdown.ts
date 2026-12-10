@@ -5,6 +5,7 @@ import { sanitizeBaseName } from "@/core/files/file-naming";
 import { buildMarkdownBlocks } from "./pdf-structure";
 import { extractPdfPages } from "./pdf-text-model";
 import type {
+  PdfImageReference,
   PdfMarkdownBlock,
   PdfMarkdownOptions,
   PdfMarkdownProgress,
@@ -88,12 +89,19 @@ function pageMarker(page: number, mode: PdfMarkdownOptions["pageMarkerMode"]): s
   return "";
 }
 
-function imageReference(page: number, image: { index: number; width?: number; height?: number }): string {
+function imageReference(page: number, image: PdfImageReference): string {
+  if (image.dataUrl) {
+    return `![Image from page ${page}](${image.dataUrl})`;
+  }
+  const position =
+    image.y0 !== undefined && image.x0 !== undefined
+      ? ` at x ${Math.round(image.x0)}, y ${Math.round(image.y0)}`
+      : "";
   const dimensions =
     image.width && image.height
-      ? `${image.width} × ${image.height} px`
-      : "dimensions unavailable";
-  return `> [Image reference: page ${page}, image ${image.index}, ${dimensions} — binary export is not available in this phase]`;
+      ? `, ${image.width} × ${image.height} px`
+      : "";
+  return `> [Image reference: page ${page}, image ${image.index}${position}${dimensions} — the image could not be decoded in this browser]`;
 }
 
 /**
@@ -205,7 +213,13 @@ export function validateMarkdownOutput(markdown: string): void {
       "The generated Markdown contained unsafe HTML and was rejected.",
     );
   }
-  if (/(^|[^\\])\]\((?:javascript|data|file|vbscript):/i.test(markdown)) {
+  // Image data URLs are allowed; any other data: or executable scheme in
+  // link syntax is rejected.
+  if (
+    /(^|[^\\])\]\((?:javascript|file|vbscript):|(^|[^\\])\]\(data:(?!image\/(?:png|jpeg|jpg|gif|webp);base64,)/i.test(
+      markdown,
+    )
+  ) {
     throw new ConversionError(
       "output-invalid",
       "The generated Markdown contained an unsafe link and was rejected.",

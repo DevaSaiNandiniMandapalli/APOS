@@ -1,6 +1,7 @@
 import { CONVERSION_LIMITS } from "@/core/conversion/conversion-limits";
 import type { ConversionWarning } from "@/core/conversion/conversion-types";
 import type {
+  PdfImageReference,
   PdfLine,
   PdfMarkdownBlock,
   PdfMarkdownOptions,
@@ -770,11 +771,20 @@ export function buildMarkdownBlocks(
       warnings,
       page.pageNumber,
     );
+    // The document's own right margin, derived from the widest line.
+    // Wrap detection keys off this rather than a fixed fraction of the
+    // page width: resume text blocks often stop well short of the paper
+    // edge, and dates squeeze the usable column further.
+    const rightEdge = Math.max(
+      page.width * 0.5,
+      ...textLines.map((line) => line.x1),
+    );
     const pageBlocks: PdfMarkdownBlock[] = [];
 
     type Element =
       | { kind: "line"; y: number; line: PdfLine }
-      | { kind: "table"; y: number; table: PdfTable };
+      | { kind: "table"; y: number; table: PdfTable }
+      | { kind: "image"; y: number; image: PdfImageReference };
     const elements: Element[] = ordered.map((line) => ({
       kind: "line" as const,
       y: line.y,
@@ -782,6 +792,18 @@ export function buildMarkdownBlocks(
     }));
     for (const table of tables) {
       elements.push({ kind: "table" as const, y: table.top, table });
+    }
+    // Images sit at exact page positions; insert each one before the
+    // first element lower on the page regardless of column detection
+    // (line order stays untouched, so multi-column reading order is
+    // preserved).
+    for (const image of [...page.images].sort(
+      (first, second) => (first.y0 ?? page.height) - (second.y0 ?? page.height),
+    )) {
+      const y = image.y0 ?? page.height;
+      const at = elements.findIndex((element) => element.y > y);
+      const insertAt = at === -1 ? elements.length : at;
+      elements.splice(insertAt, 0, { kind: "image" as const, y, image });
     }
     if (columns.count === 1) {
       elements.sort((a, b) => a.y - b.y);
@@ -835,6 +857,22 @@ export function buildMarkdownBlocks(
         pageBlocks.push(block);
         blocks.push(block);
         order += 1;
+        continue;
+      }
+      if (element.kind === "image") {
+        flushParagraph();
+        flushList();
+        const block: PdfMarkdownBlock = {
+          kind: "image",
+          page: page.pageNumber,
+          order: order,
+          image: element.image,
+          confidence: "medium",
+        };
+        pageBlocks.push(block);
+        blocks.push(block);
+        order += 1;
+        imageCount += 1;
         continue;
       }
 
@@ -925,15 +963,39 @@ export function buildMarkdownBlocks(
       if (paragraph) {
         const gap = line.y - paragraphLastY;
         const lineHeight = Math.max(8, line.fontSize * 1.2);
-        const sameColumn = line.column === paragraphColumn;
+        // Lines that span several detected columns (-1) belong to the
+        // main flow and merge with either side; distinct narrow columns
+        // only merge with themselves.
+        const sameColumn =
+          line.column === paragraphColumn ||
+          line.column === -1 ||
+          paragraphColumn === -1;
         // Continuation lines start at the paragraph's exact left edge; a
         // new block (title row at the section margin) sits noticeably
         // further left and must not be absorbed.
         const aligned = Math.abs(line.x0 - paragraphX0) < 12;
         // Only wrapped text continues a paragraph: the previous line must
-        // fill most of the content width. Title rows ("Founder & Security
-        // Lead | NxtGenSec") end mid-page and start new blocks.
-        const wrapped = paragraphLastX1 >= page.width * 0.7;
+        // reach the document's right margin. Title rows ("Founder &
+        // Security Lead | NxtGenSec") end mid-page and start new blocks.
+        const wrapped = paragraphLastX1 >= rightEdge - page.width * 0.06;
+        // A short line starting well to the right on the same visual row
+        // is a right-aligned companion (resume dates, "6 Months"), not a
+        // paragraph of its own. Column assignments do not apply here: the
+        // companion shares the row with the text by definition.
+        const sameRowCompanion =
+          gap <= lineHeight * 0.5 &&
+          line.x0 >= paragraphLastX1 + 16 &&
+          normalizeText(line.text).length <= 60 &&
+          !linkUrl &&
+          !paragraph.linkUrl;
+        if (sameRowCompanion) {
+          const previousText = paragraph.text;
+          paragraph.text = joinParagraphText(previousText, line.text);
+          appendRuns(paragraph, previousText, line, page, options.preserveLinks, true);
+          // Keep paragraphLastX1/paragraphLastY on the text line: the next
+          // row must not read as a continuation of the date.
+          continue;
+        }
         if (
           sameColumn &&
           wrapped &&
@@ -972,20 +1034,6 @@ export function buildMarkdownBlocks(
     }
     flushParagraph();
     flushList();
-
-    for (const image of page.images) {
-      const block: PdfMarkdownBlock = {
-        kind: "image",
-        page: page.pageNumber,
-        order: order,
-        image,
-        confidence: "medium",
-      };
-      pageBlocks.push(block);
-      blocks.push(block);
-      order += 1;
-      imageCount += 1;
-    }
 
     const characters = pageBlocks.reduce((sum, block) => {
       if (block.kind === "table") {
@@ -1031,11 +1079,16 @@ export function buildMarkdownBlocks(
     });
   }
   if (imageCount > 0) {
-    warnings.push({
-      code: "image-reference-only",
-      message:
-        "Image references are included, but image binaries are not exported in this phase.",
-    });
+    const embedded = blocks.filter(
+      (block) => block.kind === "image" && block.image.dataUrl,
+    ).length;
+    if (embedded < imageCount) {
+      warnings.push({
+        code: "image-reference-only",
+        message:
+          "Some images could not be decoded and are listed as references with their page position instead.",
+      });
+    }
   }
   return {
     blocks,

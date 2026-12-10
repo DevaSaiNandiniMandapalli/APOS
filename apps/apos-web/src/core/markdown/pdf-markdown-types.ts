@@ -59,6 +59,13 @@ export interface PdfImageReference {
   index: number;
   width?: number;
   height?: number;
+  /** Placed rect on the page (top-down coordinates), when recoverable. */
+  x0?: number;
+  y0?: number;
+  x1?: number;
+  y1?: number;
+  /** Extracted pixels as a PNG data URL, when image export succeeded. */
+  dataUrl?: string;
 }
 
 export interface PdfLine {

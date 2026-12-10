@@ -459,8 +459,8 @@ export function PdfToHtmlTool() {
                       setIncludeImageReferences(checked);
                       setResult(null);
                     }}
-                    label="Include image references"
-                    hint="Image binaries are not exported in this phase."
+                    label="Include images"
+                    hint="Embedded images are extracted and exported with the document; undecodable ones are listed as references."
                   />
                   <ToggleOption
                     checked={headerFooterMode === "flag"}

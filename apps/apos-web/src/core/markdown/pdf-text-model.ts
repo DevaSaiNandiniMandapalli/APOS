@@ -285,18 +285,107 @@ async function selectVisiblePaints(
       selected.push(group.reduce((left, right) => (left.seq > right.seq ? left : right)));
       continue;
     }
-    let best = visible[0];
+    // A repaint group normally keeps a single visible copy, but the group
+    // key deliberately ignores y, so distinct paints of the same glyph -
+    // every "•" bullet of a page shares text, x and height - land in one
+    // group and each has its own visible copy. Cluster the visible copies
+    // by reported position: repaint copies of one paint sit within a band
+    // increment (~1 pt) of each other, while distinct paints sit rows
+    // apart. One survivor per cluster, tie-broken as before.
+    const clusters: Array<NumberedItem[]> = [];
     for (const item of visible) {
-      const bestShift = Math.abs(clips[best.seq]?.bands[0]?.above ?? 0);
-      const itemShift = Math.abs(clips[item.seq]?.bands[0]?.above ?? 0);
-      if (itemShift < bestShift || (itemShift === bestShift && item.seq > best.seq)) {
-        best = item;
-      }
+      const cluster = clusters.find((candidates) =>
+        candidates.some((candidate) => Math.abs(candidate.y - item.y) <= 2.5),
+      );
+      if (cluster) cluster.push(item);
+      else clusters.push([item]);
     }
-    selected.push(best);
+    for (const cluster of clusters) {
+      let best = cluster[0];
+      for (const item of cluster) {
+        const bestShift = Math.abs(clips[best.seq]?.bands[0]?.above ?? 0);
+        const itemShift = Math.abs(clips[item.seq]?.bands[0]?.above ?? 0);
+        if (itemShift < bestShift || (itemShift === bestShift && item.seq > best.seq)) {
+          best = item;
+        }
+      }
+      selected.push(best);
+    }
   }
   selected.sort((first, second) => first.y - second.y || first.x - second.x);
   return selected;
+}
+
+/**
+ * Decode an image XObject into a PNG data URL. pdf.js exposes decoded
+ * images either as an ImageBitmap (newer path) or as raw pixel data with a
+ * colour-kind discriminator (1 = grayscale 1bpp, 2 = RGB, 3 = RGBA).
+ */
+async function imageObjectToDataUrl(
+  obj: unknown,
+  canvas: HTMLCanvasElement,
+): Promise<string | null> {
+  const record = obj as
+    | { width?: unknown; height?: unknown; kind?: unknown; data?: unknown; bitmap?: unknown }
+    | null;
+  if (!record) return null;
+  const width = Number(record.width);
+  const height = Number(record.height);
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+    return null;
+  }
+  if (width * height > 25_000_000) return null; // decompression-bomb guard
+  const context = canvas.getContext("2d");
+  if (!context) return null;
+  canvas.width = width;
+  canvas.height = height;
+  if (record.bitmap instanceof ImageBitmap) {
+    context.drawImage(record.bitmap, 0, 0);
+    return canvas.toDataURL("image/png");
+  }
+  // pdf.js 6 decodes images to VideoFrame objects (WebCodecs path); they
+  // draw to a canvas like any other image source.
+  const frame = record.bitmap as VideoFrame | null;
+  if (frame && typeof VideoFrame !== "undefined" && frame instanceof VideoFrame) {
+    context.drawImage(frame, 0, 0);
+    const dataUrl = canvas.toDataURL("image/png");
+    frame.close();
+    return dataUrl;
+  }
+  if (!(record.data instanceof Uint8ClampedArray) && !(record.data instanceof Uint8Array)) {
+    return null;
+  }
+  const data = record.data;
+  const rgba = new Uint8ClampedArray(width * height * 4);
+  const kind = Number(record.kind);
+  if (kind === 1) {
+    // Grayscale, one bit per pixel, rows padded to byte boundaries.
+    const rowBytes = (width + 7) >> 3;
+    for (let y = 0; y < height; y += 1) {
+      for (let x = 0; x < width; x += 1) {
+        const bit = (data[y * rowBytes + (x >> 3)] >> (7 - (x & 7))) & 1;
+        const value = bit ? 255 : 0;
+        const offset = (y * width + x) * 4;
+        rgba[offset] = value;
+        rgba[offset + 1] = value;
+        rgba[offset + 2] = value;
+        rgba[offset + 3] = 255;
+      }
+    }
+  } else if (kind === 2) {
+    for (let offset = 0, source = 0; offset < rgba.length; offset += 4, source += 3) {
+      rgba[offset] = data[source];
+      rgba[offset + 1] = data[source + 1];
+      rgba[offset + 2] = data[source + 2];
+      rgba[offset + 3] = 255;
+    }
+  } else if (kind === 3) {
+    rgba.set(data.subarray(0, rgba.length));
+  } else {
+    return null;
+  }
+  context.putImageData(new ImageData(rgba, width, height), 0, 0);
+  return canvas.toDataURL("image/png");
 }
 
 async function extractImages(
@@ -305,15 +394,59 @@ async function extractImages(
   warnings: ConversionWarning[],
 ): Promise<PdfImageReference[]> {
   const images: PdfImageReference[] = [];
+  const canvas = document.createElement("canvas");
+  let embeddedBytes = 0;
+  const MAX_EMBEDDED_BYTES = 12 * 1024 * 1024;
   try {
     const operatorList = await page.getOperatorList();
+    const viewport = page.getViewport({ scale: 1 });
+    const pageHeight = viewport.height;
     let index = 0;
     // Designer exports (glow/animation layers) repaint the same image XObject
     // many times; one reference per unique image id reflects what a reader
-    // actually sees.
+    // actually sees. The first paint carries the unshifted design position.
     const seenIds = new Set<string>();
+    // The transform preceding a paint op places the unit image square on
+    // the page: [a, b, c, d, e, f] with e/f the PDF-space origin.
+    let currentTransform: ArrayLike<number> | null = null;
+    const decode = async (objId: string | null): Promise<string | undefined> => {
+      if (!objId) return undefined;
+      if (embeddedBytes > MAX_EMBEDDED_BYTES) return undefined;
+      try {
+        const obj = await new Promise<unknown>((resolve, reject) => {
+          const timer = setTimeout(() => reject(new Error("image-decode-timeout")), 10_000);
+          try {
+            const immediate = (page as unknown as {
+              objs: { get: (id: string, callback?: (value: unknown) => void) => unknown };
+            }).objs.get(objId, (value: unknown) => {
+              clearTimeout(timer);
+              resolve(value);
+            });
+            if (immediate && typeof immediate === "object") {
+              clearTimeout(timer);
+              resolve(immediate);
+            }
+          } catch (cause) {
+            clearTimeout(timer);
+            reject(cause);
+          }
+        });
+        const dataUrl = await imageObjectToDataUrl(obj, canvas);
+        if (dataUrl) embeddedBytes += dataUrl.length;
+        return dataUrl ?? undefined;
+      } catch {
+        return undefined;
+      }
+    };
     for (let operationIndex = 0; operationIndex < operatorList.fnArray.length; operationIndex += 1) {
       const operation = operatorList.fnArray[operationIndex];
+      if (operation === OPS.transform) {
+        const args = operatorList.argsArray[operationIndex];
+        if (args && typeof args.length === "number" && args.length === 6) {
+          currentTransform = args as unknown as ArrayLike<number>;
+        }
+        continue;
+      }
       if (
         operation !== OPS.paintImageXObject &&
         operation !== OPS.paintInlineImageXObject &&
@@ -330,7 +463,38 @@ async function extractImages(
       }
       index += 1;
       const dimensions = imageDimensions(operatorList.argsArray[operationIndex] ?? []);
-      images.push({ page: pageNumber, index, ...dimensions });
+      const image: PdfImageReference = { page: pageNumber, index, ...dimensions };
+      // Placement from the preceding transform (PDF y-up → top-down).
+      if (currentTransform) {
+        const a = Number(currentTransform[0]);
+        const d = Number(currentTransform[3]);
+        const e = Number(currentTransform[4]);
+        const f = Number(currentTransform[5]);
+        if ([a, d, e, f].every((value) => Number.isFinite(value)) && a !== 0 && d !== 0) {
+          const x0 = Math.min(e, e + a);
+          const x1 = Math.max(e, e + a);
+          const y0 = pageHeight - Math.max(f, f + d);
+          const y1 = pageHeight - Math.min(f, f + d);
+          image.x0 = Math.round(x0 * 100) / 100;
+          image.y0 = Math.round(y0 * 100) / 100;
+          image.x1 = Math.round(x1 * 100) / 100;
+          image.y1 = Math.round(y1 * 100) / 100;
+          image.width = image.width ?? Math.round(Math.abs(a));
+          image.height = image.height ?? Math.round(Math.abs(d));
+        }
+      }
+      if (operation === OPS.paintImageXObject) {
+        const id = operatorList.argsArray[operationIndex]?.[0];
+        if (typeof id === "string") {
+          image.dataUrl = await decode(id);
+        }
+      } else if (operation === OPS.paintInlineImageXObject) {
+        image.dataUrl = await imageObjectToDataUrl(
+          operatorList.argsArray[operationIndex]?.[0],
+          canvas,
+        ) ?? undefined;
+      }
+      images.push(image);
       if (images.length >= CONVERSION_LIMITS.pdfToMarkdownMaxImages) {
         warnings.push({
           code: "image-limit",
