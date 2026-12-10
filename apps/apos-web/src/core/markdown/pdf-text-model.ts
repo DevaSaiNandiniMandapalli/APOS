@@ -8,6 +8,10 @@ import {
 import type { ConversionWarning } from "@/core/conversion/conversion-types";
 import { validatePdfFile } from "@/core/files/file-validator";
 import { ProcessingError } from "@/core/engine/processing-errors";
+import {
+  dedupeOverlayItems,
+  extractFontBold,
+} from "@/core/conversion/browser-office/pdf-text-layout";
 import { applyPdfMatrix, normalizeViewportRect } from "./pdf-coordinates";
 import type {
   PdfExtractionResult,
@@ -85,6 +89,216 @@ function imageDimensions(args: unknown[]): { width?: number; height?: number } {
   };
 }
 
+/** A text paint tagged with its stream position. */
+type NumberedItem = PdfTextItem & { seq: number };
+
+/** Clip state of one enclosing form XObject (top-down coordinates). */
+interface ClipFrame {
+  /** Vertical translation of the form matrix. */
+  ty: number;
+  /** Clip band, top-down. */
+  low: number;
+  high: number;
+}
+
+/** Visibility context recorded for one show-text operation. */
+interface PaintClip {
+  /**
+   * Clip bands of enclosing forms, outermost first; `above` is the sum of
+   * translations up to and including that form, so a paint's position in
+   * that form's coordinate space is `item.y + above`.
+   */
+  bands: Array<{ low: number; high: number; above: number }>;
+}
+
+/**
+ * Recover, for every text paint, the clip bands of the form XObjects that
+ * enclose it. Designer exports (Canva slide animations baked in by MuPDF)
+ * paint the full page once per horizontal band, each band translating the
+ * content vertically, so text extraction reports every string once per band
+ * while only the band containing the string's true position actually draws
+ * it. The operator list reports each form's clip box (form space, before
+ * its matrix) and translation; stream order maps show-text operations to
+ * extracted items by cumulative whitespace-stripped length - the technique
+ * the PDF-to-Word engine uses for colours. Returns null when the streams
+ * disagree and the caller should fall back to stream-order dedupe.
+ */
+function extractPaintClips(
+  opList: { fnArray: number[]; argsArray: unknown[][] },
+  items: NumberedItem[],
+  viewportHeight: number,
+): Array<PaintClip | null> | null {
+  const frames: ClipFrame[] = [];
+  const snapshots: PaintClip[] = [];
+  const opLengths: number[] = [];
+  const glyphText = (glyphs: unknown): string => {
+    let text = "";
+    if (Array.isArray(glyphs)) {
+      for (const glyph of glyphs) {
+        if (glyph && typeof glyph === "object" && typeof glyph.unicode === "string") {
+          text += glyph.unicode;
+        } else if (typeof glyph === "number") {
+          text += " ";
+        }
+      }
+    }
+    return text;
+  };
+  for (let index = 0; index < opList.fnArray.length; index += 1) {
+    const fn = opList.fnArray[index];
+    const args = opList.argsArray[index];
+    if (fn === OPS.paintFormXObjectBegin) {
+      // pdf.js passes Float32Array-like operands; index them directly.
+      const matrix = args?.[0] as ArrayLike<number> | undefined;
+      const bbox = args?.[1] as ArrayLike<number> | undefined;
+      const ty = Number(matrix?.[5]);
+      const low = viewportHeight - Number(bbox?.[3]);
+      const high = viewportHeight - Number(bbox?.[1]);
+      frames.push({
+        ty: Number.isFinite(ty) ? ty : 0,
+        low: Number.isFinite(low) ? low : -1e9,
+        high: Number.isFinite(high) ? high : 1e9,
+      });
+    } else if (fn === OPS.paintFormXObjectEnd) {
+      frames.pop();
+    } else if (fn === OPS.showText || fn === OPS.showSpacedText) {
+      const text = glyphText(args?.[0]);
+      let above = 0;
+      const bands = frames.map((frame) => {
+        above += frame.ty;
+        return { low: frame.low, high: frame.high, above };
+      });
+      snapshots.push({ bands });
+      opLengths.push(text.replace(/\s+/g, "").length);
+    }
+  }
+
+  const prefix = [0];
+  for (let index = 0; index < items.length; index += 1) {
+    prefix.push(prefix[index] + items[index].text.replace(/\s+/g, "").length);
+  }
+  const total = opLengths.reduce((sum, length) => sum + length, 0);
+  if (total !== prefix[prefix.length - 1]) return null;
+
+  const clips = new Array<PaintClip | null>(items.length).fill(null);
+  let cumulative = 0;
+  let cursor = 0;
+  for (let index = 0; index < snapshots.length; index += 1) {
+    const start = cumulative;
+    cumulative += opLengths[index];
+    while (cursor < items.length && prefix[cursor + 1] <= start) cursor += 1;
+    for (let item = cursor; item < items.length && prefix[item] < cumulative; item += 1) {
+      clips[item] = snapshots[index];
+    }
+  }
+  return clips;
+}
+
+/**
+ * Collapse effect-layer repaints onto the paint the reader actually sees.
+ *
+ * Designer exports (Canva entrance animations) paint every string up to
+ * dozens of times along a vertical sweep, and pdf.js text extraction
+ * reports all of those paints even though only one is visibly rendered -
+ * the copies outside their band's clip never reach the page. Each repeated
+ * string therefore keeps the single paint whose position, measured in the
+ * coordinate space of its enclosing clip band, falls inside that band;
+ * ties prefer the paint least displaced from its design position, and
+ * strings with no visible paint keep the stream-final paint so nothing
+ * disappears. Ordinary documents (no multi-position repaints) keep the
+ * shared overlay dedupe used by the PDF-to-Word engine.
+ */
+async function selectVisiblePaints(
+  numbered: NumberedItem[],
+  page: PDFPageProxy,
+): Promise<NumberedItem[]> {
+  const X_BUCKET = 0.6;
+  const groups = new Map<string, NumberedItem[]>();
+  for (const item of numbered) {
+    const key = `${item.text}|${Math.round(item.x / X_BUCKET)}|${item.height.toFixed(1)}`;
+    const group = groups.get(key);
+    if (group) group.push(item);
+    else groups.set(key, [item]);
+  }
+
+  const fallback = () =>
+    dedupeOverlayItems(numbered.map((item) => ({ ...item, size: item.height })));
+
+  // Only documents whose strings are repainted at several vertical offsets
+  // need the clip analysis; ordinary PDFs keep the plain overlay dedupe.
+  let swept = false;
+  for (const group of groups.values()) {
+    const positions = new Set(group.map((item) => Math.round(item.y * 4) / 4));
+    if (group.length > 1 && positions.size > 1) {
+      swept = true;
+      break;
+    }
+  }
+  if (!swept) return fallback();
+
+  // Band arithmetic assumes the standard top-down flip viewport.
+  const viewport = page.getViewport({ scale: 1 });
+  const [a, b, c, d] = viewport.transform;
+  if (
+    Math.abs(a - 1) > 1e-6 ||
+    Math.abs(b) > 1e-6 ||
+    Math.abs(c) > 1e-6 ||
+    Math.abs(d + 1) > 1e-6
+  ) {
+    return fallback();
+  }
+
+  let clips: Array<PaintClip | null> | null = null;
+  try {
+    clips = extractPaintClips(await page.getOperatorList(), numbered, viewport.height);
+  } catch {
+    clips = null;
+  }
+  if (!clips) return fallback();
+
+  const BAND_TOLERANCE = 1.5;
+  const selected: NumberedItem[] = [];
+  for (const group of groups.values()) {
+    if (group.length === 1) {
+      selected.push(group[0]);
+      continue;
+    }
+    const positions = new Set(group.map((item) => Math.round(item.y * 4) / 4));
+    if (positions.size <= 1) {
+      selected.push(group.reduce((left, right) => (left.seq > right.seq ? left : right)));
+      continue;
+    }
+    const visible = group.filter((item) => {
+      const clip = clips[item.seq];
+      if (!clip) return false;
+      for (const band of clip.bands) {
+        const y = item.y + band.above;
+        if (y < band.low - BAND_TOLERANCE || y > band.high + BAND_TOLERANCE) {
+          return false;
+        }
+      }
+      return true;
+    });
+    if (visible.length === 0) {
+      // Nothing survives the clip test (misaligned streams, exotic
+      // constructs): keep the stream-final paint so text never disappears.
+      selected.push(group.reduce((left, right) => (left.seq > right.seq ? left : right)));
+      continue;
+    }
+    let best = visible[0];
+    for (const item of visible) {
+      const bestShift = Math.abs(clips[best.seq]?.bands[0]?.above ?? 0);
+      const itemShift = Math.abs(clips[item.seq]?.bands[0]?.above ?? 0);
+      if (itemShift < bestShift || (itemShift === bestShift && item.seq > best.seq)) {
+        best = item;
+      }
+    }
+    selected.push(best);
+  }
+  selected.sort((first, second) => first.y - second.y || first.x - second.x);
+  return selected;
+}
+
 async function extractImages(
   page: PDFPageProxy,
   pageNumber: number,
@@ -94,6 +308,10 @@ async function extractImages(
   try {
     const operatorList = await page.getOperatorList();
     let index = 0;
+    // Designer exports (glow/animation layers) repaint the same image XObject
+    // many times; one reference per unique image id reflects what a reader
+    // actually sees.
+    const seenIds = new Set<string>();
     for (let operationIndex = 0; operationIndex < operatorList.fnArray.length; operationIndex += 1) {
       const operation = operatorList.fnArray[operationIndex];
       if (
@@ -102,6 +320,13 @@ async function extractImages(
         operation !== OPS.paintImageMaskXObject
       ) {
         continue;
+      }
+      if (operation === OPS.paintImageXObject) {
+        const id = operatorList.argsArray[operationIndex]?.[0];
+        if (typeof id === "string") {
+          if (seenIds.has(id)) continue;
+          seenIds.add(id);
+        }
       }
       index += 1;
       const dimensions = imageDimensions(operatorList.argsArray[operationIndex] ?? []);
@@ -149,7 +374,7 @@ export async function extractPdfPages(
     throw toConversionError(cause);
   }
 
-  const loadingTask = getAposDocument({ data: bytes });
+  const loadingTask = getAposDocument({ data: bytes, fontExtraProperties: true });
   let pdf: PDFDocumentProxy;
   try {
     pdf = await loadingTask.promise;
@@ -236,14 +461,13 @@ export async function extractPdfPages(
             fontName: String(raw.fontName ?? ""),
             direction: String(raw.dir ?? "ltr"),
           });
-          itemCount += 1;
-          characterCount += text.length;
-          if (itemCount > CONVERSION_LIMITS.pdfToMarkdownMaxTextItems) {
+          if (items.length > CONVERSION_LIMITS.pdfToMarkdownMaxTextItems) {
             throw new ConversionError(
               "text-limit",
               `This PDF exceeds the ${CONVERSION_LIMITS.pdfToMarkdownMaxTextItems.toLocaleString()} text-item limit. Split it before converting.`,
             );
           }
+          characterCount += text.length;
           if (characterCount > CONVERSION_LIMITS.pdfToMarkdownMaxCharacters) {
             throw new ConversionError(
               "text-limit",
@@ -258,6 +482,40 @@ export async function extractPdfPages(
           `Page ${pageNumber} text could not be extracted.`,
           cause instanceof Error ? cause.message : String(cause),
         );
+      }
+
+      // Designer exports repaint text through glow/animation effect layers;
+      // keep only the paints that render visible ink, falling back to the
+      // stream-final dedupe shared with the PDF-to-Word engine.
+      const numbered: NumberedItem[] = items.map((item, seq) => ({
+        ...item,
+        seq,
+      }));
+      let deduped: NumberedItem[];
+      try {
+        deduped = await selectVisiblePaints(numbered, page);
+      } catch {
+        deduped = dedupeOverlayItems(
+          numbered.map((item) => ({ ...item, size: item.height })),
+        );
+      }
+      items.length = 0;
+      itemCount += deduped.length;
+      for (const entry of deduped) items.push(entry);
+
+      // Per-item bold from the embedded font binaries (same source as the
+      // Word engine): pdf.js hides font metadata unless the translated font
+      // data is requested; when unavailable, text simply stays regular.
+      try {
+        const opList = await page.getOperatorList();
+        const fontBold = extractFontBold(opList, page);
+        for (const item of items) {
+          if (fontBold.get(item.fontName) === true) {
+            (item as PdfTextItem & { bold?: boolean }).bold = true;
+          }
+        }
+      } catch {
+        // Font data unavailable - regular weight everywhere.
       }
 
       const links: PdfLinkAnnotation[] = [];

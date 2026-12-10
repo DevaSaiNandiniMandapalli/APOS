@@ -13,6 +13,7 @@ import type {
   PdfPageModel,
   PdfTable,
   PdfTextBlock,
+  PdfTextRun,
 } from "./pdf-markdown-types";
 
 interface RunOptions {
@@ -95,6 +96,27 @@ function imageReference(page: number, image: { index: number; width?: number; he
   return `> [Image reference: page ${page}, image ${image.index}, ${dimensions} — binary export is not available in this phase]`;
 }
 
+/**
+ * Render styled runs to markdown: inline links become `[text](url)` and
+ * bold fragments become `**text**`. Runs concatenate to the block text, so
+ * merged continuation lines keep their links in markdown as well.
+ */
+function renderStyledRuns(runs: PdfTextRun[]): string {
+  return runs
+    .map((run) => {
+      // escapeMarkdownText trims, so keep each run's boundary whitespace
+      // outside the styled fragment to preserve inter-run spacing.
+      const lead = /^\s*/.exec(run.text)?.[0] ?? "";
+      const trail = /\s*$/.exec(run.text)?.[0] ?? "";
+      const text = escapeMarkdownText(run.text);
+      const url = run.url ? safeLinkUrl(run.url) : undefined;
+      let inner = url ? `[${text}](${url})` : text;
+      if (run.bold && text) inner = `**${text}**`;
+      return `${lead}${inner}${trail}`;
+    })
+    .join("");
+}
+
 function renderTextBlock(block: PdfTextBlock): string {
   if (block.kind === "heading") {
     const level = block.level ?? 1;
@@ -103,7 +125,15 @@ function renderTextBlock(block: PdfTextBlock): string {
   if (block.kind === "list") {
     const indent = "  ".repeat(block.depth ?? 0);
     const marker = block.ordered ? `${block.marker ?? "1"}.` : "-";
-    return `${indent}${marker} ${escapeMarkdownText(block.text)}`;
+    const body =
+      block.runs && block.runs.length > 0
+        ? renderStyledRuns(block.runs)
+        : escapeMarkdownText(block.text);
+    return `${indent}${marker} ${body}`;
+  }
+  if (block.runs && block.runs.length > 0) {
+    const rendered = renderStyledRuns(block.runs);
+    if (rendered.trim()) return rendered;
   }
   const text = escapeMarkdownText(block.text);
   if (block.linkUrl) {
@@ -136,6 +166,8 @@ export function renderMarkdown(
     };
     for (const block of pageBlocks) {
       if (block.kind === "list") {
+        // A bare bullet marker that never received its text renders nothing.
+        if (block.text.trim().length === 0) continue;
         listLines.push(renderTextBlock(block));
         continue;
       }
@@ -262,9 +294,13 @@ export async function convertPdfToMarkdown(
   const paragraphs = structure.blocks.filter((block) => block.kind === "paragraph").length;
   const lists = structure.blocks.filter((block) => block.kind === "list").length;
   const images = structure.blocks.filter((block) => block.kind === "image").length;
-  const links = structure.blocks.filter(
-    (block) => block.kind === "paragraph" && Boolean(block.linkUrl),
-  ).length;
+  const links = structure.blocks.reduce((count, block) => {
+    if (block.kind === "table" || block.kind === "image") return count;
+    const runUrls = new Set(
+      (block.runs ?? []).filter((run) => run.url).map((run) => run.url),
+    );
+    return count + Math.max(block.linkUrl ? 1 : 0, runUrls.size);
+  }, 0);
   const pageMap: PdfPageMapEntry[] = structure.pageMap;
   const summary: Record<string, unknown> = {
     pages: extraction.pageCount,

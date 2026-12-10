@@ -384,7 +384,7 @@ function operatorNames(): Record<number, string> {
  * flag, usWeightClass and the head table's macStyle bit give the definitive
  * answer. Fonts that cannot be parsed stay regular - never fake-bold.
  */
-function extractFontBold(
+export function extractFontBold(
   opList: { fnArray: number[]; argsArray: unknown[][] },
   page: { commonObjs?: { get: (id: string) => unknown } },
 ): Map<string, boolean> {
@@ -713,11 +713,21 @@ async function extractRules(
  * collapses effect copies onto the rendered positions, and preserves
  * single-paint text such as annotation layers.
  */
-export function dedupeOverlayItems(items: RawItem[]): RawItem[] {
+export interface DedupeOverlayItem {
+  text: string;
+  x: number;
+  y: number;
+  size: number;
+  seq: number;
+}
+
+export function dedupeOverlayItems<T extends DedupeOverlayItem>(
+  items: T[],
+): T[] {
   const X_GRID = 0.6;
   const Y_COLLIDE = 3;
-  const groups = new Map<string, RawItem[]>();
-  const plain: RawItem[] = [];
+  const groups = new Map<string, T[]>();
+  const plain: T[] = [];
   for (const item of items) {
     if (item.text.trim().length === 0) {
       plain.push(item);
@@ -729,10 +739,10 @@ export function dedupeOverlayItems(items: RawItem[]): RawItem[] {
     else groups.set(key, [item]);
   }
 
-  const kept: RawItem[] = [];
+  const kept: T[] = [];
   for (const paints of groups.values()) {
     paints.sort((a, b) => a.seq - b.seq);
-    const collected: RawItem[] = [];
+    const collected: T[] = [];
     for (let i = paints.length - 1; i >= 0; i -= 1) {
       const paint = paints[i];
       if (collected.some((c) => Math.abs(c.y - paint.y) < Y_COLLIDE)) break;

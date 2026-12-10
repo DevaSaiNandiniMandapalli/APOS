@@ -55,7 +55,27 @@ function safeHref(raw: string | undefined): string | null {
   return url ? escapeHtml(url) : null;
 }
 
+/**
+ * Render a text block with its styled runs: fragments carrying a link target
+ * become anchors, bold fragments become strong text. Falls back to the flat
+ * block text when the block carries no run information.
+ */
 function renderText(block: PdfTextBlock, preserveLinks: boolean): string {
+  if (preserveLinks && block.runs && block.runs.length > 0) {
+    return block.runs
+      .map((run) => {
+        const text = escapeHtml(run.text);
+        const body = run.bold ? `<strong>${text}</strong>` : text;
+        if (run.url) {
+          const href = safeHref(run.url);
+          if (href) {
+            return `<a href="${href}" rel="noopener noreferrer">${body}</a>`;
+          }
+        }
+        return body;
+      })
+      .join("");
+  }
   const text = escapeHtml(block.text);
   if (preserveLinks && block.linkUrl) {
     const href = safeHref(block.linkUrl);
@@ -126,6 +146,8 @@ function renderPage(
 
   for (const block of pageBlocks) {
     if (block.kind === "list") {
+      // A bare bullet marker that never received its text renders nothing.
+      if (block.text.trim().length === 0) continue;
       if (listOrdered !== null && listOrdered !== block.ordered) flushList();
       listOrdered = block.ordered ?? false;
       const depth = Math.min(4, Math.max(0, block.depth ?? 0));
@@ -337,9 +359,13 @@ export async function convertPdfToHtml(
   const paragraphs = structure.blocks.filter((block) => block.kind === "paragraph").length;
   const lists = structure.blocks.filter((block) => block.kind === "list").length;
   const images = structure.blocks.filter((block) => block.kind === "image").length;
-  const links = structure.blocks.filter(
-    (block) => block.kind === "paragraph" && Boolean(block.linkUrl),
-  ).length;
+  const links = structure.blocks.reduce((count, block) => {
+    if (block.kind === "table" || block.kind === "image") return count;
+    const runUrls = new Set(
+      (block.runs ?? []).filter((run) => run.url).map((run) => run.url),
+    );
+    return count + Math.max(block.linkUrl ? 1 : 0, runUrls.size);
+  }, 0);
   const summary: Record<string, unknown> = {
     pages: extraction.pageCount,
     selectedPages: selectedPages.length,

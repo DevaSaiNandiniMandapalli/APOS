@@ -9,6 +9,7 @@ import type {
   PdfTable,
   PdfTextBlock,
   PdfTextItem,
+  PdfTextRun,
 } from "./pdf-markdown-types";
 
 interface RowModel {
@@ -79,8 +80,11 @@ export function buildLines(items: PdfTextItem[], rotation = 0): PdfLine[] {
   const rows: Array<{ y: number; items: PdfTextItem[]; fontSize: number }> = [];
   for (const item of sorted) {
     const last = rows[rows.length - 1];
-    const tolerance = Math.max(2, Math.min(5, item.height * 0.3));
-    if (last && Math.abs(last.y - item.y) <= Math.max(tolerance, last.fontSize * 0.3)) {
+    // Tight, size-aware tolerance (validated against designer exports):
+    // pdf.js items on one visual row share an almost exact baseline, while
+    // neighbouring rows in dense Canva layouts can sit 2-3 pt apart.
+    const tolerance = Math.max(1.5, Math.min(3, Math.max(item.height, last?.fontSize ?? 0) * 0.2));
+    if (last && Math.abs(last.y - item.y) <= tolerance) {
       last.items.push(item);
       last.fontSize = Math.max(last.fontSize, item.height);
     } else {
@@ -144,8 +148,8 @@ function buildRows(items: PdfTextItem[]): RowModel[] {
   const rows: Array<{ y: number; items: PdfTextItem[]; fontSize: number }> = [];
   for (const item of sorted) {
     const last = rows[rows.length - 1];
-    const tolerance = Math.max(2, Math.min(5, item.height * 0.3));
-    if (last && Math.abs(last.y - item.y) <= Math.max(tolerance, last.fontSize * 0.3)) {
+    const tolerance = Math.max(1.5, Math.min(3, Math.max(item.height, last?.fontSize ?? 0) * 0.2));
+    if (last && Math.abs(last.y - item.y) <= tolerance) {
       last.items.push(item);
       last.fontSize = Math.max(last.fontSize, item.height);
     } else {
@@ -405,6 +409,17 @@ export function orderPageLines(
   return ordered;
 }
 
+/** Fraction of a line's characters set in a bold font. */
+function boldFraction(line: PdfLine): number {
+  let bold = 0;
+  let total = 0;
+  for (const item of line.items) {
+    total += item.text.length;
+    if (item.bold === true) bold += item.text.length;
+  }
+  return total > 0 ? bold / total : 0;
+}
+
 export function detectHeadingLevel(
   text: string,
   fontSize: number,
@@ -458,6 +473,18 @@ export interface ParsedListLine {
 
 export function parseListLine(line: PdfLine, baseX: number): ParsedListLine | null {
   const text = line.text.trim();
+  // A bare marker on its own row (designer exports offset the bullet glyph
+  // from its text baseline) starts a list item; the indented text that
+  // follows is attached by the list continuation logic.
+  const bare = text.match(/^([-*+•●◦▪▫‣·])$/);
+  if (bare) {
+    return {
+      ordered: false,
+      depth: Math.max(0, Math.min(4, Math.round((line.x0 - baseX) / 24))),
+      text: "",
+      marker: bare[1],
+    };
+  }
   const bullet = text.match(/^([-*+•●◦▪▫‣·])\s+(.+)$/);
   if (bullet) {
     return {
@@ -548,11 +575,132 @@ function linkForLine(line: PdfLine, page: PdfPageModel): string | undefined {
   return best?.url;
 }
 
+/**
+ * Resolve the link covering a single text item with coverage-based
+ * matching: the annotation rect must horizontally cover most of the item
+ * (>= 60%) and the item must fill a substantial part of the rect (>= 40%),
+ * with the baseline vertically near it. Center-point matching cannot
+ * distinguish the "LinkedIn | GitHub | TryHackMe | Portfolio" row (several
+ * annotations, one wide line) from adjacent description rows whose midpoint
+ * happens to fall inside a neighbouring rect.
+ */
+function linkForItem(item: PdfTextItem, page: PdfPageModel): string | undefined {
+  const itemX0 = item.x;
+  const itemX1 = item.x + Math.max(item.width, 1);
+  let best: { url: string; coverage: number } | null = null;
+  for (const link of page.links) {
+    if (item.y < link.y0 - item.height * 0.5 || item.y > link.y1 + item.height * 0.5) {
+      continue;
+    }
+    const overlap = Math.min(itemX1, link.x1) - Math.max(itemX0, link.x0);
+    if (overlap <= 0) continue;
+    const itemCoverage = overlap / (itemX1 - itemX0);
+    const rectCoverage = overlap / Math.max(1, link.x1 - link.x0);
+    if (itemCoverage < 0.6 || rectCoverage < 0.4) continue;
+    if (!best || itemCoverage > best.coverage) {
+      best = { url: link.url, coverage: itemCoverage };
+    }
+  }
+  return best?.url;
+}
+
+/**
+ * Split a line into styled runs in reading order: each fragment carries its
+ * link target and bold weight so renderers can emit inline anchors and
+ * strong text instead of flat strings. Spacing follows the same gap rule as
+ * joinLineItems, so concatenated run text matches the block text.
+ */
+export function buildLineRuns(
+  line: PdfLine,
+  page: PdfPageModel,
+  preserveLinks: boolean,
+): PdfTextRun[] | undefined {
+  const runs: PdfTextRun[] = [];
+  let previousEnd: number | null = null;
+  for (const item of line.items) {
+    const url = preserveLinks ? linkForItem(item, page) : undefined;
+    const bold = item.bold === true;
+    const last = runs[runs.length - 1];
+    const needsSpace =
+      last !== undefined &&
+      previousEnd !== null &&
+      (item.x - previousEnd > 1.2 ||
+        /[.!?]$/.test(last.text) ||
+        (/\d$/.test(last.text) && /^[A-Z]/.test(item.text)));
+    if (needsSpace && last) last.text += " ";
+    if (last && last.url === url && last.bold === bold) {
+      last.text += item.text;
+    } else {
+      runs.push({
+        text: item.text,
+        ...(url ? { url } : {}),
+        ...(bold ? { bold: true } : {}),
+      });
+    }
+    previousEnd = item.x + item.width;
+  }
+
+  // Collapse whitespace, keeping single boundary spaces between interior
+  // runs so adjacent inline elements do not jam together when rendered.
+  const styled = runs.filter((run, index) => {
+    const collapsed = normalizeText(run.text);
+    if (!collapsed) return false;
+    const startSpace = index > 0 && /^\s/.test(run.text) ? " " : "";
+    const endSpace = index < runs.length - 1 && /\s$/.test(run.text) ? " " : "";
+    run.text = startSpace + collapsed + endSpace;
+    return true;
+  });
+  if (styled.length === 0) return undefined;
+  const hasStyle = styled.some((run) => run.url || run.bold);
+  // Re-trim the outer edges so the concatenated runs stay consistent with
+  // the normalized block text.
+  if (styled.length > 0) {
+    styled[0].text = styled[0].text.replace(/^\s+/, "");
+    const lastRun = styled[styled.length - 1];
+    lastRun.text = lastRun.text.replace(/\s+$/, "");
+  }
+  if (!hasStyle) return undefined;
+  return styled;
+}
+
 function joinParagraphText(left: string, right: string): string {
   if (!left) return right;
   if (!right) return left;
   if (/[-–—]$/.test(left) && /^[a-z]/.test(right)) return `${left}${right}`;
   return `${left} ${right}`;
+}
+
+/**
+ * Extend a merged block's styled runs so they keep representing the full
+ * merged text. Renderers prefer runs over text, so a merge that only
+ * extended the text would silently drop content from styled blocks, and a
+ * merge that replaced unstyled runs with the continuation's styled runs
+ * would drop the prefix. Unstyled sides are represented as plain runs.
+ */
+function appendRuns(
+  target: PdfTextBlock,
+  previousText: string,
+  line: PdfLine,
+  page: PdfPageModel,
+  preserveLinks: boolean,
+  spaceBefore: boolean,
+): void {
+  const plain = (value: string): PdfTextRun => ({
+    text: value.replace(/\s+/g, " ").trim(),
+  });
+  const existing: PdfTextRun[] =
+    target.runs && target.runs.length > 0 ? target.runs : [plain(previousText)];
+  const continuation: PdfTextRun[] =
+    buildLineRuns(line, page, preserveLinks) ?? [plain(line.text)];
+  const last = existing[existing.length - 1];
+  if (spaceBefore && !/\s$/.test(last.text)) last.text = `${last.text} `;
+  const first = continuation[0];
+  if (last.url === first.url && last.bold === first.bold) {
+    last.text += first.text;
+    target.runs = [...existing, ...continuation.slice(1)];
+  } else {
+    target.runs = [...existing, ...continuation];
+  }
 }
 
 export function buildMarkdownBlocks(
@@ -586,7 +734,13 @@ export function buildMarkdownBlocks(
       page.lines
         .filter(
           (line) =>
-            line.fontSize > bodySize * 1.14 &&
+            (line.fontSize > bodySize * 1.14 ||
+              // Bold short lines are section headings even when the size
+              // difference is subtle (resumes set sections one point above
+              // the body size).
+              (boldFraction(line) >= 0.6 &&
+                normalizeText(line.text).length <= 60 &&
+                line.fontSize > bodySize * 1.02)) &&
             line.text.length <= 120 &&
             !/^\d{1,4}$/.test(line.text.trim()),
         )
@@ -641,6 +795,7 @@ export function buildMarkdownBlocks(
     let paragraph: PdfTextBlock | null = null;
     let pageHasHeaderFooter = false;
     let paragraphLastY = 0;
+    let paragraphLastX1 = 0;
     let paragraphX0 = 0;
     let paragraphColumn = -1;
     let listBlock: PdfTextBlock | null = null;
@@ -658,6 +813,7 @@ export function buildMarkdownBlocks(
         push(paragraph);
         paragraph = null;
         paragraphX0 = 0;
+        paragraphLastX1 = 0;
         paragraphColumn = -1;
       }
     };
@@ -688,6 +844,7 @@ export function buildMarkdownBlocks(
       const parsedList = parseListLine(line, listBlock ? listBaseX : line.x0);
       if (parsedList) {
         flushParagraph();
+        const runs = buildLineRuns(line, page, options.preserveLinks);
         const block: PdfTextBlock = {
           kind: "list",
           page: page.pageNumber,
@@ -698,6 +855,7 @@ export function buildMarkdownBlocks(
           marker: parsedList.marker,
           confidence: "medium",
           isHeaderFooter: lineHeaderFooter,
+          ...(runs ? { runs } : {}),
         };
         pageBlocks.push(block);
         blocks.push(block);
@@ -717,7 +875,11 @@ export function buildMarkdownBlocks(
           gap <= lineHeight * 1.55 &&
           line.x0 >= listX0 - 4
         ) {
-          listBlock.text = joinParagraphText(listBlock.text, line.text);
+          const spaceBefore =
+            !/[-–—]$/.test(listBlock.text) || !/^[a-z]/.test(line.text);
+          const previousText = listBlock.text;
+          listBlock.text = joinParagraphText(previousText, line.text);
+          appendRuns(listBlock, previousText, line, page, options.preserveLinks, spaceBefore);
           listLastY = line.y;
           continue;
         }
@@ -728,17 +890,24 @@ export function buildMarkdownBlocks(
         lineHeaderFooter ||
         (line.y > page.height * 0.91 || line.y < page.height * 0.09) &&
           /^\d{1,4}$/.test(line.text.trim());
+      const lineIsHeadingSized =
+        line.fontSize > bodySize * 1.14 ||
+        (boldFraction(line) >= 0.6 &&
+          normalizeText(line.text).length <= 60 &&
+          line.fontSize > bodySize * 1.02);
       const heading =
         options.detectHeadings &&
         !headerCandidate &&
         line.text.length <= 120 &&
-        line.fontSize > bodySize * 1.14 &&
+        lineIsHeadingSized &&
         !/^\d{1,4}$/.test(line.text.trim())
           ? headingLevelForSize(line.fontSize, headingClusters)
           : null;
 
       if (heading) {
         flushParagraph();
+        flushList();
+        const runs = buildLineRuns(line, page, options.preserveLinks);
         push({
           kind: "heading",
           page: page.pageNumber,
@@ -747,6 +916,7 @@ export function buildMarkdownBlocks(
           level: heading,
           confidence: "medium",
           isHeaderFooter: lineHeaderFooter,
+          ...(runs ? { runs } : {}),
         });
         continue;
       }
@@ -756,21 +926,35 @@ export function buildMarkdownBlocks(
         const gap = line.y - paragraphLastY;
         const lineHeight = Math.max(8, line.fontSize * 1.2);
         const sameColumn = line.column === paragraphColumn;
-        const aligned = Math.abs(line.x0 - paragraphX0) < 30;
+        // Continuation lines start at the paragraph's exact left edge; a
+        // new block (title row at the section margin) sits noticeably
+        // further left and must not be absorbed.
+        const aligned = Math.abs(line.x0 - paragraphX0) < 12;
+        // Only wrapped text continues a paragraph: the previous line must
+        // fill most of the content width. Title rows ("Founder & Security
+        // Lead | NxtGenSec") end mid-page and start new blocks.
+        const wrapped = paragraphLastX1 >= page.width * 0.7;
         if (
           sameColumn &&
+          wrapped &&
           gap <= lineHeight * 1.6 &&
           aligned &&
           !linkUrl &&
           !paragraph.linkUrl
         ) {
-          paragraph.text = joinParagraphText(paragraph.text, line.text);
+          const spaceBefore =
+            !/[-–—]$/.test(paragraph.text) || !/^[a-z]/.test(line.text);
+          const previousText = paragraph.text;
+          paragraph.text = joinParagraphText(previousText, line.text);
+          appendRuns(paragraph, previousText, line, page, options.preserveLinks, spaceBefore);
           paragraphLastY = line.y;
+          paragraphLastX1 = line.x1;
           continue;
         }
         flushParagraph();
       }
 
+      const runs = buildLineRuns(line, page, options.preserveLinks);
       paragraph = {
         kind: "paragraph",
         page: page.pageNumber,
@@ -779,10 +963,12 @@ export function buildMarkdownBlocks(
         confidence: "medium",
         isHeaderFooter: lineHeaderFooter,
         linkUrl,
+        ...(runs ? { runs } : {}),
       };
       paragraphX0 = line.x0;
       paragraphColumn = line.column;
       paragraphLastY = line.y;
+      paragraphLastX1 = line.x1;
     }
     flushParagraph();
     flushList();

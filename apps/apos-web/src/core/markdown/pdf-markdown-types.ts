@@ -32,6 +32,17 @@ export interface PdfTextItem {
   height: number;
   fontName: string;
   direction: string;
+  /** True when the item's embedded font resolves to a bold weight. */
+  bold?: boolean;
+}
+
+/** A styled fragment of a text block, in reading order. */
+export interface PdfTextRun {
+  text: string;
+  /** Target URL when a link annotation covers this fragment. */
+  url?: string;
+  /** True when the fragment's font resolves to a bold weight. */
+  bold?: boolean;
 }
 
 export interface PdfLinkAnnotation {
@@ -103,6 +114,11 @@ export interface PdfTextBlock {
   confidence: MarkdownConfidence;
   isHeaderFooter?: boolean;
   linkUrl?: string;
+  /**
+   * Styled fragments in reading order (links and bold runs). Optional and
+   * purely additive: block.text stays the canonical plain-text rendering.
+   */
+  runs?: PdfTextRun[];
 }
 
 export interface PdfImageBlock {
