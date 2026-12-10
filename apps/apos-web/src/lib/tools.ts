@@ -195,10 +195,10 @@ export const tools: Tool[] = [
     processingMode: "server",
     engine: "pypdf 7.1.1 · pdfplumber 0.11.11 · python-docx 1.2.0",
     limitations: [
-      "Scanned PDFs require OCR.",
+      "Scanned PDFs are handled with local OCR (Beta).",
       "Reading order and layout are reconstructed approximately.",
       "Output is editable DOCX, not page screenshots.",
-      "Uses the APOS online conversion service; no third-party converter is involved.",
+      "Runs in the browser when the conversion service is unreachable.",
     ],
     testStatus: "verified",
     upstream: [
@@ -224,7 +224,7 @@ export const tools: Tool[] = [
       "Best on ruled or digitally generated tables.",
       "Merged cells may not be preserved exactly.",
       "No tables produces a clear result, not an empty workbook.",
-      "Uses the APOS online conversion service.",
+      "Runs in the browser when the conversion service is unreachable.",
     ],
     testStatus: "verified",
     upstream: [
@@ -249,7 +249,7 @@ export const tools: Tool[] = [
       "Text and images are editable objects, not full-page screenshots.",
       "Positioning is approximate.",
       "One slide size per deck; mixed page sizes are scaled.",
-      "Uses the APOS online conversion service.",
+      "Runs in the browser when the conversion service is unreachable.",
     ],
     testStatus: "verified",
     upstream: [

@@ -1,77 +1,73 @@
 import { useState } from "react";
-import { Card } from "@/components/ui/Card";
-import { Icon } from "@/components/ui/Icon";
-import { buttonClasses } from "@/components/ui/Button";
 import { ToolShell } from "@/components/processing/ToolShell";
 import { ConversionDownload } from "@/components/conversion/ConversionDownload";
 import { ConversionErrorPanel } from "@/components/conversion/ConversionError";
-import {
-  ConversionNote,
-  OptionField,
-  SegmentedOptions,
-} from "@/components/conversion/ConversionOptions";
 import { ConversionProgressPanel } from "@/components/conversion/ConversionProgress";
 import { ConversionSummary } from "@/components/conversion/ConversionSummary";
 import { ConversionWarnings } from "@/components/conversion/ConversionWarnings";
-import { CONVERSION_LIMITS } from "@/core/conversion/conversion-limits";
-import { useConversionCapabilities, useServerConversion } from "@/core/conversion/useConversion";
-import { formatBytes } from "@/core/engine/processing-limits";
-import { ServerPdfFileStep } from "./ServerPdfFileStep";
-import { localResultToOutput } from "./server-output";
-import { useServerPdfFile } from "./useServerPdfFile";
+import { useConversionCapabilities, useOfficeConversion } from "@/core/conversion/useConversion";
+import { OfficeToolLayout, type OfficeOption } from "./OfficeToolLayout";
+import { officeResultToOutput } from "./server-output";
+import { useOfficeFiles } from "./useOfficeFiles";
 
-type WordMode = "flow" | "pages";
+type WordMode = "no-ocr" | "ocr";
+
+const WORD_OPTIONS: OfficeOption[] = [
+  {
+    value: "no-ocr",
+    title: "No OCR",
+    description: "Convert PDFs with selectable text into editable Word files.",
+  },
+  {
+    value: "ocr",
+    title: "OCR",
+    badge: "Beta",
+    description:
+      "Convert scanned PDFs with non-selectable text into editable Word files.",
+  },
+];
 
 export function PdfToWordTool() {
-  const { selected, addFiles, clear, loading, error: fileError } =
-    useServerPdfFile();
-  const [mode, setMode] = useState<WordMode>("flow");
-  const {
-    capabilities,
-    loading: capabilityLoading,
-    refresh,
-  } = useConversionCapabilities();
+  const { files, addFiles, remove, clear, loading, error: fileError } =
+    useOfficeFiles();
+  const [mode, setMode] = useState<WordMode>("no-ocr");
+  const { capabilities } = useConversionCapabilities();
   const { run, cancel, reset, running, progress, result, error } =
-    useServerConversion();
+    useOfficeConversion();
 
   const capability = capabilities?.engines.find(
     (item) => item.id === "pdf-to-word",
   );
-  const serviceReady = Boolean(capability?.available);
-  const canRun =
-    Boolean(selected) && !running && serviceReady && !loading;
+  // The service never handles OCR mode; the browser engine owns it.
+  const serviceReady = Boolean(capability?.available) && mode === "no-ocr";
+  const canRun = files.length > 0 && !running && !loading;
 
-  const handleFiles = (files: File[]) => {
-    reset();
-    void addFiles(files);
-  };
   const handleReset = () => {
     clear();
     reset();
   };
   const handleConvert = async () => {
-    if (!selected || !canRun) return;
-    await run("pdf-to-word", selected.file, { mode });
+    if (!canRun) return;
+    await run(
+      "pdf-to-word",
+      files.map((item) => item.file),
+      { mode: mode === "ocr" ? "ocr" : "flow" },
+      serviceReady,
+    );
   };
 
   return (
     <ToolShell
       title="PDF to Word"
-      description="Reconstruct selectable text, tables and embedded images as a genuinely editable DOCX."
+      description="Convert your PDF to editable Word documents - selectable text or scanned pages via local OCR."
       icon="FileType2"
-      mode="local-service"
-      limits={
-        <>
-          Up to {formatBytes(CONVERSION_LIMITS.localServiceMaxBytes)} and{" "}
-          {CONVERSION_LIMITS.localServiceMaxPages} pages. The output is editable
-          DOCX; it is not a page screenshot.
-        </>
-      }
+      mode="hybrid"
+      status="available"
     >
       {result ? (
         <>
           <ConversionDownload
-            output={localResultToOutput(result)}
+            output={officeResultToOutput(result)}
             onReset={handleReset}
             title="Editable Word document is ready"
           />
@@ -86,91 +82,23 @@ export function PdfToWordTool() {
             <ConversionProgressPanel progress={progress} onCancel={cancel} />
           ) : null}
 
-          <ServerPdfFileStep
-            selected={selected}
-            onFiles={handleFiles}
+          <OfficeToolLayout
+            toolTitle="PDF to Word"
+            landingTitle="PDF to WORD Converter"
+            landingHint="Convert PDFs with selectable text - or scanned pages - into editable Word documents."
+            files={files}
+            onFiles={(incoming) => void addFiles(incoming)}
+            onRemove={remove}
             onClear={handleReset}
             loading={loading}
-            disabled={running}
+            running={running}
+            options={WORD_OPTIONS}
+            optionValue={mode}
+            onOptionChange={(value) => setMode(value as WordMode)}
+            actionLabel="Convert to WORD"
+            onAction={() => void handleConvert()}
+            footerNote="Runs in your browser when possible - files are never stored on a server."
           />
-
-          {selected ? (
-            <>
-              <Card>
-                <OptionField
-                  label="Word reconstruction mode"
-                  hint="Both modes produce editable DOCX; neither claims exact PDF layout."
-                >
-                  <SegmentedOptions
-                    label="Word reconstruction mode"
-                    value={mode}
-                    onChange={setMode}
-                    options={[
-                      {
-                        value: "flow",
-                        label: "Editable document",
-                        hint: "Continuous flow",
-                      },
-                      {
-                        value: "pages",
-                        label: "Page-preserving",
-                        hint: "Page breaks per source page",
-                      },
-                    ]}
-                  />
-                </OptionField>
-                <div className="mt-3">
-                  <ConversionNote>
-                    {mode === "flow"
-                      ? "Text, headings and tables are reconstructed in reading order. Page boundaries may shift as Word reflows the content."
-                      : "Each source page starts a new Word section with the source page size. Text remains editable and is not pinned to absolute coordinates."}
-                  </ConversionNote>
-                </div>
-              </Card>
-
-              {capabilityLoading ? null : serviceReady ? null : (
-                <Card>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-[13px] text-muted">
-                      The conversion service is temporarily unavailable. Please
-                      try again in a few minutes.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => void refresh()}
-                      className={buttonClasses("secondary", "sm")}
-                    >
-                      <Icon name="RefreshCw" className="size-3.5" />
-                      Check again
-                    </button>
-                  </div>
-                </Card>
-              )}
-
-              <Card>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <p className="text-[14px] font-medium text-text">
-                      Convert this PDF to editable Word
-                    </p>
-                    <p className="mt-0.5 text-[12.5px] text-muted">
-                      Uploaded over an encrypted connection, then deleted after
-                      processing.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => void handleConvert()}
-                    disabled={!canRun}
-                    className={buttonClasses("primary", "md")}
-                  >
-                    <Icon name="FileType2" className="size-4" />
-                    Convert to Word
-                  </button>
-                </div>
-              </Card>
-            </>
-          ) : null}
         </>
       )}
     </ToolShell>

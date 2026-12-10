@@ -383,6 +383,159 @@ async function addPageToSearchablePdf(
   return added;
 }
 
+export interface OcrLayoutLine {
+  text: string;
+  x: number;
+  endX: number;
+  /** Approximate font size in points (line height). */
+  size: number;
+  /** Top edge in PDF points, top-down. */
+  y: number;
+}
+
+export interface OcrLayoutPage {
+  pageNumber: number;
+  widthPt: number;
+  heightPt: number;
+  lines: OcrLayoutLine[];
+}
+
+export interface OcrLayoutResult {
+  pages: OcrLayoutPage[];
+  averageConfidence: number;
+  warnings: string[];
+}
+
+/**
+ * OCR a PDF into positioned text lines without building a searchable PDF.
+ * Used by PDF to Word's OCR mode: rendered pages are recognized locally and
+ * the recognized lines feed the DOCX builder.
+ */
+export async function runOcrLayout(
+  file: File,
+  onProgress?: OcrProgressListener,
+  signal?: AbortSignal,
+): Promise<OcrLayoutResult> {
+  if (file.size > CONVERSION_LIMITS.ocrMaxFileBytes) {
+    throw new ConversionError(
+      "file-too-large",
+      `OCR input must be at most ${CONVERSION_LIMITS.ocrMaxFileBytes / (1024 * 1024)} MB.`,
+    );
+  }
+
+  onProgress?.({
+    phase: "preparing",
+    percent: 3,
+    message: "Loading the local OCR engine and English language data…",
+  });
+
+  let worker: Worker | null = null;
+  let pdf: PDFDocumentProxy | null = null;
+  let loadingTask: ReturnType<typeof getDocument> | null = null;
+  const pages: OcrLayoutPage[] = [];
+  const warnings = new Set<string>();
+  const confidenceValues: number[] = [];
+
+  try {
+    worker = await createOcrWorker();
+    const buffer = await file.arrayBuffer();
+    loadingTask = getDocument({ data: new Uint8Array(buffer) });
+    pdf = await loadingTask.promise;
+    const pageCount = pdf.numPages;
+
+    for (let pageNumber = 1; pageNumber <= pageCount; pageNumber += 1) {
+      if (signal?.aborted) {
+        throw new ConversionError("cancelled", "Conversion was cancelled.");
+      }
+      onProgress?.({
+        phase: "preparing",
+        percent: 5 + Math.round(((pageNumber - 1) / pageCount) * 18),
+        message: `Rendering page ${pageNumber} of ${pageCount} for OCR…`,
+      });
+      const rendered = await renderPdfPage(pdf, pageNumber, 200);
+      if (signal?.aborted) {
+        throw new ConversionError("cancelled", "Conversion was cancelled.");
+      }
+      onProgress?.({
+        phase: "processing",
+        percent: 24 + Math.round(((pageNumber - 1) / pageCount) * 60),
+        message: `Recognizing page ${pageNumber} of ${pageCount} locally…`,
+      });
+      const ocr = await ocrCanvas(worker, rendered.canvas);
+      // Canvas pixels -> PDF points. Compute before releasing the bitmap.
+      const scaleX = rendered.widthPt / rendered.canvas.width;
+      const scaleY = rendered.heightPt / rendered.canvas.height;
+      rendered.canvas.width = 0;
+      rendered.canvas.height = 0;
+
+      // Tesseract bounding boxes are already top-down (image coordinates).
+      const lines: OcrLayoutLine[] = ocr.lines
+        .filter((line) => line.confidence >= 35)
+        .map((line) => ({
+          text: line.text,
+          x: line.x0 * scaleX,
+          endX: line.x1 * scaleX,
+          size: Math.max(6, (line.y1 - line.y0) * scaleY * 0.9),
+          y: line.y0 * scaleY,
+        }));
+      pages.push({
+        pageNumber,
+        widthPt: rendered.widthPt,
+        heightPt: rendered.heightPt,
+        lines,
+      });
+      confidenceValues.push(ocr.confidence);
+      if (ocr.words.length === 0) {
+        warnings.add(`Page ${pageNumber} produced no recognized words.`);
+      } else if (ocr.confidence < 60) {
+        warnings.add(
+          `Page ${pageNumber} has low average confidence (${Math.round(ocr.confidence)}%).`,
+        );
+      }
+      onProgress?.({
+        phase: "processing",
+        percent: 24 + Math.round((pageNumber / pageCount) * 60),
+        message: `Page ${pageNumber} recognized (${ocr.words.length} words).`,
+      });
+    }
+
+    const averageConfidence = confidenceValues.length
+      ? confidenceValues.reduce((sum, value) => sum + value, 0) /
+        confidenceValues.length
+      : 0;
+    onProgress?.({
+      phase: "finalizing",
+      percent: 96,
+      message: "Building the Word document…",
+    });
+    return {
+      pages,
+      averageConfidence: Math.round(averageConfidence * 10) / 10,
+      warnings: [...warnings],
+    };
+  } catch (cause) {
+    if (cause instanceof ConversionError) throw cause;
+    const message = cause instanceof Error ? cause.message : String(cause);
+    if (/cancel/i.test(message)) {
+      throw new ConversionError("cancelled", "Conversion was cancelled.");
+    }
+    throw new ConversionError(
+      "ocr-failed",
+      "The local OCR engine could not process this document.",
+      message,
+    );
+  } finally {
+    if (worker) {
+      try {
+        await worker.terminate();
+      } catch {
+        // Worker is already gone.
+      }
+    }
+    await loadingTask?.destroy();
+  }
+}
+
 /**
  * Browser-local OCR using PDF.js rendering, Tesseract.js and pdf-lib.
  * The output page is a visual page image plus an invisible searchable text layer.

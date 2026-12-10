@@ -43,7 +43,7 @@ export function ToolShell({
   const longDisclosure = isLocalService
     ? "This file is uploaded over an encrypted connection to the APOS conversion service. It is not sent to any external or third-party converter. The service processes it in an isolated temporary workspace with a bounded timeout and deletes it after download or when the ten-minute token expires."
     : isHybrid
-      ? "Images and text are processed in this browser tab. DOCX, XLSX and PPTX files are uploaded to the APOS online conversion service for rendering; no third-party converter is involved. Each queue row states its processing mode."
+      ? "The PDF is read in this browser tab and converted locally whenever possible. When the APOS online conversion service is reachable, it is used for richer reconstruction and the file is processed in an isolated temporary workspace and deleted right after. No third-party converter is involved."
       : "Your file is processed in this browser tab. APOS does not upload it or send document contents to a service.";
 
   return (
@@ -103,7 +103,7 @@ export function ToolShell({
             {isLocalService
               ? "Uploaded over an encrypted connection to the APOS conversion service, then deleted after processing."
               : isHybrid
-                ? "Images and text run in this tab; Office files upload to the APOS service."
+                ? "Converts in your browser; the APOS service is used only when reachable."
                 : "Processed in this browser tab, never uploaded."}
           </span>
           <Icon

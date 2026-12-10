@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
-import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
 import { ToolShell, ToolStep } from "@/components/processing/ToolShell";
 import { ConversionDropzone } from "@/components/conversion/ConversionDropzone";
@@ -69,7 +68,6 @@ export function OfficeToPdfTool() {
   const {
     capabilities,
     error: capabilityError,
-    loading: capabilityLoading,
     refresh,
   } = useConversionCapabilities();
   const { run, cancel, reset, running, progress, result, error } =
@@ -121,39 +119,25 @@ export function OfficeToPdfTool() {
         </>
       }
       aside={
-        <Card>
-          <h2 className="text-[14px] font-semibold text-text">
-            Conversion service status
-          </h2>
-          {capabilityLoading ? (
-            <p className="mt-1.5 text-[12.5px] text-muted">
-              Checking the conversion service…
-            </p>
-          ) : (
-            <>
-              <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                {available ? null : (
-                  <Badge tone="warning">Final checks in progress</Badge>
-                )}
-              </div>
-              <p className="mt-2 text-[12px] leading-relaxed text-muted">
+        available ? undefined : (
+          <Card>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-[12.5px] leading-relaxed text-muted">
                 {capabilityError?.message ??
                   office?.reason ??
-                  (available
-                    ? "The conversion service is ready for Office documents."
-                    : "Office-to-PDF conversion is being finalized and is not open yet.")}
+                  "Office-to-PDF conversion needs the APOS conversion service, which is not reachable right now."}
               </p>
               <button
                 type="button"
                 onClick={() => void refresh()}
-                className={buttonClasses("secondary", "sm", "mt-2")}
+                className={buttonClasses("secondary", "sm")}
               >
                 <Icon name="RefreshCw" className="size-3.5" />
                 Check again
               </button>
-            </>
-          )}
-        </Card>
+            </div>
+          </Card>
+        )
       }
     >
       {result ? (
