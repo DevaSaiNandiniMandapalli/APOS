@@ -15,7 +15,7 @@ function sampleDocument(): LayoutDocument {
         width: 612,
         height: 792,
         lines: [
-          { y: 70, x: 70, endX: 200, items: [{ text: "Quarterly Report", x: 70, endX: 200, size: 16 }], text: "Quarterly Report", size: 16 },
+          { y: 70, x: 70, endX: 200, items: [{ text: "Quarterly Report", x: 70, endX: 200, size: 16 }], runs: [{ text: "Quarterly Report" }], text: "Quarterly Report", size: 16 },
           {
             y: 100,
             x: 70,
@@ -25,6 +25,7 @@ function sampleDocument(): LayoutDocument {
               { text: "", x: 130, endX: 180, size: 10 },
               { text: "1,200", x: 180, endX: 220, size: 10 },
             ],
+            runs: [{ text: "Revenue" }, { text: " " }, { text: "1,200" }],
             text: "Revenue 1,200",
             size: 10,
           },
@@ -35,7 +36,7 @@ function sampleDocument(): LayoutDocument {
         width: 612,
         height: 792,
         lines: [
-          { y: 70, x: 70, endX: 150, items: [{ text: "Appendix", x: 70, endX: 150, size: 10 }], text: "Appendix", size: 10 },
+          { y: 70, x: 70, endX: 150, items: [{ text: "Appendix", x: 70, endX: 150, size: 10 }], runs: [{ text: "Appendix" }], text: "Appendix", size: 10 },
         ],
       },
     ],
@@ -71,6 +72,7 @@ describe("buildDocx", () => {
   it("escapes XML-special characters", () => {
     const document = sampleDocument();
     document.pages[0].lines[0].text = 'A <b> & "quoted"';
+    document.pages[0].lines[0].runs = [{ text: 'A <b> & "quoted"' }];
     const result = buildDocx(document, { mode: "flow" });
     const documentXml = new TextDecoder().decode(
       unzipSync(result.bytes)["word/document.xml"],
@@ -79,6 +81,45 @@ describe("buildDocx", () => {
     expect(documentXml).toContain(
       "A \u0026lt;b\u0026gt; \u0026amp; \u0026quot;quoted\u0026quot;",
     );
+  });
+
+  it("emits a page break between source pages in flow mode", () => {
+    const result = buildDocx(sampleDocument(), { mode: "flow" });
+    const documentXml = new TextDecoder().decode(
+      unzipSync(result.bytes)["word/document.xml"],
+    );
+    expect(documentXml).toContain('<w:br w:type="page"/>');
+  });
+
+  it("preserves text colours as run properties", () => {
+    const document = sampleDocument();
+    document.pages[0].lines[0].runs = [
+      { text: "Quarterly ", color: "1F3A93" },
+      { text: "Report" },
+    ];
+    const result = buildDocx(document, { mode: "flow" });
+    const documentXml = new TextDecoder().decode(
+      unzipSync(result.bytes)["word/document.xml"],
+    );
+    expect(documentXml).toContain('<w:color w:val="1F3A93"/>');
+  });
+
+  it("wraps link runs in hyperlinks with external relationships", () => {
+    const document = sampleDocument();
+    document.pages[0].lines[0].runs = [
+      { text: "Quarterly ", color: "1F3A93", link: "https://apos.nxtgensec.org/" },
+      { text: "Report" },
+    ];
+    const result = buildDocx(document, { mode: "flow" });
+    const files = unzipSync(result.bytes);
+    const documentXml = new TextDecoder().decode(files["word/document.xml"]);
+    expect(documentXml).toContain('r:id="rIdLink1"');
+    expect(documentXml).toContain("<w:hyperlink");
+    expect(documentXml).toContain("<w:u ");
+    const rels = new TextDecoder().decode(files["word/_rels/document.xml.rels"]);
+    expect(rels).toContain('Target="https://apos.nxtgensec.org/"');
+    expect(rels).toContain('TargetMode="External"');
+    expect(result.links).toEqual(["https://apos.nxtgensec.org/"]);
   });
 });
 

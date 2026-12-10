@@ -1,6 +1,17 @@
-import { getDocument } from "@/core/pdf/pdfjs";
+import { getDocument, OPS } from "@/core/pdf/pdfjs";
 import { ConversionError } from "../conversion-errors";
 import { CONVERSION_LIMITS } from "../conversion-limits";
+
+/** Structural type for pdf.js text items (pdfjs-dist's type is unstable). */
+interface PdfTextItem {
+  str: string;
+  transform: number[];
+  width: number;
+  height: number;
+  dir: string;
+  fontName: string;
+  hasEOL: boolean;
+}
 
 /**
  * Layout model extracted from a PDF with pdf.js. The OOXML builders consume
@@ -14,6 +25,19 @@ export interface LayoutItem {
   endX: number;
   /** Approximate font size in points. */
   size: number;
+  /** Fill colour as 6-digit hex ("1F3A93") when not plain black. */
+  color?: string;
+  /** Target URL when a link annotation covers this item. */
+  link?: string;
+}
+
+/** One styled stretch of a line, as rendered in the Word output. */
+export interface RunSegment {
+  text: string;
+  color?: string;
+  link?: string;
+  /** Source font size in points, preserved in the Word run. */
+  size?: number;
 }
 
 export interface LayoutLine {
@@ -24,6 +48,8 @@ export interface LayoutLine {
   items: LayoutItem[];
   /** Items joined with natural single spaces. */
   text: string;
+  /** Styled runs (colour + hyperlinks preserved) for the Word builder. */
+  runs: RunSegment[];
   /** Largest item size in the line (drives heading detection). */
   size: number;
   /**
@@ -57,6 +83,10 @@ interface RawItem {
   text: string;
   /** Stream position of the paint; later paints override earlier ones. */
   seq: number;
+  /** Fill colour as 6-digit hex when not plain black. */
+  color?: string;
+  /** Target URL when a link annotation covers this item. */
+  link?: string;
 }
 
 const ESCAPES: Record<string, string> = {
@@ -97,17 +127,33 @@ export async function extractLayoutDocument(
     const page = await document.getPage(pageNumber);
     const viewport = page.getViewport({ scale: 1 });
     const content = await page.getTextContent();
+    const strItems = content.items.filter(
+      (item): item is PdfTextItem => "str" in item,
+    );
+    const itemColors = await extractItemColors(page, strItems);
+    const links = await extractLinks(page, viewport.height);
     const raw: RawItem[] = [];
 
-    for (const item of content.items) {
-      if (!("str" in item) || item.str.length === 0) continue;
+    for (let itemIndex = 0; itemIndex < strItems.length; itemIndex += 1) {
+      const item = strItems[itemIndex];
       const transform = item.transform as number[];
       const size = Math.hypot(transform[2], transform[3]) || item.height || 10;
       const x = transform[4];
       // pdf.js y grows upwards from the bottom; convert to top-down.
       const y = viewport.height - transform[5];
       if (item.str.trim().length === 0) continue;
-      raw.push({ x, y, endX: x + item.width, size, text: item.str, seq: raw.length });
+      const color = itemColors[itemIndex];
+      const link = itemLink(links, x, x + (item.width ?? 0), y, size);
+      raw.push({
+        x,
+        y,
+        endX: x + (item.width ?? 0),
+        size,
+        text: item.str,
+        seq: raw.length,
+        ...(color ? { color } : {}),
+        ...(link ? { link } : {}),
+      });
       totalCharacters += item.str.trim().length;
       const rounded = Math.round(size * 2) / 2;
       sizeCounts.set(rounded, (sizeCounts.get(rounded) ?? 0) + item.str.length);
@@ -133,6 +179,147 @@ export async function extractLayoutDocument(
   }
 
   return { pages, bodySize, totalCharacters };
+}
+
+interface LinkRect {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+  url: string;
+}
+
+/**
+ * Extract URI link annotations in top-down point coordinates. Only real
+ * external links are kept; internal GoTo destinations have no meaning in a
+ * standalone Word file.
+ */
+async function extractLinks(
+  page: { getAnnotations: () => Promise<Array<Record<string, unknown>>> },
+  pageHeight: number,
+): Promise<LinkRect[]> {
+  const annotations = await page.getAnnotations();
+  return annotations
+    .filter((a) => a.subtype === "Link" && typeof (a.url ?? a.unsafeUrl) === "string")
+    .map((a) => {
+      const rect = a.rect as number[];
+      return {
+        x0: rect[0],
+        y0: pageHeight - rect[3],
+        x1: rect[2],
+        y1: pageHeight - rect[1],
+        url: String(a.url ?? a.unsafeUrl),
+      };
+    });
+}
+
+/**
+ * Best URL for a text item: the link annotation whose horizontal range the
+ * item overlaps almost completely (annotation rects hug their own label, so
+ * a whole-width line only weakly overlaps) and whose rect sits within about
+ * a line height of the item's visual middle. Baselines are jittered by
+ * designer-export animation layers, hence the tolerance.
+ */
+function itemLink(
+  links: LinkRect[],
+  x: number,
+  endX: number,
+  y: number,
+  size: number,
+): string | undefined {
+  let bestUrl: string | undefined;
+  let bestRatio = 0;
+  for (const link of links) {
+    const overlap = Math.min(endX, link.x1) - Math.max(x, link.x0);
+    if (overlap <= 0) continue;
+    const ratio = overlap / Math.max(endX - x, link.x1 - link.x0);
+    if (ratio < 0.8) continue;
+    const middleY = y - size * 0.35;
+    const rectMiddle = (link.y0 + link.y1) / 2;
+    if (Math.abs(middleY - rectMiddle) > size * 1.1) continue;
+    if (ratio > bestRatio) {
+      bestRatio = ratio;
+      bestUrl = link.url;
+    }
+  }
+  return bestUrl;
+}
+
+/**
+ * Recover per-item text fill colours. pdf.js does not expose colours through
+ * getTextContent, so the page's operator list is walked: every showText op
+ * contributes one styled run in stream order. The op stream and the text
+ * items describe the same characters in the same order, so a cumulative
+ * length match (whitespace-insensitive) assigns each item its colour. If the
+ * streams disagree the document keeps default colouring - never wrong
+ * colours.
+ */
+async function extractItemColors(
+  page: { getOperatorList: () => Promise<{ fnArray: number[]; argsArray: unknown[][] }> },
+  items: PdfTextItem[],
+): Promise<Array<string | undefined>> {
+  const none = new Array<string | undefined>(items.length).fill(undefined);
+  let opList;
+  try {
+    opList = await page.getOperatorList();
+  } catch {
+    return none;
+  }
+  const opNames: Record<number, string> = {};
+  for (const [name, code] of Object.entries(OPS)) opNames[code as number] = name;
+
+  const ops: { text: string; color: string }[] = [];
+  let fill = "000000";
+  for (let i = 0; i < opList.fnArray.length; i += 1) {
+    const name = opNames[opList.fnArray[i]];
+    if (name === "setFillRGBColor" || name === "setFillCMYKColor") {
+      const arg = opList.argsArray[i]?.[0];
+      const hex = normalizeColorHex(arg);
+      if (hex) fill = hex;
+    } else if (name === "showText") {
+      const glyphs = opList.argsArray[i]?.[0];
+      let text = "";
+      if (Array.isArray(glyphs)) {
+        for (const glyph of glyphs) {
+          if (glyph && typeof glyph === "object" && typeof glyph.unicode === "string") {
+            text += glyph.unicode;
+          }
+        }
+      }
+      ops.push({ text, color: fill });
+    }
+  }
+  if (ops.length === 0) return none;
+
+  // Cumulative-length alignment between op runs and text items.
+  const itemTexts = items.map((item) => item.str.replace(/\s+/g, ""));
+  const prefix = [0];
+  for (let i = 0; i < itemTexts.length; i += 1) {
+    prefix.push(prefix[i] + itemTexts[i].length);
+  }
+  const opsText = ops.map((op) => op.text.replace(/\s+/g, "")).join("");
+  if (opsText.length !== prefix[prefix.length - 1]) return none;
+
+  const colors = new Array<string | undefined>(items.length).fill(undefined);
+  let cumulative = 0;
+  let cursor = 0;
+  for (const op of ops) {
+    const start = cumulative;
+    cumulative += op.text.replace(/\s+/g, "").length;
+    while (cursor < items.length && prefix[cursor + 1] <= start) cursor += 1;
+    for (let i = cursor; i < items.length && prefix[i] < cumulative; i += 1) {
+      if (op.color !== "000000") colors[i] = op.color;
+    }
+  }
+  return colors;
+}
+
+/** Normalise a pdf.js colour argument ("#1f3a93" or 0..1 triple) to hex. */
+function normalizeColorHex(arg: unknown): string | undefined {
+  if (typeof arg === "string" && /^#[0-9a-fA-F]{6}$/.test(arg)) {
+    return arg.slice(1).toUpperCase();
+  }
+  return undefined;
 }
 
 /**
@@ -245,6 +432,7 @@ function clusterLines(items: RawItem[], pageWidth: number): LayoutLine[] {
     current.sort((a, b) => a.x - b.x);
     const { main, rightText } = splitRightCluster(current, pageWidth);
     const merged: LayoutItem[] = [];
+    const runs: RunSegment[] = [];
     let text = "";
     let previous: RawItem | null = null;
     for (const item of main) {
@@ -252,6 +440,7 @@ function clusterLines(items: RawItem[], pageWidth: number): LayoutLine[] {
         const gap = item.x - previous.endX;
         if (gap > item.size * 0.2) {
           text += " ";
+          runs.push({ text: " " });
           // Preserve large gaps so the spreadsheet builder can find columns.
           merged.push({ text: "", x: previous.endX, endX: item.x, size: item.size });
         }
@@ -263,12 +452,19 @@ function clusterLines(items: RawItem[], pageWidth: number): LayoutLine[] {
         size: item.size,
       });
       text += item.text;
+      runs.push({
+        text: item.text,
+        size: item.size,
+        ...(item.color ? { color: item.color } : {}),
+        ...(item.link ? { link: item.link } : {}),
+      });
       previous = item;
     }
     const line: LayoutLine = {
       y: current[0].y,
       x: main.length > 0 ? main[0].x : 0,
       items: merged.filter((item) => item.text.length > 0),
+      runs,
       text: text.replace(/\s+/g, " ").trim(),
       size: Math.max(...main.map((item) => item.size)),
       endX: main.length > 0 ? Math.max(...main.map((item) => item.endX)) : 0,

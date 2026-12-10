@@ -30,15 +30,25 @@ export function rootRelsXml(officeDocumentTarget: string): string {
   );
 }
 
-export function relationshipsXml(entries: Array<[string, string, string]>): string {
+export function relationshipsXml(
+  entries: Array<[string, string, string, boolean?]>,
+): string {
   const body = entries
     .map(
-      ([id, type, target]) =>
-        `<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/${type}" Target="${target}"/>`,
+      ([id, type, target, external]) =>
+        `<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/${type}" Target="${escapeXmlAttr(target)}"${external ? ` TargetMode="External"` : ""}/>`,
     )
     .join("");
   return (
     `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
     `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${body}</Relationships>`
   );
+}
+
+function escapeXmlAttr(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }

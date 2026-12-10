@@ -172,13 +172,16 @@ export function mergeLinesIntoParagraphs(
         candidate.lastLineY <= line.y + 1
       ) {
         candidate.text = `${marker} ${candidate.text}`;
+        candidate.runs = [{ text: `${marker} ` }, ...candidate.runs];
       } else {
         pendingBullet = marker;
       }
       continue;
     }
+    let runs = line.runs;
     if (pendingBullet) {
       text = `${pendingBullet} ${text}`;
+      runs = [{ text: `${pendingBullet} ` }, ...runs];
       pendingBullet = "";
     }
     if (line.rightText && current) flushCurrent();
@@ -219,6 +222,7 @@ export function mergeLinesIntoParagraphs(
       current = {
         ...active,
         text: `${active.text} ${text}`,
+        runs: [...active.runs, { text: " " }, ...runs],
         endX: Math.max(active.endX, line.endX),
         size: Math.max(active.size, line.size),
         lastLineY: line.y,
@@ -229,6 +233,7 @@ export function mergeLinesIntoParagraphs(
       current = {
         ...line,
         text,
+        runs,
         lastLineY: line.y,
         lastLineSize: line.size,
         lastLineEndX: line.endX,
@@ -263,6 +268,7 @@ export function mergeLinesIntoParagraphs(
     if (Math.abs(fragment.x - textStartX(target)) > 8) continue;
     if (target.lastLineEndX < pageWidth * 0.75) continue;
     target.text = `${target.text} ${fragment.text}`;
+    target.runs = [...target.runs, { text: " " }, ...fragment.runs];
     target.endX = Math.max(target.endX, fragment.endX);
     target.size = Math.max(target.size, fragment.size);
     target.lastLineY = fragment.y;
@@ -304,6 +310,7 @@ async function convertWithOcr(
         items: [
           { text: line.text, x: line.x, endX: line.endX, size: line.size },
         ],
+        runs: [{ text: line.text }],
         text: line.text,
         size: line.size,
         endX: line.endX,
