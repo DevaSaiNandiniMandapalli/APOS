@@ -38,9 +38,9 @@ export function buildDocx(
   document.pages.forEach((page, pageIndex) => {
     const pageParagraphs: string[] = [];
     for (const line of page.lines) {
-      if (line.text.length === 0) continue;
+      if (line.text.length === 0 && !line.rightText) continue;
       pageParagraphs.push(
-        paragraphFor(line, body, () => {
+        paragraphFor(line, body, contentWidthTwips(page), () => {
           headings += 1;
         }),
       );
@@ -85,29 +85,47 @@ export function buildDocx(
   return { bytes: packageOoxml(files), paragraphs, headings };
 }
 
+/**
+ * Content width between the 1440-twip page margins, in twips.
+ */
+function contentWidthTwips(page: { width: number }): number {
+  return Math.max(1, Math.round(page.width * 20) - 2880);
+}
+
 function paragraphFor(
-  line: { text: string; size: number },
+  line: { text: string; size: number; rightText?: string },
   body: number,
+  contentWidth: number,
   onHeading: () => void,
 ): string {
   const text = escapeXml(line.text);
-  const bullet = /^[•▪◦‣·o]\s+/.test(line.text) || /^[-–—]\s+\S/.test(line.text);
-  const clean = bullet ? text.replace(/^[•▪◦‣·o]\s+|^[-–—]\s+/, "") : text;
+  const bullet = /^[•▪◦‣·]\s+/.test(line.text) || /^[-–—]\s+\S/.test(line.text);
+  const clean = bullet ? text.replace(/^[•▪◦‣·]\s+|^[-–—]\s+/, "") : text;
 
-  let properties = "";
+  let style = "";
+  let numbering = "";
+  let tabs = "";
   let run = `<w:r><w:t xml:space="preserve">${clean}</w:t></w:r>`;
 
   if (line.size >= body * 1.4) {
     onHeading();
-    properties = `<w:pStyle w:val="Heading1"/>`;
+    style = `<w:pStyle w:val="Heading1"/>`;
   } else if (line.size >= body * 1.18) {
     onHeading();
-    properties = `<w:pStyle w:val="Heading2"/>`;
+    style = `<w:pStyle w:val="Heading2"/>`;
   } else if (bullet) {
-    properties = `<w:ind w:left="360"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="0"/></w:numPr>`;
+    numbering = `<w:numPr><w:ilvl w:val="0"/><w:numId w:val="0"/></w:numPr><w:ind w:left="360"/>`;
     run = `<w:r><w:t xml:space="preserve">• ${clean}</w:t></w:r>`;
   }
 
+  if (line.rightText) {
+    // Right-aligned dates/durations get a right tab stop at the content
+    // width, exactly like the source layout.
+    tabs = `<w:tabs><w:tab w:val="right" w:pos="${contentWidth}"/></w:tabs>`;
+    run += `<w:r><w:tab/><w:t xml:space="preserve">${escapeXml(line.rightText)}</w:t></w:r>`;
+  }
+
+  const properties = style + numbering + tabs;
   return `<w:p>${properties ? `<w:pPr>${properties}</w:pPr>` : ""}${run}</w:p>`;
 }
 

@@ -15,9 +15,11 @@ function sampleDocument(): LayoutDocument {
         width: 612,
         height: 792,
         lines: [
-          { y: 70, items: [{ text: "Quarterly Report", x: 70, endX: 200, size: 16 }], text: "Quarterly Report", size: 16 },
+          { y: 70, x: 70, endX: 200, items: [{ text: "Quarterly Report", x: 70, endX: 200, size: 16 }], text: "Quarterly Report", size: 16 },
           {
             y: 100,
+            x: 70,
+            endX: 220,
             items: [
               { text: "Revenue", x: 70, endX: 130, size: 10 },
               { text: "", x: 130, endX: 180, size: 10 },
@@ -33,7 +35,7 @@ function sampleDocument(): LayoutDocument {
         width: 612,
         height: 792,
         lines: [
-          { y: 70, items: [{ text: "Appendix", x: 70, endX: 150, size: 10 }], text: "Appendix", size: 10 },
+          { y: 70, x: 70, endX: 150, items: [{ text: "Appendix", x: 70, endX: 150, size: 10 }], text: "Appendix", size: 10 },
         ],
       },
     ],

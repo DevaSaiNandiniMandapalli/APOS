@@ -71,6 +71,210 @@ function mergeIntoParagraphs(
   return merged;
 }
 
+/**
+ * Left edge of a line's text, skipping a leading standalone bullet marker so
+ * hanging-indent continuation lines (which start at the text, not the marker)
+ * compare against the right x.
+ */
+function textStartX(line: LayoutLine): number {
+  for (const item of line.items) {
+    const trimmed = item.text.trim();
+    if (trimmed.length > 0 && !/^[•▪◦‣·]$/.test(trimmed)) return item.x;
+  }
+  return line.x;
+}
+
+/**
+ * One merged output block with the bookkeeping the continuation passes need.
+ */
+interface ParagraphFragment extends LayoutLine {
+  /** y of the last line folded into this fragment. */
+  lastLineY: number;
+  /** Font size of the last line folded into this fragment. */
+  lastLineSize: number;
+  /** Right edge of the last line folded into this fragment. */
+  lastLineEndX: number;
+  /** True for standalone title/date rows (right-aligned cluster). */
+  row: boolean;
+}
+
+/** Continuation geometry rules shared by both merging passes. */
+function continuationGapBounds(line: { size: number }, lastLineSize: number): {
+  min: number;
+  max: number;
+} {
+  return {
+    min: -2,
+    max: Math.max(1.5, Math.min(line.size, lastLineSize) * 0.7),
+  };
+}
+
+/** True when a fragment's first line is a "Label: content" line. */
+function startsLabelled(text: string): boolean {
+  return LABELLED_LINE.test(text);
+}
+
+/** A "Label: content" line starts its own paragraph, like a bold label. */
+const LABELLED_LINE = /^[A-Z][A-Za-z0-9&/ ,'()-]{0,30}:\s\S/;
+
+/**
+ * Merge consecutive layout lines into paragraph blocks for Word output
+ * (port of the service paragraph loop): lines with a tight vertical gap that
+ * start at the same left edge and fill the previous line's width continue the
+ * same paragraph. Bullets, headings, dates on the right and indentation
+ * changes always start a new paragraph. Bare bullet markers land on the
+ * following line, like the service's pending-bullet handling. A second pass
+ * re-attaches wrapped continuations that sit below a title/date row.
+ */
+export function mergeLinesIntoParagraphs(
+  lines: LayoutLine[],
+  pageWidth: number,
+  bodySize: number,
+): LayoutLine[] {
+  const merged: ParagraphFragment[] = [];
+  let current: ParagraphFragment | null = null;
+  let pendingBullet = "";
+
+  const flushCurrent = () => {
+    if (current) {
+      merged.push(current);
+      current = null;
+    }
+  };
+
+  for (const line of lines) {
+    if (line.text.length === 0 && !line.rightText) continue;
+    if (line.text.length === 0) {
+      // A right-date fragment on its own line stays its own paragraph.
+      flushCurrent();
+      merged.push({
+        ...line,
+        lastLineY: line.y,
+        lastLineSize: line.size,
+        lastLineEndX: line.endX,
+        row: true,
+      });
+      continue;
+    }
+    let text = line.text;
+    if (/^[•▪◦‣·]$/.test(text.trim()) || /^[-–—]$/.test(text.trim())) {
+      const marker = text.trim();
+      // A marker that landed off its text line (designer exports shift the
+      // bullet glyph away from the entry) belongs to the line it marks:
+      // prefer the open/last paragraph whose last line sits just above it.
+      const candidate: ParagraphFragment | undefined =
+        current ?? merged[merged.length - 1];
+      if (
+        candidate &&
+        !candidate.row &&
+        !/^[•▪◦‣·]\s|^[-–—]\s/.test(candidate.text) &&
+        candidate.lastLineY >= line.y - 13 &&
+        candidate.lastLineY <= line.y + 1
+      ) {
+        candidate.text = `${marker} ${candidate.text}`;
+      } else {
+        pendingBullet = marker;
+      }
+      continue;
+    }
+    if (pendingBullet) {
+      text = `${pendingBullet} ${text}`;
+      pendingBullet = "";
+    }
+    if (line.rightText && current) flushCurrent();
+
+    if (line.size >= bodySize * 1.18) {
+      // Headings always stand alone.
+      flushCurrent();
+      merged.push({
+        ...line,
+        text,
+        lastLineY: line.y,
+        lastLineSize: line.size,
+        lastLineEndX: line.endX,
+        row: false,
+      });
+      continue;
+    }
+
+    if (current) {
+      const active: LayoutLine = current;
+      const fragment = current;
+      const gap = line.y - (fragment.lastLineY + fragment.lastLineSize * 1.2);
+      const bounds = continuationGapBounds(line, fragment.lastLineSize);
+      const bullet = /^[•▪◦‣·]\s+/.test(text) || /^[-–—]\s+\S/.test(text);
+      const continuation =
+        gap >= bounds.min &&
+        gap <= bounds.max &&
+        Math.abs(line.size - fragment.lastLineSize) <= 0.5 &&
+        Math.abs(line.x - textStartX(active)) <= 8 &&
+        fragment.lastLineEndX >= pageWidth * 0.75 &&
+        !bullet &&
+        !LABELLED_LINE.test(text) &&
+        !startsLabelled(fragment.text);
+      if (!continuation) flushCurrent();
+    }
+    if (current) {
+      const active: ParagraphFragment = current;
+      current = {
+        ...active,
+        text: `${active.text} ${text}`,
+        endX: Math.max(active.endX, line.endX),
+        size: Math.max(active.size, line.size),
+        lastLineY: line.y,
+        lastLineSize: line.size,
+        lastLineEndX: line.endX,
+      };
+    } else {
+      current = {
+        ...line,
+        text,
+        lastLineY: line.y,
+        lastLineSize: line.size,
+        lastLineEndX: line.endX,
+        row: Boolean(line.rightText),
+      };
+    }
+  }
+  flushCurrent();
+
+  // Second pass: a wrapped continuation can land below a title/date row (the
+  // row flushed the paragraph in the first pass). Re-attach such orphan
+  // fragments to the paragraph they continue.
+  for (let index = 0; index < merged.length; index += 1) {
+    const fragment = merged[index];
+    if (fragment.row || fragment.text.length === 0) continue;
+    if (fragment.size >= bodySize * 1.18) continue;
+    if (/^[•▪◦‣·]\s+/.test(fragment.text) || /^[-–—]\s+\S/.test(fragment.text)) {
+      continue;
+    }
+    if (LABELLED_LINE.test(fragment.text)) continue;
+    let targetIndex = index - 1;
+    while (targetIndex >= 0 && merged[targetIndex].row) targetIndex -= 1;
+    if (targetIndex < 0) continue;
+    const target = merged[targetIndex];
+    if (target.size >= bodySize * 1.18) continue;
+    if (startsLabelled(target.text)) continue;
+    const gap =
+      fragment.y - (target.lastLineY + target.lastLineSize * 1.2);
+    const bounds = continuationGapBounds(fragment, target.lastLineSize);
+    if (gap < bounds.min || gap > bounds.max) continue;
+    if (Math.abs(fragment.size - target.lastLineSize) > 0.5) continue;
+    if (Math.abs(fragment.x - textStartX(target)) > 8) continue;
+    if (target.lastLineEndX < pageWidth * 0.75) continue;
+    target.text = `${target.text} ${fragment.text}`;
+    target.endX = Math.max(target.endX, fragment.endX);
+    target.size = Math.max(target.size, fragment.size);
+    target.lastLineY = fragment.y;
+    target.lastLineSize = fragment.size;
+    target.lastLineEndX = fragment.endX;
+    merged.splice(index, 1);
+    index -= 1;
+  }
+
+  return merged;
+}
+
 /** OCR branch: recognized lines become the layout for the DOCX builder. */
 async function convertWithOcr(
   file: File,
@@ -96,11 +300,13 @@ async function convertWithOcr(
     lines: paragraphsPerPage[index].map(
       (line): LayoutLine => ({
         y: line.y,
+        x: line.x,
         items: [
           { text: line.text, x: line.x, endX: line.endX, size: line.size },
         ],
         text: line.text,
         size: line.size,
+        endX: line.endX,
       }),
     ),
   }));
@@ -244,7 +450,17 @@ export async function runBrowserOfficeConversion(
 
   if (target === "pdf-to-word") {
     const mode = options.mode === "pages" ? "pages" : "flow";
-    const built = buildDocx(layout, { mode });
+    // Word output flows: consecutive layout lines that read as one paragraph
+    // are merged so the document matches the source's paragraph structure.
+    // Excel/PowerPoint keep the raw line granularity on purpose.
+    const paragraphLayout: LayoutDocument = {
+      ...layout,
+      pages: layout.pages.map((page) => ({
+        ...page,
+        lines: mergeLinesIntoParagraphs(page.lines, page.width, layout.bodySize),
+      })),
+    };
+    const built = buildDocx(paragraphLayout, { mode });
     bytes = built.bytes;
     summary.mode = mode === "pages" ? "Page-preserving" : "Editable document";
     summary.paragraphs = built.paragraphs;
