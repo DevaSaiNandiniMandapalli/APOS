@@ -1,261 +1,311 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
+import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
 import { ToolShell, ToolStep } from "@/components/processing/ToolShell";
 import { ConversionDropzone } from "@/components/conversion/ConversionDropzone";
 import { ConversionDownload } from "@/components/conversion/ConversionDownload";
 import { ConversionErrorPanel } from "@/components/conversion/ConversionError";
-import { ConversionPrivacyDisclosure } from "@/components/conversion/ConversionPrivacyDisclosure";
 import { ConversionProgressPanel } from "@/components/conversion/ConversionProgress";
 import { ConversionSummary } from "@/components/conversion/ConversionSummary";
 import { ConversionWarnings } from "@/components/conversion/ConversionWarnings";
-import { ConversionError, toConversionError } from "@/core/conversion/conversion-errors";
+import { ConversionNote } from "@/components/conversion/ConversionOptions";
+import {
+  ConversionError,
+  toConversionError,
+} from "@/core/conversion/conversion-errors";
+import type { ConversionProgress } from "@/core/conversion/conversion-types";
 import { CONVERSION_LIMITS } from "@/core/conversion/conversion-limits";
-import { useConversionCapabilities, useServerConversion } from "@/core/conversion/useConversion";
 import { formatBytes } from "@/core/engine/processing-limits";
-import { localResultToOutput } from "./server-output";
+import {
+  detectOfficeKind,
+  renderOfficeToPdf,
+} from "@/core/office/office-to-pdf";
+import type { OfficeResult, OfficeTarget } from "@/core/office/office-types";
 
-const OFFICE_EXTENSIONS = [
-  "doc",
-  "docx",
-  "xls",
-  "xlsx",
-  "ppt",
-  "pptx",
-  "odt",
-  "ods",
-  "odp",
-];
+const OPEN_EXTENSIONS = ["doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp"];
+const OOXML_EXTENSIONS = ["docx", "xlsx", "pptx"];
+
+const TARGET_FOR_KIND = {
+  docx: "word-to-pdf",
+  xlsx: "excel-to-pdf",
+  pptx: "powerpoint-to-pdf",
+} as const;
+
+const KIND_LABELS: Record<string, string> = {
+  docx: "Word document",
+  xlsx: "Excel workbook",
+  pptx: "PowerPoint presentation",
+};
 
 function extensionOf(name: string): string {
   return name.split(".").pop()?.toLowerCase() ?? "";
 }
 
-async function validateOfficeFile(file: File): Promise<void> {
-  const extension = extensionOf(file.name);
-  if (!OFFICE_EXTENSIONS.includes(extension)) {
-    throw new ConversionError(
-      "unsupported-format",
-      "Choose a DOC, DOCX, XLS, XLSX, PPT, PPTX, ODT, ODS or ODP file.",
-    );
-  }
-  if (file.size === 0) {
-    throw new ConversionError("empty-file", "This Office file is empty.");
-  }
-  if (file.size > CONVERSION_LIMITS.localServiceMaxBytes) {
-    throw new ConversionError(
-      "file-too-large",
-      "This Office file is larger than the 50 MB conversion limit.",
-    );
-  }
-  const head = new Uint8Array(await file.slice(0, 8).arrayBuffer());
-  const isZip = head[0] === 0x50 && head[1] === 0x4b && head[2] === 0x03 && head[3] === 0x04;
-  const ole = [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1];
-  const isOle = ole.every((value, index) => head[index] === value);
-  if (!isZip && !isOle) {
-    throw new ConversionError(
-      "invalid-signature",
-      "This file does not contain a valid Office document signature.",
-    );
-  }
-}
-
 export function OfficeToPdfTool() {
   const [file, setFile] = useState<File | null>(null);
+  const [kind, setKind] = useState<"docx" | "xlsx" | "pptx" | null>(null);
+  const [running, setRunning] = useState(false);
+  const [progress, setProgress] = useState<ConversionProgress | null>(null);
   const [fileError, setFileError] = useState<ConversionError | null>(null);
-  const [acknowledged, setAcknowledged] = useState(false);
-  const {
-    capabilities,
-    error: capabilityError,
-    refresh,
-  } = useConversionCapabilities();
-  const { run, cancel, reset, running, progress, result, error } =
-    useServerConversion();
+  const [error, setError] = useState<ConversionError | null>(null);
+  const [result, setResult] = useState<OfficeResult | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const objectUrlRef = useRef<string | null>(null);
 
-  const office = capabilities?.office;
-  const available = Boolean(office?.available);
-  const canRun = Boolean(file) && acknowledged && available && !running;
+  const clearObjectUrl = () => {
+    if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+    objectUrlRef.current = null;
+  };
+  useEffect(
+    () => () => {
+      abortRef.current?.abort();
+      if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+    },
+    [],
+  );
 
-  const handleFiles = async (incoming: File[]) => {
+  const addFile = async (incoming: File[]) => {
     const next = incoming[0];
     if (!next) return;
+    clearObjectUrl();
     setFileError(null);
-    reset();
-    setAcknowledged(false);
+    setError(null);
+    setResult(null);
+    setFile(null);
+    setKind(null);
     try {
-      await validateOfficeFile(next);
+      const extension = extensionOf(next.name);
+      if (!OPEN_EXTENSIONS.includes(extension)) {
+        throw new ConversionError(
+          "unsupported-format",
+          "Choose a DOC, DOCX, XLS, XLSX, PPT, PPTX, ODT, ODS or ODP file.",
+        );
+      }
+      if (next.size === 0) {
+        throw new ConversionError("empty-file", "This Office file is empty.");
+      }
+      if (next.size > CONVERSION_LIMITS.officeMaxBytes) {
+        throw new ConversionError(
+          "file-too-large",
+          `This file is ${(next.size / (1024 * 1024)).toFixed(1)} MB. Office to PDF supports up to 50 MB.`,
+        );
+      }
+      if (!OOXML_EXTENSIONS.includes(extension)) {
+        throw new ConversionError(
+          "unsupported-format",
+          `The browser renderer converts modern Office formats only. Open this .${extension} file in Word, Excel or PowerPoint (or LibreOffice) and save it as ${
+            extension.startsWith("d") ? "DOCX" : extension.startsWith("x") ? "XLSX" : "PPTX"
+          } first, or use the dedicated Word/Excel/PowerPoint to PDF tools with the saved copy.`,
+        );
+      }
+      const data = new Uint8Array(await next.arrayBuffer());
+      const detected = detectOfficeKind(data);
+      if (detected === "legacy") {
+        throw new ConversionError(
+          "invalid-signature",
+          "This is a legacy binary Office file, not a valid DOCX/XLSX/PPTX container. Re-save it in the modern format first.",
+        );
+      }
+      if (detected !== extension) {
+        throw new ConversionError(
+          "invalid-signature",
+          "This file does not contain a valid OOXML Office document signature.",
+        );
+      }
       setFile(next);
+      setKind(detected);
     } catch (cause) {
-      setFile(null);
       setFileError(toConversionError(cause));
     }
   };
 
   const handleReset = () => {
+    abortRef.current?.abort();
+    clearObjectUrl();
     setFile(null);
+    setKind(null);
     setFileError(null);
-    setAcknowledged(false);
-    reset();
+    setError(null);
+    setResult(null);
+    setProgress(null);
+    setRunning(false);
   };
 
   const handleConvert = async () => {
-    if (!file || !canRun) return;
-    await run("office-to-pdf", file, {});
+    if (!file || !kind || running) return;
+    setError(null);
+    setResult(null);
+    clearObjectUrl();
+    setRunning(true);
+    setProgress({
+      phase: "preparing",
+      percent: 1,
+      message: "Preparing the browser Office renderer.",
+    });
+    const controller = new AbortController();
+    abortRef.current = controller;
+    try {
+      const target = TARGET_FOR_KIND[kind] as OfficeTarget;
+      const next = await renderOfficeToPdf(file, target, {}, {
+        signal: controller.signal,
+        onProgress: setProgress,
+      });
+      objectUrlRef.current = next.output.objectUrl;
+      setResult(next);
+    } catch (cause) {
+      setError(toConversionError(cause));
+    } finally {
+      if (!controller.signal.aborted) setRunning(false);
+      abortRef.current = null;
+    }
+  };
+
+  const cancel = () => {
+    abortRef.current?.abort();
+    setRunning(false);
+    setProgress((current) =>
+      current ? { ...current, phase: "cancelled", message: "Render cancelled." } : null,
+    );
   };
 
   return (
     <ToolShell
       title="Office to PDF"
-      description="Convert Word, Excel, PowerPoint and OpenDocument files to PDF on the APOS online conversion service."
+      description="Convert DOCX, XLSX and PPTX files to PDF entirely in your browser with the APOS OOXML renderer. Legacy DOC, XLS, PPT and OpenDocument files are rejected with guidance instead of being silently mis-converted."
       icon="FileType2"
-      status="conditional"
-      mode="local-service"
+      mode="browser"
       limits={
         <>
-          Up to {formatBytes(CONVERSION_LIMITS.localServiceMaxBytes)} per file.
-          Files are uploaded over an encrypted connection and deleted right
-          after processing.
+          Up to {formatBytes(CONVERSION_LIMITS.officeMaxBytes)} per file, 300
+          pages or slides. The document never leaves this browser tab; the
+          result is validated before download.
         </>
       }
       aside={
-        available ? undefined : (
+        <>
           <Card>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-[12.5px] leading-relaxed text-muted">
-                {capabilityError?.message ??
-                  office?.reason ??
-                  "Office-to-PDF conversion needs the APOS conversion service, which is not reachable right now."}
-              </p>
-              <button
-                type="button"
-                onClick={() => void refresh()}
-                className={buttonClasses("secondary", "sm")}
-              >
-                <Icon name="RefreshCw" className="size-3.5" />
-                Check again
-              </button>
-            </div>
+            <h2 className="text-[14px] font-semibold text-text">
+              What is preserved
+            </h2>
+            <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-muted">
+              <li>Word: headings, lists, tables, inline images.</li>
+              <li>Excel: sheets as paginated tables, dates, merges.</li>
+              <li>PowerPoint: slides at native size with positioned text.</li>
+            </ul>
           </Card>
-        )
+          <Card className="border-warning/30 bg-warning-soft/40">
+            <h2 className="text-[14px] font-semibold text-text">
+              Honest boundaries
+            </h2>
+            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
+              This is a content renderer, not a Word-identical layout clone.
+              Formulas are not recalculated; charts, animations and SmartArt
+              are not rendered and reported as warnings. Legacy .doc, .xls,
+              .ppt and OpenDocument formats are not accepted.
+            </p>
+          </Card>
+        </>
       }
     >
       {result ? (
         <>
           <ConversionDownload
-            output={localResultToOutput(result)}
+            output={{
+              name: result.output.name,
+              mimeType: result.output.mimeType,
+              size: result.output.size,
+              objectUrl: result.output.objectUrl,
+            }}
             onReset={handleReset}
             title="Office PDF is ready"
           />
-          <ConversionSummary summary={result.summary as Record<string, unknown>} />
+          <ConversionSummary summary={result.summary} title="Render result" />
           <ConversionWarnings warnings={result.warnings} />
         </>
+      ) : null}
+      {fileError ? <ConversionErrorPanel error={fileError} /> : null}
+      {error ? <ConversionErrorPanel error={error} /> : null}
+      {running && progress ? (
+        <ConversionProgressPanel progress={progress} onCancel={cancel} />
+      ) : null}
+
+      {!file ? (
+        <ToolStep
+          step={1}
+          title="Choose an Office document"
+          description="DOCX, XLSX and PPTX are detected by signature and rendered locally. Nothing is uploaded."
+        >
+          <ConversionDropzone
+            accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.odp"
+            onFiles={(files) => void addFile(files)}
+            disabled={running}
+            title="Drop an Office document"
+            hint="DOCX, XLSX or PPTX · processed in your browser"
+            note="Legacy DOC/XLS/PPT and ODT/ODS/ODP need a one-time re-save in the modern format."
+            icon="FileType2"
+            inputLabel="Choose an Office document"
+          />
+        </ToolStep>
       ) : (
         <>
-          {fileError ? <ConversionErrorPanel error={fileError} /> : null}
-          {error ? <ConversionErrorPanel error={error} /> : null}
-          {running && progress ? (
-            <ConversionProgressPanel progress={progress} onCancel={cancel} />
-          ) : null}
-
-          <ToolStep
-            step={1}
-            title="Choose an Office document"
-            description="The file is uploaded to the APOS conversion service only when you start the conversion, and deleted right after."
-          >
-            {!file ? (
-              <ConversionDropzone
-                accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.odp"
-                onFiles={(files) => void handleFiles(files)}
-                disabled={running}
-                title="Drop an Office document"
-                hint="DOC, DOCX, XLS, XLSX, PPT, PPTX, ODT, ODS or ODP"
-                note="Final checks in progress — conversion opens shortly"
-                icon="FileType2"
-                inputLabel="Choose an Office document"
-              />
-            ) : (
-              <div className="flex flex-wrap items-center gap-3 rounded-[9px] border border-border bg-surface-2 px-3 py-2.5">
-                <Icon name="FileText" className="size-4 text-muted" />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13.5px] font-medium text-text">
-                    {file.name}
-                  </p>
-                  <p className="text-[12px] text-faint">
-                    {formatBytes(file.size)} ·{" "}
-                    {extensionOf(file.name).toUpperCase()}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  disabled={running}
-                  className={buttonClasses("ghost", "sm")}
-                >
-                  Replace
-                </button>
+          <Card>
+            <div className="flex flex-wrap items-start gap-3">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-[8px] border border-border bg-surface-2 text-muted">
+                <Icon name="FileType2" className="size-4" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[14px] font-medium text-text">{file.name}</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
+                  {formatBytes(file.size)} · {extensionOf(file.name).toUpperCase()} ·{" "}
+                  {kind ? KIND_LABELS[kind] : "Office document"} · rendered in your browser
+                </p>
+                <Badge tone="success" className="mt-1.5">
+                  No upload · APOS browser renderer
+                </Badge>
               </div>
-            )}
+              <button
+                type="button"
+                onClick={handleReset}
+                className="text-[12.5px] font-medium text-accent hover:underline"
+              >
+                Replace
+              </button>
+            </div>
+          </Card>
+          <ToolStep
+            step={2}
+            title="Render to PDF"
+            description="The matching renderer runs locally and the output PDF is validated by reopening it."
+          >
+            <ConversionNote>
+              Skipped content — for example charts, animations or emoji that the
+              bundled fonts cannot draw — is listed in the render result instead
+              of being silently dropped.
+            </ConversionNote>
           </ToolStep>
-
-          {file ? (
-            <>
-              {available ? (
-                <ConversionPrivacyDisclosure
-                  mode="local-service"
-                  acknowledged={acknowledged}
-                  onAcknowledgedChange={setAcknowledged}
-                />
-              ) : (
-                <Card className="border-warning/30 bg-warning-soft/40">
-                  <div className="flex items-start gap-2.5">
-                    <Icon
-                      name="AlertTriangle"
-                      className="mt-0.5 size-4 shrink-0 text-warning"
-                    />
-                    <div>
-                      <h2 className="text-[14px] font-semibold text-text">
-                        Conversion not available
-                      </h2>
-                      <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
-                        {office?.reason ??
-                          "LibreOffice is not installed or the adapter is not enabled. APOS will not pretend to convert this file."}
-                      </p>
-                    </div>
-                  </div>
-                </Card>
-              )}
-
-              <Card>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <p className="text-[14px] font-medium text-text">
-                      Convert with local LibreOffice
-                    </p>
-                    <p className="mt-0.5 text-[12.5px] text-muted">
-                      {available
-                        ? "The upload starts only after you confirm the local-service disclosure."
-                        : "Disabled until the LibreOffice prerequisite and tests are complete."}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => void handleConvert()}
-                    disabled={!canRun}
-                    className={buttonClasses("primary", "md")}
-                    title={
-                      available
-                        ? "Convert using the local LibreOffice adapter"
-                        : "LibreOffice is not enabled"
-                    }
-                  >
-                    <Icon name="FileText" className="size-4" />
-                    {available ? "Convert to PDF" : "LibreOffice required"}
-                  </button>
-                </div>
-              </Card>
-            </>
-          ) : null}
+          <Card>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="text-[14px] font-medium text-text">
+                  Convert {kind ? KIND_LABELS[kind] : "document"} to PDF
+                </p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
+                  Source unchanged · validated PDF · stays in your browser
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => void handleConvert()}
+                disabled={running}
+                className={buttonClasses("primary", "md")}
+              >
+                <Icon name="FileType2" className="size-4" />
+                Convert to PDF
+              </button>
+            </div>
+          </Card>
         </>
       )}
     </ToolShell>

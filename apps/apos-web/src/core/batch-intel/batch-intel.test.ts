@@ -71,7 +71,7 @@ describe("Batch Intelligence - flags", () => {
 });
 
 describe("Batch Intelligence - batch plan", () => {
-  it("routes office files to the online service and images to the browser", () => {
+  it("routes office files to the browser renderer and images to the browser", () => {
     const plan = buildBatchPlan([
       analyzeBatchFile("report.docx", ZIP_BYTES),
       analyzeBatchFile("photo.png", PNG_BYTES),
@@ -80,12 +80,12 @@ describe("Batch Intelligence - batch plan", () => {
     expect(plan.summary.total).toBe(3);
     expect(plan.summary.ok).toBe(3);
     const office = plan.files.find((file) => file.fileName === "report.docx");
-    expect(office?.route).toBe("local-service");
+    expect(office?.route).toBe("browser");
     expect(office?.recommendedToolId).toBe("office-to-pdf");
     const image = plan.files.find((file) => file.fileName === "photo.png");
     expect(image?.route).toBe("browser");
     expect(plan.summary.routes.length).toBeGreaterThanOrEqual(2);
-    expect(plan.advice.join(" ")).toContain("APOS online conversion service");
+    expect(plan.advice.join(" ")).toContain("APOS OOXML engine");
     expect(plan.advice.join(" ")).toContain("Mixed-format batch");
   });
 

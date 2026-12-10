@@ -141,7 +141,7 @@ function _routeFor(kind: IntelKind): Route {
     case "ooxml-excel":
     case "ooxml-powerpoint":
     case "ooxml-unknown":
-      return { tool: "Office to PDF", toolId: "office-to-pdf", settings: "Default rendering via the APOS online conversion service.", route: "local-service" };
+      return { tool: "Office to PDF", toolId: "office-to-pdf", settings: "Rendered in your browser with the APOS OOXML engine (DOCX, XLSX, PPTX).", route: "browser" };
     case "png":
     case "jpeg":
     case "gif":
@@ -277,10 +277,10 @@ export function buildBatchPlan(files: BatchFileIntel[]): BatchIntelPlan {
       `Start with the ${large.length} large file(s) (${large.map((file) => file.fileName).slice(0, 2).join(", ")}${large.length > 2 ? ", ..." : ""}) so they render while smaller ones queue behind them.`,
     );
   }
-  const office = files.filter((file) => file.route === "local-service");
-  if (office.length && office.length < files.length) {
+  const office = files.filter((file) => file.recommendedToolId === "office-to-pdf");
+  if (office.length) {
     advice.push(
-      `${office.length} file(s) need the APOS online conversion service (Office conversions); the rest stay in this browser tab.`,
+      `${office.length} Office file(s) render in this browser tab with the APOS OOXML engine; no upload is needed.`,
     );
   }
   const mixed =
