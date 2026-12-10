@@ -118,6 +118,45 @@ export function linesFromTextContent(
     a.baseline - b.baseline || a.left - b.left,
   );
 
+  const normalize = (value: string) => value.replace(/\s+/g, " ").trim();
+  // Some PDF generators draw the same text 2-3 times at slightly different
+  // offsets (fake bold). A segment is a duplicate when it carries the same
+  // text and its cover box overlaps an accepted segment's box by half the
+  // shorter box — this also catches offsets larger than the baseline
+  // tolerance (real line neighbours never overlap their boxes that much).
+  const coverTop = (segment: Segment) => segment.baseline - segment.fontSize * 0.95;
+  const coverBottom = (segment: Segment) => segment.baseline + segment.fontSize * 0.3;
+  const isDuplicate = (candidate: Segment, accepted: Segment[]): boolean =>
+    accepted.some((seg) => {
+      if (normalize(candidate.text) !== normalize(seg.text)) {
+        return false;
+      }
+      const overlapX =
+        Math.min(candidate.right, seg.right) - Math.max(candidate.left, seg.left);
+      const shorterX = Math.min(
+        candidate.right - candidate.left,
+        seg.right - seg.left,
+      );
+      if (shorterX <= 0 || overlapX < shorterX * 0.5) return false;
+      const overlapY =
+        Math.min(coverBottom(candidate), coverBottom(seg)) -
+        Math.max(coverTop(candidate), coverTop(seg));
+      const shorterY = Math.min(
+        coverBottom(candidate) - coverTop(candidate),
+        coverBottom(seg) - coverTop(seg),
+      );
+      return shorterY > 0 && overlapY >= shorterY * 0.5;
+    });
+
+  // Drop duplicate-drawn segments before grouping so repeated sentences never
+  // reach a line (the resume-style fake-bold case: same text, overlapping
+  // box, baseline a fraction of a point apart).
+  const visible: Segment[] = [];
+  for (const segment of segments) {
+    if (isDuplicate(segment, visible)) continue;
+    visible.push(segment);
+  }
+
   const lines: PdfTextLine[] = [];
   let current: Segment[] = [];
   const flush = () => {
@@ -155,7 +194,7 @@ export function linesFromTextContent(
     current = [];
   };
 
-  for (const segment of segments) {
+  for (const segment of visible) {
     if (current.length === 0) {
       current.push(segment);
       continue;

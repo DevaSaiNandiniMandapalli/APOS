@@ -404,10 +404,15 @@ export function EditPdfTextTool() {
   const exportPdf = async () => {
     if (!selected || history.present.length === 0) return;
     setEditingId(null);
+    // Empty boxes without a cover would fail export; drop them silently.
+    const exportable = history.present.filter(
+      (overlay) => overlay.text.trim().length > 0 || overlay.cover,
+    );
+    if (exportable.length === 0) return;
     try {
       const { toProcessingInput } = await import("@/core/pdf/selected-pdf");
       const input = await toProcessingInput(selected);
-      await run("text-overlay", [input], { overlays: history.present });
+      await run("text-overlay", [input], { overlays: exportable });
     } catch (cause) {
       setFileError(toConversionError(cause));
     }
@@ -494,11 +499,21 @@ export function EditPdfTextTool() {
               }}
               onBlur={(event) => {
                 updateOverlay(overlay.id, { text: event.target.value }, false);
+                // A brand-new box left empty is discarded instead of becoming
+                // an unexportable "overlay has no text" error.
+                if (!event.target.value.trim() && !overlay.cover) {
+                  deleteOverlay(overlay.id);
+                }
                 setEditingId(null);
               }}
               onKeyDown={(event) => {
                 if (event.key === "Escape") {
                   event.preventDefault();
+                  // Escape unmounts the editor without a blur event, so the
+                  // empty-box discard must happen here too.
+                  if (!event.currentTarget.value.trim() && !overlay.cover) {
+                    deleteOverlay(overlay.id);
+                  }
                   setEditingId(null);
                 }
                 event.stopPropagation();

@@ -99,6 +99,50 @@ describe("pdf text layer extraction", () => {
     expect(result.lines[0].font).toBe("courier");
   });
 
+  it("collapses duplicate-drawn text (fake bold) into one segment", () => {
+    // Some generators draw the same sentence 2-3 times with baselines a
+    // fraction of a point apart to fake boldness.
+    const result = linesFromTextContent(
+      [
+        item("Mentored students in VAPT.", 52, 413.2, 9, "f1", 296),
+        item("Mentored students in VAPT.", 52, 413.8, 9, "f1", 296),
+        item("Mentored students in VAPT.", 52, 402.4, 9, "f1", 296),
+        item("Mentored students in VAPT.", 52, 402.9, 9, "f1", 296),
+      ],
+      { f1: { fontFamily: "sans-serif" } },
+      VIEWPORT_TRANSFORM,
+      VIEWPORT_HEIGHT,
+    );
+    expect(result.lines).toHaveLength(2);
+    expect(result.lines[0].text).toBe("Mentored students in VAPT.");
+    expect(result.lines[1].text).toBe("Mentored students in VAPT.");
+  });
+
+  it("collapses duplicates drawn at offsets beyond the baseline tolerance", () => {
+    // Real-world case: same sentence redrawn ~3.1pt apart on a 10pt font —
+    // outside the 3pt baseline tolerance but with heavily overlapping boxes.
+    const result = linesFromTextContent(
+      [
+        item("Same sentence here.", 34, 425.2, 10, "f1", 314),
+        item("Same sentence here.", 34, 428.3, 10, "f1", 314),
+      ],
+      { f1: { fontFamily: "sans-serif" } },
+      VIEWPORT_TRANSFORM,
+      VIEWPORT_HEIGHT,
+    );
+    expect(result.lines).toHaveLength(1);
+  });
+
+  it("keeps genuinely repeated text in different rows (no overlap)", () => {
+    const result = linesFromTextContent(
+      [item("Repeat", 24, 40), item("Repeat", 24, 60)],
+      { f1: { fontFamily: "sans-serif" } },
+      VIEWPORT_TRANSFORM,
+      VIEWPORT_HEIGHT,
+    );
+    expect(result.lines).toHaveLength(2);
+  });
+
   it("ignores whitespace-only items", () => {
     const result = linesFromTextContent(
       [item("   ", 24, 40), item("text", 24, 60)],
